@@ -1,0 +1,1097 @@
+[
+  {
+    "name": "Bountiful",
+    "slug": "bountiful",
+    "county": "Davis",
+    "intro": "Bountiful incorporated in 1892. The city runs its own electric utility, so setting up power here looks different from setting it up in many nearby cities.",
+    "buyerNote": "Ask the seller for a summer and winter city utility bill. Bountiful bills for power, water and garbage, and seeing both seasons gives you a better starting point for your budget.",
+    "utilities": [
+      {
+        "label": "Bountiful Utilities & Finance",
+        "detail": "The city handles electric, water and garbage billing. Ask about starting service at your address.",
+        "phone": "801-298-6100",
+        "url": "https://www.bountiful.gov/208/Utilities-Finance"
+      },
+      {
+        "label": "South Davis Sewer District",
+        "detail": "Confirm sewer service and billing for the property with the district.",
+        "phone": "801-295-3469",
+        "url": "https://www.sdsdut.gov/"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Bountiful High",
+        "detail": "695 South Orchard Drive, Bountiful.",
+        "url": "https://bhs.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Creekside Park",
+        "detail": "The city lists reservable picnic shelters at Creekside Park.",
+        "url": "https://www.bountiful.gov/Facilities/Facility/Details/Creekside-Park-Northeast-Mini-Bowery-15"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Bountiful official city website",
+        "url": "https://www.bountiful.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "Bountiful City Power",
+        "url": "https://www.bountifulutah.gov/power"
+      },
+      {
+        "label": "City phone directory",
+        "url": "https://www.bountiful.gov/165/Bountiful-City-Phone-Directory"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Centerville",
+    "slug": "centerville",
+    "county": "Davis",
+    "intro": "Centerville incorporated in 1915. The city’s trail network includes sections of the Legacy Parkway Trail along the valley floor and the Bonneville Shoreline Trail toward the foothills.",
+    "buyerNote": "If a listing says it has secondary water, ask which provider serves that address. Centerville lists different irrigation providers north and south of Chase Lane, so don’t assume outdoor water is on the drinking-water bill.",
+    "utilities": [
+      {
+        "label": "Centerville Utility Billing",
+        "detail": "Ask about city water and garbage billing or transferring a service address.",
+        "phone": "801-295-3477",
+        "url": "https://www.centervilleutah.gov/living-here/utilities-garbage-recycling/pay-my-bill/"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "South Davis Sewer District",
+        "detail": "Confirm sewer service and billing for the property with the district.",
+        "phone": "801-295-3469",
+        "url": "https://www.sdsdut.gov/"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Centerville Junior High",
+        "detail": "625 South Main Street, Centerville.",
+        "url": "https://centervillejr.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Freedom Hills Park",
+        "detail": "The city park has trailheads and a nine-hole disc golf course.",
+        "url": "https://www.centervilleutah.gov/recreation-culture/parks-trails-cemetery/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Centerville official city website",
+        "url": "https://www.centervilleutah.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "Centerville trails",
+        "url": "https://www.centervilleutah.gov/recreation-culture/parks-trails-cemetery/trails/"
+      },
+      {
+        "label": "Centerville utility provider list",
+        "url": "https://www.centervilleutah.gov/media/q0okhssf/2026-utility-provider-review-sheet.pdf"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Clearfield",
+    "slug": "clearfield",
+    "county": "Davis",
+    "intro": "Clearfield incorporated in 1922. It has its own FrontRunner stop and public recreation sites such as Steed Park and Steed Pond.",
+    "buyerNote": "If you’re looking at a condo or townhome here, ask the HOA who pays for trash pickup before you copy the city’s residential costs into your budget. Clearfield says it does not provide collection for multi-unit customers.",
+    "utilities": [
+      {
+        "label": "Clearfield City utility service",
+        "detail": "Find the residential service form and ask which drinking water, sewer, garbage and stormwater charges apply at your address.",
+        "phone": "801-525-2701",
+        "url": "https://clearfield.city/payment-resident/"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Clearfield High",
+        "detail": "931 South 1000 East, Clearfield.",
+        "url": "https://chs.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Steed Pond",
+        "detail": "Clearfield lists fishing, kayaking and paddleboarding here.",
+        "url": "https://clearfield.city/parks-recreation/parks/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Clearfield official city website",
+        "url": "https://clearfield.city/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "UTA FrontRunner schedule",
+        "url": "https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/750-FrontRunner"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Clinton",
+    "slug": "clinton",
+    "county": "Davis",
+    "intro": "Clinton became an incorporated city in 1936. Meadows Park and Trail Side Park are among the places the city maintains.",
+    "buyerNote": "Ask Clinton’s utility office what secondary-water service would cost at the address, particularly if you plan to maintain a yard. The city handles secondary water separately from drinking water in its service information.",
+    "utilities": [
+      {
+        "label": "Clinton Utilities & Billing",
+        "detail": "Find setup forms and billing contacts for drinking water, sewer, garbage, secondary water and storm drainage.",
+        "phone": "801-614-0700",
+        "url": "https://www.clinton.utah.gov/2561/Utility-Billing"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Clinton Elementary",
+        "detail": "1101 West 1800 North, Clinton.",
+        "url": "https://clinton.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Meadows Park",
+        "detail": "See the city’s listings for the park’s amenities and reservations.",
+        "url": "https://www.clinton.utah.gov/Facilities/Facility/Details/Meadows-Park-6"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Clinton official city website",
+        "url": "https://www.clinton.utah.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "Clinton Storm Water and Drain",
+        "url": "https://www.clinton.utah.gov/2207/Storm-WaterDrain"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Farmington",
+    "slug": "farmington",
+    "county": "Davis",
+    "intro": "Farmington incorporated in 1892 and is the Davis County seat. Farmington’s FrontRunner station and the Main Street county offices are two distinct landmarks.",
+    "buyerNote": "Submit the city’s utility form before your move; calling isn’t enough. Ask whether the home has regular or pumped sewer service, since the city lists different rates.",
+    "utilities": [
+      {
+        "label": "Farmington City Utilities",
+        "detail": "Use the signed start-service form. The phone number is for billing questions, not starting service.",
+        "phone": "801-451-2383 (option 3)",
+        "url": "https://www.farmington.utah.gov/190/Utilities"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Farmington High",
+        "detail": "548 West Glovers Lane, Farmington.",
+        "url": "https://fhs.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Farmington Pond Park",
+        "detail": "A city park with a pond near 750 North 75 West.",
+        "url": "https://www.farmington.utah.gov/225/Parks"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Farmington official city website",
+        "url": "https://www.farmington.utah.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "UTA FrontRunner schedule",
+        "url": "https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/750-FrontRunner"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Fruit Heights",
+    "slug": "fruit-heights",
+    "county": "Davis",
+    "intro": "Fruit Heights incorporated in 1939. The city traces its name to orchards along Old Mountain Road, where its offices are now located.",
+    "buyerNote": "If your new home is near US‑89, check which side of the highway it’s on when you look up garbage pickup. The city lists different days east and west of the highway.",
+    "utilities": [
+      {
+        "label": "Fruit Heights City Utility Billing",
+        "detail": "Ask about drinking water, sanitary sewer, garbage and optional green waste service.",
+        "phone": "801-546-0861",
+        "url": "https://www.fruitheights.gov/298/Utility-Billing"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Nearby: Burton Elementary",
+        "detail": "827 East 200 South, Kaysville. Fruit Heights City lists Burton among nearby schools; check the address before relying on an assignment.",
+        "url": "https://burton.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Nicholls Park",
+        "detail": "Find the west pavilion and city reservation information.",
+        "url": "https://www.fruitheights.gov/Facilities/Facility/Details/Nicholls-Park-West-Pavilion-4"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Fruit Heights official city website",
+        "url": "https://www.fruitheights.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "Fruit Heights city utility FAQ",
+        "url": "https://www.fruitheights.gov/m/faq?cat=2"
+      },
+      {
+        "label": "Fruit Heights city school references",
+        "url": "https://www.fruitheights.gov/108/Schools"
+      },
+      {
+        "label": "Fruit Heights city history",
+        "url": "https://www.fruitheights.gov/106/History"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Kaysville",
+    "slug": "kaysville",
+    "county": "Davis",
+    "intro": "Kaysville incorporated in 1868. Its city parks include Wilderness Park, where foothill trails and picnic areas are a short trip from town.",
+    "buyerNote": "Set up city utilities using the residential application, then confirm who bills secondary water for the address. Especially if you’ll irrigate a yard, ask for a recent summer bill and confirm which provider handles outdoor water.",
+    "utilities": [
+      {
+        "label": "Kaysville City Utility Billing",
+        "detail": "Start residential city services and confirm city power, drinking water, garbage, stormwater and the sewer provider for the address.",
+        "phone": "801-546-1235",
+        "url": "https://www.kaysville.gov/173/Utility-Billing"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Davis High",
+        "detail": "325 South Main Street, Kaysville.",
+        "url": "https://dhs.davis.k12.ut.us/page/school-information"
+      }
+    ],
+    "places": [
+      {
+        "label": "Wilderness Park",
+        "detail": "City park in the foothills with picnic areas and room to hike.",
+        "url": "https://www.kaysville.gov/Facilities/Facility/Details/Wilderness-Park-13"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Kaysville official city website",
+        "url": "https://www.kaysville.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "Kaysville Water Department",
+        "url": "https://www.kaysville.gov/179/Water"
+      },
+      {
+        "label": "Kaysville utility services",
+        "url": "https://www.kaysville.gov/174/Services-Provided"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Layton",
+    "slug": "layton",
+    "county": "Davis",
+    "intro": "Layton incorporated in 1937. The city has its own FrontRunner station and public parks including Ellison Park on the west side.",
+    "buyerNote": "If you’re comparing homes partly for the train, check actual travel time from each address to the Layton and Clearfield stations. Then confirm the schedule for the days you commute.",
+    "utilities": [
+      {
+        "label": "Layton City Utility Billing",
+        "detail": "Start city utilities and ask about water, sewer, garbage and stormwater billing.",
+        "phone": "801-336-3860",
+        "url": "https://www.laytoncityutah.gov/LC/Finance/Utilities"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Layton High",
+        "detail": "440 Wasatch Drive, Layton.",
+        "url": "https://lhs.davis.k12.ut.us/o/lahs/page/map-to-layton-high"
+      }
+    ],
+    "places": [
+      {
+        "label": "Ellison Park",
+        "detail": "The city park includes sports facilities and a splash pad.",
+        "url": "https://www.laytoncityutah.gov/LC/Parks/Park/Ellison%20Park"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Layton official city website",
+        "url": "https://www.laytoncityutah.gov/LC"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "UTA FrontRunner schedule",
+        "url": "https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/750-FrontRunner"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "North Salt Lake",
+    "slug": "north-salt-lake",
+    "county": "Davis",
+    "intro": "North Salt Lake incorporated in 1946. The city maintains trails in its foothills as well as parks on the valley floor.",
+    "buyerNote": "Verify who supplies drinking water before setting up service. The city notes that some North Salt Lake addresses have South Davis Water District service instead of city water.",
+    "utilities": [
+      {
+        "label": "North Salt Lake Utilities & Garbage",
+        "detail": "Ask the city to confirm the address and set up the services it provides, including garbage and recycling.",
+        "phone": "801-335-8702",
+        "url": "https://www.nslcity.org/107/Utilities-Garbage"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "South Davis Sewer District",
+        "detail": "Confirm sewer service and billing for the property with the district.",
+        "phone": "801-295-3469",
+        "url": "https://www.sdsdut.gov/"
+      },
+      {
+        "label": "South Davis Water District",
+        "detail": "Some addresses use the district rather than the city for drinking water. Confirm the property address.",
+        "phone": "801-295-4468",
+        "url": "https://www.southdaviswater.gov/contact"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Orchard Elementary",
+        "detail": "205 East Center Street, North Salt Lake.",
+        "url": "https://orchard.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Wild Rose Trailhead Park",
+        "detail": "The city trailhead provides access to the foothill trails.",
+        "url": "https://www.nslcity.org/facilities/Facility/Details/7"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "North Salt Lake official city website",
+        "url": "https://www.nslcity.org/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "City Water Department",
+        "url": "https://nslcity.org/510/Water-Department"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "South Weber",
+    "slug": "south-weber",
+    "county": "Davis",
+    "intro": "South Weber incorporated in 1920. Its city parks include Canyon Meadows Park on Petersen Parkway.",
+    "buyerNote": "Before budgeting for a larger lawn, check secondary-water availability at the exact address. The city’s standard bill covers drinking water and other municipal services, but that doesn’t tell you who supplies outdoor irrigation.",
+    "utilities": [
+      {
+        "label": "South Weber public utilities",
+        "detail": "Ask about the monthly city bill for drinking water, stormwater, sewer and garbage, and the transportation utility fee.",
+        "phone": "801-479-3177",
+        "url": "https://southwebercity.gov/pay-utility-bill/"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "South Weber Elementary",
+        "detail": "1285 East Lester Drive, South Weber.",
+        "url": "https://southweber.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Canyon Meadows Park",
+        "detail": "City park and reservable bowery at 631 East Petersen Parkway.",
+        "url": "https://southwebercity.gov/city-parks/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "South Weber official city website",
+        "url": "https://southwebercity.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "South Weber City history",
+        "url": "https://southwebercity.gov/city-history/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Sunset",
+    "slug": "sunset",
+    "county": "Davis",
+    "intro": "Sunset incorporated in 1938. At Central Park on 1800 North, the city rents picnic shelters and other park space.",
+    "buyerNote": "Call the city about service setup for the exact address. If your listing uses a nearby city or a shared ZIP code, confirm the parcel is actually in Sunset before planning the utility transfer.",
+    "utilities": [
+      {
+        "label": "Sunset city utility billing",
+        "detail": "Find city water and garbage connection information, recycling and sewer contacts, and the current fee schedule.",
+        "phone": "801-825-1628",
+        "url": "https://sunsetut.gov/utilities-info/"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Sunset Junior High",
+        "detail": "1610 North 250 West, Sunset.",
+        "url": "https://sunsetjr.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Central Park",
+        "detail": "The city offers park rentals at 85 West 1800 North.",
+        "url": "https://www.sunsetut.gov/211/Bowery-Park-Rentals"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Sunset official city website",
+        "url": "https://www.sunsetut.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Syracuse",
+    "slug": "syracuse",
+    "county": "Davis",
+    "intro": "Syracuse incorporated in 1935. Jensen Nature Park provides a neighborhood walk, and the city is the gateway to the Antelope Island causeway.",
+    "buyerNote": "For a new-build address, run the district’s school lookup for the year you move rather than relying on a model-home flyer. The arrival of Still Water Elementary in west Syracuse prompted a review of nearby attendance boundaries.",
+    "utilities": [
+      {
+        "label": "Syracuse City Utility Billing",
+        "detail": "Use the city’s beginning and terminating service link and ask for the current monthly billing schedule.",
+        "phone": "801-825-1477 (option 2)",
+        "url": "https://syracuseut.gov/178/Utility-Billing"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Syracuse High",
+        "detail": "665 South 2000 West, Syracuse.",
+        "url": "https://shs.davis.k12.ut.us/"
+      },
+      {
+        "label": "Still Water Elementary",
+        "detail": "3462 South 2000 West, Syracuse.",
+        "url": "https://stillwater.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Jensen Nature Park",
+        "detail": "A city park with a pond and a walking path.",
+        "url": "https://www.syracuseut.gov/facilities/facility/details/Jensen-Nature-Park-9"
+      },
+      {
+        "label": "Antelope Island State Park",
+        "detail": "Check the state park’s current entry, hours and causeway information before you go.",
+        "url": "https://stateparks.utah.gov/parks/antelope-island/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Syracuse official city website",
+        "url": "https://syracuseut.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "Davis School District boundary review",
+        "url": "https://www.davis.k12.ut.us/article/2312870"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "West Bountiful",
+    "slug": "west-bountiful",
+    "county": "Davis",
+    "intro": "West Bountiful incorporated in 1948. City Park sits by Pages Lane next to I‑15.",
+    "buyerNote": "When you ask for past utility bills, ask for the irrigation bill as well. West Bountiful lists Bountiful Irrigation as a separate secondary-water contact.",
+    "utilities": [
+      {
+        "label": "West Bountiful Utility Services",
+        "detail": "Start public water and garbage service, confirm the stormwater charge and ask what else is billed for the property.",
+        "phone": "801-292-4486",
+        "url": "https://wbcityut.gov/utility-services/"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "South Davis Sewer District",
+        "detail": "Confirm sewer service and billing for the property with the district.",
+        "phone": "801-295-3469",
+        "url": "https://www.sdsdut.gov/"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "West Bountiful Elementary",
+        "detail": "500 North 800 West, West Bountiful.",
+        "url": "https://westbountiful.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "West Bountiful City Park",
+        "detail": "Find the Pages Lane entrances and city park information.",
+        "url": "https://wbcityut.gov/city-parks-information/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "West Bountiful official city website",
+        "url": "https://wbcityut.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "West Bountiful service providers",
+        "url": "https://wbcityut.gov/important-contacts/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "West Point",
+    "slug": "west-point",
+    "county": "Davis",
+    "intro": "West Point incorporated in 1935. Loy F. Blake Park is one of three city parks and is on North 3500 West.",
+    "buyerNote": "Set up a city utility account before your move-in date. On a new build, confirm when the water meter will be set and whether the city account will include secondary water for that lot.",
+    "utilities": [
+      {
+        "label": "West Point utilities",
+        "detail": "Start drinking water, sewer, garbage, recycling and storm drain service. The city bills secondary water where it applies.",
+        "phone": "801-776-0970",
+        "url": "https://www.westpointutah.gov/utilities/start-utility-services"
+      },
+      {
+        "label": "Find your secondary-water provider",
+        "detail": "Enter the property address on the Weber Basin map to see which provider serves it. Check with that provider about connection and billing.",
+        "phone": "801-771-1677",
+        "url": "https://weberbasin.gov/who-is-my-provider"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "West Point Junior High",
+        "detail": "2775 West 550 North, West Point.",
+        "url": "https://westpointjr.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Loy F. Blake Park",
+        "detail": "See facilities and reservation information for the park at 550 North 3500 West.",
+        "url": "https://www.westpointutah.gov/Facilities/Facility/Details/Loy-F-Blake-Park-3"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "West Point official city website",
+        "url": "https://www.westpointutah.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "City secondary-water service",
+        "url": "https://www.westpointutah.gov/255/Secondary-Water"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Woods Cross",
+    "slug": "woods-cross",
+    "county": "Davis",
+    "intro": "Woods Cross incorporated in 1930. It has its own FrontRunner station and access to the Legacy Parkway Trail.",
+    "buyerNote": "If a home inspection shows uneven floors or settlement, ask whether the property is in an area covered by the city’s land-subsidence study. A mapped area is a place to start asking questions, not a diagnosis of the home.",
+    "utilities": [
+      {
+        "label": "Woods Cross City Utilities",
+        "detail": "Confirm city water, stormwater, garbage and recycling services for the address. Sewer service is billed separately by the sewer district.",
+        "phone": "801-292-4421",
+        "url": "https://www.woodscross.gov/179/Utilities"
+      },
+      {
+        "label": "South Davis Sewer District",
+        "detail": "Confirm sewer service and billing for the property with the district.",
+        "phone": "801-295-3469",
+        "url": "https://www.sdsdut.gov/"
+      },
+      {
+        "label": "Rocky Mountain Power",
+        "detail": "Confirm electric service at the address before starting or transferring an account.",
+        "phone": "888-221-7070",
+        "url": "https://www.rockymountainpower.net/faq.html"
+      },
+      {
+        "label": "Enbridge Gas",
+        "detail": "If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.",
+        "phone": "800-323-5517",
+        "url": "https://www.enbridgegas.com/utwyid/start-stop-service"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Davis School District: Find My School",
+        "detail": "Check the street address separately for elementary, junior high and high school. Confirm the school year you plan to enroll.",
+        "url": "https://www.davis.k12.ut.us/page/planning"
+      },
+      {
+        "label": "Woods Cross High",
+        "detail": "600 West 2200 South, Woods Cross.",
+        "url": "https://wxhs.davis.k12.ut.us/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Legacy Parkway Trailhead",
+        "detail": "The city identifies a trail access point at 2425 South near 2300 West.",
+        "url": "https://www.woodscross.gov/238/Living-in-Woods-Cross"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Davis County city directory",
+        "url": "https://www.daviscountyutah.gov/county-info/cities"
+      },
+      {
+        "label": "Woods Cross official city website",
+        "url": "https://www.woodscross.gov/"
+      },
+      {
+        "label": "Davis County property search",
+        "url": "https://www.daviscountyutah.gov/recorder/property-search"
+      },
+      {
+        "label": "Woods Cross subsidence study",
+        "url": "https://woodscross.gov/vertical/Sites/%7B1E8AA2ED-77CC-41F1-8DA8-74322646B85C%7D/uploads/Final_Report_of_Findings_June_2018.pdf"
+      },
+      {
+        "label": "UTA FrontRunner schedule",
+        "url": "https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/750-FrontRunner"
+      }
+    ],
+    "verified": "2026-12-07"
+  }
+]

@@ -1,0 +1,725 @@
+[
+  {
+    "name": "Logan",
+    "slug": "logan",
+    "county": "Cache",
+    "intro": "Logan puts Utah State University, downtown errands, and canyon access in the same city. When you visit, try the routes you’d use on an ordinary weekday as well as the ones you’d take on a weekend.",
+    "buyerNote": "Before you budget for the move, ask Logan about utility setup for the exact address, and ask the seller for a year of electric and gas bills. That tells you more about an older home’s heating costs than the square footage alone.",
+    "utilities": [
+      {
+        "label": "Logan City Utility Billing",
+        "detail": "Start or transfer municipal service. The city links to its setup forms and explains how water and sewer are billed.",
+        "phone": "435-716-9208",
+        "url": "https://www.loganutah.gov/government/departments/finance/treasurer_and_utility_billing/index.php"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Logan City School District",
+        "detail": "Start with the district’s address-based boundary and bus-stop information for the home you’re considering. Confirm the school and enrollment year directly with the district.",
+        "url": "https://loganschools.org/boundariesandbusstops"
+      },
+      {
+        "label": "Logan High School",
+        "detail": "High school in Logan.",
+        "url": "https://lhs.loganschools.org/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Logan parks and trails",
+        "detail": "Use the city’s trail guide to see which routes and trailheads are closest to the home.",
+        "url": "https://www.loganutah.gov/government/departments/parks_and_recreation/parks_and_trails/index.php"
+      },
+      {
+        "label": "Utah State University",
+        "detail": "Check the campus map if a university commute or access to campus is part of your decision.",
+        "url": "https://www.usu.edu/map/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Logan City Utility Billing",
+        "url": "https://www.loganutah.gov/government/departments/finance/treasurer_and_utility_billing/index.php"
+      },
+      {
+        "label": "Logan City School District",
+        "url": "https://loganschools.org/boundariesandbusstops"
+      },
+      {
+        "label": "Logan parks and trails",
+        "url": "https://www.loganutah.gov/government/departments/parks_and_recreation/parks_and_trails/index.php"
+      },
+      {
+        "label": "Utah State University",
+        "url": "https://www.usu.edu/map/"
+      },
+      {
+        "label": "City of Logan",
+        "url": "https://www.loganutah.gov/"
+      },
+      {
+        "label": "Logan High School",
+        "url": "https://lhs.loganschools.org/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "North Logan",
+    "slug": "north-logan",
+    "county": "Cache",
+    "intro": "North Logan sits just north of Logan. Elk Ridge Park gives you a useful stop when you’re trying out the routes between the homes you’re seeing, work, and everyday errands.",
+    "buyerNote": "Use the street address to confirm city service, then ask whether outdoor watering is billed separately and who handles power. Don’t carry the answers over from another house on your shortlist.",
+    "utilities": [
+      {
+        "label": "North Logan City Utilities",
+        "detail": "Use the city’s service agreement and billing page for municipal water, sewer, and garbage questions.",
+        "phone": "435-752-1310",
+        "url": "https://northlogancity.gov/utilities"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Cache County School District",
+        "detail": "Check the district’s boundary map and confirm the assigned school for the address instead of using the nearest school on the map.",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "North Park Elementary",
+        "detail": "Elementary school in North Logan.",
+        "url": "https://northpark.ccsdut.org/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Elk Ridge Park",
+        "detail": "Start here for a playground and a look at North Logan’s city parks.",
+        "url": "https://northlogancity.gov/parks/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "North Logan City Utilities",
+        "url": "https://northlogancity.gov/utilities"
+      },
+      {
+        "label": "Cache County School District",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Elk Ridge Park",
+        "url": "https://northlogancity.gov/parks/"
+      },
+      {
+        "label": "North Logan City contact directory",
+        "url": "https://northlogancity.gov/contact-us/"
+      },
+      {
+        "label": "North Park Elementary",
+        "url": "https://northpark.ccsdut.org/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Hyde Park",
+    "slug": "hyde-park",
+    "county": "Cache",
+    "intro": "Hyde Park is in northern Cache Valley. If you’re comparing it with North Logan and Smithfield, drive the routes you’ll use most often before you decide between them.",
+    "buyerNote": "Ask the city and seller how the property’s outdoor watering is set up. A finished yard can look similar from house to house, but don’t assume the water source, restrictions, or billing are the same.",
+    "utilities": [
+      {
+        "label": "Hyde Park City Utilities",
+        "detail": "Start with the city for utility setup and the current trash, recycling, and optional green-waste information.",
+        "phone": "435-563-6507",
+        "url": "https://www.hpcutah.gov/utilities"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Cache County School District",
+        "detail": "Use Cache County School District’s boundaries for the address and confirm the school for your student’s grade and enrollment year.",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Cedar Ridge Elementary",
+        "detail": "Elementary school in Hyde Park.",
+        "url": "https://cedarridge.ccsdut.org/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Hyde Park city parks and courts",
+        "detail": "The city’s reservations page leads to parks and fields; there are pickleball and basketball courts and a playground by the city offices.",
+        "url": "https://www.hpcutah.gov/payments-reservations"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hyde Park City Utilities",
+        "url": "https://www.hpcutah.gov/utilities"
+      },
+      {
+        "label": "Cache County School District",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Hyde Park city parks and courts",
+        "url": "https://www.hpcutah.gov/payments-reservations"
+      },
+      {
+        "label": "Hyde Park City",
+        "url": "https://www.hpcutah.gov/"
+      },
+      {
+        "label": "Cedar Ridge Elementary",
+        "url": "https://cedarridge.ccsdut.org/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Hyrum",
+    "slug": "hyrum",
+    "county": "Cache",
+    "intro": "Hyrum is in southern Cache Valley. Take a drive to the reservoir as well as the places you’ll go every week to see how the location works for you.",
+    "buyerNote": "For a house with a large yard, ask which water source serves the landscaping and what the current owner pays. Verify the address with Hyrum Utility Billing before assuming city service.",
+    "utilities": [
+      {
+        "label": "Hyrum City Utility Billing",
+        "detail": "Contact the city for account setup and the services available at the property.",
+        "phone": "435-245-6033",
+        "url": "https://www.hyrumcity.gov/573/Utility-Billing"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Cache County School District",
+        "detail": "Check the district map for the address and confirm the assigned school with Cache County School District.",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Mountain Crest High School",
+        "detail": "High school in Hyrum.",
+        "url": "https://mountaincrest.ccsdut.org/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Hyrum State Park",
+        "detail": "The reservoir is a local stop for boating, fishing, and time by the water. Check Utah State Parks for current conditions and access.",
+        "url": "https://stateparks.utah.gov/parks/hyrum/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hyrum City Utility Billing",
+        "url": "https://www.hyrumcity.gov/573/Utility-Billing"
+      },
+      {
+        "label": "Cache County School District",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Hyrum State Park",
+        "url": "https://stateparks.utah.gov/parks/hyrum/"
+      },
+      {
+        "label": "Hyrum City sewer services",
+        "url": "https://www.hyrumcity.gov/484/Sewer"
+      },
+      {
+        "label": "Mountain Crest High School",
+        "url": "https://mountaincrest.ccsdut.org/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Smithfield",
+    "slug": "smithfield",
+    "county": "Cache",
+    "intro": "Smithfield is north of Logan. When you tour, try your Logan commute and spend a little time around Mack Park or another place you’d use regularly.",
+    "buyerNote": "The city lists water, sewer, stormwater, trash and recycling for properties inside city limits. Ask about electricity, heating costs, and any separate irrigation before you compare total monthly costs.",
+    "utilities": [
+      {
+        "label": "Smithfield City Utility Account Information",
+        "detail": "Check municipal services and billing options, then contact the city to set up your account.",
+        "phone": "435-563-6226",
+        "url": "https://smithfieldutah.gov/213/Utility-Account-Information"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Cache County School District",
+        "detail": "Use the district’s current boundary information and verify the school tied to the property’s address.",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Sky View High School",
+        "detail": "High school in Smithfield.",
+        "url": "https://skyview.ccsdut.org/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Mack Park",
+        "detail": "Smithfield Recreation’s city park directory shows Mack Park along with other parks and facilities.",
+        "url": "https://smithfieldrecreation.com/city-parks/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Smithfield City Utility Account Information",
+        "url": "https://smithfieldutah.gov/213/Utility-Account-Information"
+      },
+      {
+        "label": "Cache County School District",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Mack Park",
+        "url": "https://smithfieldrecreation.com/city-parks/"
+      },
+      {
+        "label": "Smithfield Utility Billing contact",
+        "url": "https://smithfieldutah.gov/299/Residential-Garbage-Service"
+      },
+      {
+        "label": "Sky View High School",
+        "url": "https://skyview.ccsdut.org/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Providence",
+    "slug": "providence",
+    "county": "Cache",
+    "intro": "Providence is southeast of Logan on the Cache Valley side of the mountains. Visit Von Baer Park and drive to the errands and appointments that matter to you.",
+    "buyerNote": "If you’re touring a hillside lot, look at the driveway grade, where water runs off, and how you’d handle snow. Separately, ask the city about utility setup at the address.",
+    "utilities": [
+      {
+        "label": "Providence City Office",
+        "detail": "Start with the city to confirm water and sewer service and how to open a residential utility account.",
+        "phone": "435-752-9441",
+        "url": "https://www.utah.gov/pmn/sitemap/publicbody/1834.html"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Cache County School District",
+        "detail": "Check the home against the district’s boundary information and confirm the assigned school and enrollment year with the district.",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Providence Elementary",
+        "detail": "Elementary school in Providence.",
+        "url": "https://providence.ccsdut.org/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Von Baer Park",
+        "detail": "Providence lists Von Baer among its city parks; check current park and reservation information before making plans.",
+        "url": "https://www.providencecity.com/media/8946#page=175"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Providence City Office",
+        "url": "https://www.utah.gov/pmn/sitemap/publicbody/1834.html"
+      },
+      {
+        "label": "Cache County School District",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Von Baer Park",
+        "url": "https://www.providencecity.com/media/8946#page=175"
+      },
+      {
+        "label": "Providence City code: utility service",
+        "url": "https://www.providencecity.com/media/8951#page=188"
+      },
+      {
+        "label": "Utah Department of Commerce: Providence City contact",
+        "url": "https://commerce.utah.gov/2021/11/15/business-licensing/"
+      },
+      {
+        "label": "Providence Elementary",
+        "url": "https://providence.ccsdut.org/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Nibley",
+    "slug": "nibley",
+    "county": "Cache",
+    "intro": "Nibley is south of Logan. Virgil Gibbons Heritage Park and Firefly Park are two stops to make if you want to see more of the city than the street where you’re touring.",
+    "buyerNote": "Call about water, sewer and trash service at the specific address. If the yard is part of your decision, get the irrigation and summer water details from the seller before you set a monthly budget.",
+    "utilities": [
+      {
+        "label": "Nibley City Utilities",
+        "detail": "Check the city’s utility information for account setup and garbage service, or call the city with the property address.",
+        "phone": "435-752-0431",
+        "url": "https://nibleycity.gov/utilities/"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Cache County School District",
+        "detail": "Check district boundaries by address instead of assuming the closest school is the assigned one.",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Nibley Elementary",
+        "detail": "Elementary school in Nibley.",
+        "url": "https://nibley.ccsdut.org/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Virgil Gibbons Heritage Park",
+        "detail": "The city lists a playground, reservable pavilions, and restrooms.",
+        "url": "https://nibleycity.gov/nibley-city-parks/"
+      },
+      {
+        "label": "Firefly Park",
+        "detail": "See the playground and outdoor classroom on the city park listing.",
+        "url": "https://nibleycity.gov/nibley-city-parks/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Nibley City Utilities",
+        "url": "https://nibleycity.gov/utilities/"
+      },
+      {
+        "label": "Cache County School District",
+        "url": "https://www.ccsdut.org/our-schools/boundaries"
+      },
+      {
+        "label": "Virgil Gibbons Heritage Park",
+        "url": "https://nibleycity.gov/nibley-city-parks/"
+      },
+      {
+        "label": "Nibley Elementary",
+        "url": "https://nibley.ccsdut.org/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Brigham City",
+    "slug": "brigham-city",
+    "county": "Box Elder",
+    "intro": "Brigham City is the Box Elder County seat. Get a feel for the city around Main Street, then head west to the Bear River Migratory Bird Refuge for a completely different view.",
+    "buyerNote": "Start with the city for power and other municipal services; then ask which bills are separate and request actual usage from the seller. This is especially helpful if you’re comparing an older home with a newer one.",
+    "utilities": [
+      {
+        "label": "Brigham City Utilities",
+        "detail": "Use the city’s utility information to start service and verify municipal power and other services at the address.",
+        "phone": "435-734-6601",
+        "url": "https://www.bcutah.gov/page/utilities-information"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Box Elder School District",
+        "detail": "Use the district’s school directory as a starting point, then ask which school serves the exact address and grade.",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "Box Elder High School",
+        "detail": "High school in Brigham City.",
+        "url": "https://www.behs.besd.net/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Rees Pioneer Park",
+        "detail": "Check Brigham City’s park and pavilion directory before visiting.",
+        "url": "https://www.bcutah.gov/o/brighamcity/page/parks-and-boweries"
+      },
+      {
+        "label": "Bear River Migratory Bird Refuge",
+        "detail": "The U.S. Fish & Wildlife Service lists the refuge’s observation trails and self-guided auto route.",
+        "url": "https://www.fws.gov/locations/bear-river-migratory-bird-refuge"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Brigham City Utilities",
+        "url": "https://www.bcutah.gov/page/utilities-information"
+      },
+      {
+        "label": "Box Elder School District",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "Rees Pioneer Park",
+        "url": "https://www.bcutah.gov/o/brighamcity/page/parks-and-boweries"
+      },
+      {
+        "label": "Bear River Migratory Bird Refuge",
+        "url": "https://www.fws.gov/locations/bear-river-migratory-bird-refuge"
+      },
+      {
+        "label": "Brigham City utility contact",
+        "url": "https://www.bcutah.gov/article/2330874"
+      },
+      {
+        "label": "Box Elder High School",
+        "url": "https://www.behs.besd.net/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Tremonton",
+    "slug": "tremonton",
+    "county": "Box Elder",
+    "intro": "Tremonton is in the Bear River Valley near I-15 and I-84. A walk around downtown is a good counterpart to driving the routes you’ll actually use.",
+    "buyerNote": "Check with the city on water, sewer and trash for the exact address. If a listing just outside town uses a Tremonton mailing address, ask who really supplies those services before budgeting.",
+    "utilities": [
+      {
+        "label": "Tremonton City",
+        "detail": "Start with the city for water, sewer, storm-drain and garbage service setup; the city home page links to online bill pay.",
+        "phone": "435-257-9500",
+        "url": "https://tremontoncity.gov/"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Box Elder School District",
+        "detail": "Check the district’s school directory and confirm the school assigned to the address. Don’t assume two addresses with the same mailing city have the same assignment.",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "North Park Elementary",
+        "detail": "Elementary school in Tremonton.",
+        "url": "https://www.northpark.besd.net/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Tremonton public art and community events",
+        "detail": "Look for the city’s public art and events downtown; the city calendar posts current community dates.",
+        "url": "https://tremontoncity.gov/calendar"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tremonton City",
+        "url": "https://tremontoncity.gov/"
+      },
+      {
+        "label": "Box Elder School District",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "Tremonton public art and community events",
+        "url": "https://tremontoncity.gov/calendar"
+      },
+      {
+        "label": "Tremonton utility service agreement",
+        "url": "https://tremontoncity.gov/wp-content/uploads/2023/11/UTILITY-SERVICE-AGREEMENT-11-23.pdf#page=1"
+      },
+      {
+        "label": "Tremonton public art tour brochure",
+        "url": "https://tremontoncity.gov/wp-content/uploads/2025/03/New-Art-Tour-Brochure-25.pdf#page=1"
+      },
+      {
+        "label": "North Park Elementary",
+        "url": "https://www.northpark.besd.net/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Perry",
+    "slug": "perry",
+    "county": "Box Elder",
+    "intro": "Perry is just south of Brigham City along the foothills. If you visit a house there, add a stop at Centennial Park and try your usual drive up or down the corridor.",
+    "buyerNote": "Check where the property sits relative to the city boundary, who supplies its drinking and landscape water, and which services are on the municipal bill. Ask the seller how the yard is watered before you count on an irrigation system.",
+    "utilities": [
+      {
+        "label": "Perry City Office",
+        "detail": "Start with the city for the utility application and municipal service at the property address.",
+        "phone": "435-723-6461",
+        "url": "https://www.perrycityut.gov/perry-city-contact-us.htm"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Box Elder School District",
+        "detail": "Look up the Box Elder district’s schools, then confirm address-based assignment with the district.",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "Three Mile Creek Elementary",
+        "detail": "Elementary school in Perry.",
+        "url": "https://www.threemilecreek.besd.net/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Centennial Park",
+        "detail": "Perry lists Centennial Park at 1155 W 3000 S in its municipal park directory.",
+        "url": "https://www.perrycityut.gov/city-parks.htm"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Perry City Office",
+        "url": "https://www.perrycityut.gov/perry-city-contact-us.htm"
+      },
+      {
+        "label": "Box Elder School District",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "Centennial Park",
+        "url": "https://www.perrycityut.gov/city-parks.htm"
+      },
+      {
+        "label": "Perry City utility application link",
+        "url": "https://www.perrycityut.gov/"
+      },
+      {
+        "label": "Box Elder County utility contacts",
+        "url": "https://www.boxeldercountyut.gov/409/Utility-Post-Office-Contact-Information"
+      },
+      {
+        "label": "Three Mile Creek Elementary",
+        "url": "https://www.threemilecreek.besd.net/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Willard",
+    "slug": "willard",
+    "county": "Box Elder",
+    "intro": "Willard sits between the foothills and the bay. It’s worth seeing both the part of town you’d live in and the state park while you’re there.",
+    "buyerNote": "Willard and South Willard are not the same service area. Confirm drinking water, sewer, and any irrigation service for the parcel, especially if the listing is outside the city limits.",
+    "utilities": [
+      {
+        "label": "Willard City Public Works",
+        "detail": "Check the city’s water, sewer, and garbage resources, and call the city office to confirm setup.",
+        "phone": "435-734-9881",
+        "url": "https://www.willardcityut.gov/publicworks"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Box Elder School District",
+        "detail": "Confirm the assigned school with Box Elder School District using the property address and student’s grade.",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "Willard Elementary",
+        "detail": "Elementary school in Willard.",
+        "url": "https://www.willard.besd.net/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Willard Bay State Park",
+        "detail": "Check state park information for swimming, boating, camping, and conditions.",
+        "url": "https://stateparks.utah.gov/parks/willard-bay/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Willard City Public Works",
+        "url": "https://www.willardcityut.gov/publicworks"
+      },
+      {
+        "label": "Box Elder School District",
+        "url": "https://www.besd.net/o/besd"
+      },
+      {
+        "label": "Willard Bay State Park",
+        "url": "https://stateparks.utah.gov/parks/willard-bay/"
+      },
+      {
+        "label": "Willard City office contact",
+        "url": "https://www.willardcityut.gov/contactus"
+      },
+      {
+        "label": "Box Elder County utility contacts",
+        "url": "https://www.boxeldercountyut.gov/409/Utility-Post-Office-Contact-Information"
+      },
+      {
+        "label": "Willard Elementary",
+        "url": "https://www.willard.besd.net/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Morgan City",
+    "slug": "morgan",
+    "county": "Morgan",
+    "intro": "Morgan City sits along the Weber River. A stop at Riverside Park gives you a better feel for town than a drive straight from the freeway to the house.",
+    "buyerNote": "A Morgan mailing address doesn’t tell you who supplies utilities. Confirm whether the property is inside Morgan City limits; buyers looking in Mountain Green or elsewhere in the county should verify providers separately.",
+    "utilities": [
+      {
+        "label": "Morgan City Utilities",
+        "detail": "Morgan City lists electric, water, sewer and garbage for city residents. Start with the city office and verify service for the property.",
+        "phone": "801-829-3461",
+        "url": "https://www.morganutah.gov/1305/Forms-Directory"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Morgan School District",
+        "detail": "Compare the district’s school and transportation information and confirm the assigned school for the property address.",
+        "url": "https://www.morgansd.org/about"
+      },
+      {
+        "label": "Morgan High School",
+        "detail": "High school in Morgan City.",
+        "url": "https://www.morgansd.org/mhs-home-page"
+      }
+    ],
+    "places": [
+      {
+        "label": "Riverside Park",
+        "detail": "Morgan City lists the park on its recreation page. Visit for a look at the public space by the Weber River.",
+        "url": "https://www.morganutah.gov/1252/Parks-and-Recreation"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Morgan City Utilities",
+        "url": "https://www.morganutah.gov/1305/Forms-Directory"
+      },
+      {
+        "label": "Morgan School District",
+        "url": "https://www.morgansd.org/about"
+      },
+      {
+        "label": "Riverside Park",
+        "url": "https://www.morganutah.gov/1252/Parks-and-Recreation"
+      },
+      {
+        "label": "Morgan City utility setup",
+        "url": "https://www.morganutah.gov/DocumentCenter/View/318/Utility-Service-Agreement"
+      },
+      {
+        "label": "Morgan School District transportation",
+        "url": "https://www.morgansd.org/transportation"
+      },
+      {
+        "label": "Morgan High School",
+        "url": "https://www.morgansd.org/mhs-home-page"
+      }
+    ],
+    "verified": "2026-12-07"
+  }
+]

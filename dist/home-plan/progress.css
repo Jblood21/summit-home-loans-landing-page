@@ -1,0 +1,33 @@
+.home-plan .plan-progress-section{padding-block:clamp(1.7rem,4.7vw,3.5rem);background:#f6f3ee;border-bottom:1px solid #ded8d0}
+.home-plan .plan-progress-panel{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(1.3rem,3.1vw,3rem);align-items:start;border:1px solid #ddd6cb;border-top:4px solid #7a776d;border-radius:4px;background:#fff;padding:clamp(1rem,3vw,2rem)}
+.home-plan .plan-progress-panel h2,.home-plan .plan-progress-panel h3{color:#10253a;line-height:1.08;margin:0 0 .42em}
+.home-plan .plan-progress-panel h2{font-size:clamp(1.9rem,3.8vw,3.1rem)}
+.home-plan .plan-progress-panel h3{font-size:1.22rem}
+.home-plan .plan-progress-panel p{margin:0 0 .7rem;color:#4d5962}
+.home-plan #plan-progress{appearance:none;display:block;width:100%;height:.63rem;margin:.75rem 0 .43rem;border:0;overflow:hidden;border-radius:999px;background:#eae6df;accent-color:#355b7b}
+.home-plan #plan-progress::-webkit-progress-bar{background:#eae6df}
+.home-plan #plan-progress::-webkit-progress-value{background:#355b7b}
+.home-plan #plan-progress::-moz-progress-bar{background:#355b7b}
+.home-plan #plan-progress-text{font-weight:680;font-size:.9rem;color:#344b60}
+.home-plan .plan-progress-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;list-style:none;padding:0;margin:.9rem 0 0}
+.home-plan .plan-progress-steps li{min-width:0;border-top:1px solid #ded8d0;padding-top:.6rem}
+.home-plan .plan-progress-steps a{display:block;font-weight:720;text-underline-offset:.22em}
+.home-plan [data-plan-step]{display:block;font-size:.82rem;margin-top:.25rem;color:#56636a}
+.home-plan [data-plan-step][data-complete=true]{color:#285a61;font-weight:760}
+.home-plan .plan-store-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.home-plan .plan-store-actions button{min-height:44px;border:1px solid #9caaaf;padding:.38rem .65rem;border-radius:4px;background:#fff;color:#193b45;font:inherit;font-size:.91rem;font-weight:710;cursor:pointer}
+.home-plan #plan-save{background:#225789;border-color:#225789;color:#fff}
+.home-plan #plan-save:hover{background:#194571}
+.home-plan .plan-store-actions button:disabled{border-color:#ddd9d0;color:#626a70;background:#efede8;cursor:default}
+.home-plan #plan-store-status{font-size:.91rem;margin:.62rem 0 0;font-weight:630}
+.home-plan #plan-store-status:empty{display:none}
+.home-plan .plan-confirm-timing,.home-plan .plan-timing-review label:has(#plan-confirm-timing){display:flex;align-items:center;gap:.55rem;padding:.55rem 0;color:#30475a;font-weight:700;min-height:44px}
+.home-plan .plan-timing-review{padding-block:clamp(1.7rem,4.3vw,3.5rem);background:#f6f3ee;border-top:1px solid #ded8d0}
+.home-plan .plan-timing-review h2{margin:0 0 .44em;line-height:1.08;font-size:clamp(1.85rem,3.45vw,2.85rem)}
+.home-plan .plan-timing-review p{margin:0 0 .65rem;max-width:65ch;color:#4d5962}
+.home-plan .plan-timing-review label:has(#plan-confirm-timing:disabled){color:#5b6267}
+.home-plan .plan-timing-review a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.22em}
+.home-plan #plan-confirm-timing{width:1.12rem;height:1.12rem;margin:0;accent-color:#315d80;flex:none}
+@media(max-width:720px){.home-plan .plan-progress-panel{grid-template-columns:1fr}}
+@media(max-width:360px){.home-plan .plan-progress-steps{grid-template-columns:1fr;gap:.5rem}}
+@media print{.home-plan .plan-progress-section,.home-plan .plan-timing-review,.home-plan .plan-confirm-timing{display:none!important}}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Compare mortgage options | Summit Home Loans</title>
+<link rel="stylesheet" href="/quote.css">
+<script type="module" src="/quote-ui.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="frame">
+<img src="/logo.svg" width="166" height="78" alt="Summit Home Loans">
+<a class="phone" href="tel:+18018558535">Call Summit <span>801-855-8535</span></a>
+</div></header>
+<main id="main" class="frame">
+<section class="intro" aria-labelledby="page-title">
+<h1 id="page-title">Compare mortgage options.</h1>
+<p>See how the payment, cash to close and loan costs change with each option.</p>
+</section>
+<noscript><p class="notice">Online comparisons need JavaScript. Call Summit at <a href="tel:+18018558535">801-855-8535</a> to talk through your options.</p></noscript>
+<p id="meta-status" class="notice" role="status">Checking whether online pricing is available.</p>
+<form id="quote-form" class="quote-form" hidden autocomplete="off" method="post" action="/api/quote">
+<div class="form-heading">
+<div><h2>Your purchase</h2><p>Compare 30-year fixed loans for a one-unit primary home.</p></div>
+<p>We use the details you enter to calculate your options. No name, email or property address is needed.</p>
+</div>
+<div class="fields">
+<label>Property county<select name="countyFips" required><option value="">Choose a county</option></select></label>
+<label>Purchase price ($)<input name="price" type="number" min="1000" max="100000000" step="1" inputmode="numeric" required></label>
+<label>Estimated credit score<input name="fico" type="number" min="300" max="850" step="1" inputmode="numeric" required></label>
+<label>First-time buyer<select name="firstTimeBuyer" required><option value="">Choose one</option><option value="true">Yes</option><option value="false">No</option></select></label>
+<label>Property type<select name="propertyType"><option value="single-family">Single-family home</option></select></label>
+<label>How you’ll use the property<select name="occupancy"><option value="primary">Primary home</option></select></label>
+<label>Units<select name="units"><option value="1">One</option></select></label>
+<label>Property taxes per year ($)<input name="annualTax" type="number" min="0" max="1000000" step=".01" inputmode="decimal" required></label>
+<label>Homeowners insurance per year ($)<input name="annualInsurance" type="number" min="0" max="1000000" step=".01" inputmode="decimal" required></label>
+<label>HOA dues per month ($)<input name="monthlyHoa" type="number" min="0" max="100000" step=".01" inputmode="decimal" required></label>
+</div>
+<div class="form-actions"><button type="submit">Compare my options</button><span>Enter 0 if there’s no charge.</span><a class="assumptions-link" href="/rate-assumptions">See rate assumptions</a></div>
+</form>
+<p id="quote-message" class="notice" role="status" hidden></p>
+<section id="quote-result" class="result" aria-labelledby="results-title" hidden>
+<div class="result-heading">
+<div><h2 id="results-title" tabindex="-1">Your mortgage options</h2><p id="quote-freshness"></p><a class="assumptions-link" href="/rate-assumptions">See rate assumptions</a></div>
+<button class="quiet" id="print-quote" type="button">Print or save PDF</button>
+</div>
+<p id="quote-input-summary" class="input-summary"></p>
+<div id="quote-table" class="comparison"></div>
+<div id="quote-cards" class="comparison-cards"></div>
+<div class="result-actions">
+<p>Want to talk through the differences?</p>
+<a class="button" href="tel:+18018558535">Call Summit</a>
+<a class="button quiet" id="apply-link" hidden>Apply with Summit</a>
+</div>
+</section>
+</main>
+<footer class="frame site-footer">
+<span>Summit Home Loans</span><a href="tel:+18018558535">801-855-8535</a>
+</footer>
+</body>
+</html>

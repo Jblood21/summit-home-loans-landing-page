@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Put the details for a personalized Summit Home Loans mortgage quote in one place.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mortgage Rates &amp; Quotes | Summit Home Loans</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/architecture.css">
+<link rel="stylesheet" href="/whole.css">
+<link rel="stylesheet" href="/summit-homepage.css">
+<link rel="stylesheet" href="/mortgage-rates/rates.css">
+
+<link rel="stylesheet" href="/summit-modern-system.css"><link rel="stylesheet" href="/summit-contact.css"><link rel="stylesheet" href="/rate-assumptions.css"><link rel="stylesheet" href="/mortgage-rates/wizard.css"><script type="module" src="/mortgage-rates/wizard.mjs"></script></head>
+<body class="atlas summit-whole summit-rates">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="layout">
+    <a class="brand" href="/" aria-label="Summit Home Loans home"><img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans"></a>
+    <nav aria-label="Main navigation" class="desktop-links">
+      <a href="/buy/">Buy</a><a href="/refinance/">Refinance</a><a href="/mortgage-rates/" aria-current="page">Rates</a><a href="/tools/">Tools</a><a href="/realtors/">For Realtors</a><a href="/about/">About</a>
+    </nav>
+    <div class="mast-utilities"><a class="mast-client" href="/client-help/">Client help</a><a class="mast-call" href="tel:+18018558535">Call Summit</a></div>
+    <details class="mobile-links">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="/buy/">Buy</a><a href="/refinance/">Refinance</a><a href="/mortgage-rates/" aria-current="page">Rates</a><a href="/tools/">Tools</a><a href="/realtors/">For Realtors</a><a href="/about/">About</a><a href="/client-help/">Client help</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+  <section class="rates-hero" aria-labelledby="rates-title">
+    <div class="layout rates-hero-grid">
+      <div>
+        <h1 id="rates-title">Customize your live rate quote</h1>
+        <p>There’s a lot that goes into finding the right rate. You should be able to get a real quote you can use to start looking at homes, without jumping through hoops. Tell us a little about the loan, and we’ll compare up to three options so you can see what you’d pay each month and what you’d need at closing.</p>
+      </div>
+      <div class="rates-call">
+        <p>Want to talk it through? Call a local Summit advisor for help with loan options and pricing.</p>
+<p class="summit-rate-assumptions-link"><a href="/rate-assumptions/">See rate assumptions</a></p>
+        <a class="whole-action" href="tel:+18018558535">Call 801-855-8535</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rates-work" aria-label="Rate quote form">
+    <div class="layout rates-work-grid">
+      <form id="summit-quote-wizard" class="rates-sheet quote-wizard" novalidate autocomplete="off">
+  <p class="qw-local-status" id="qw-status"><strong>Sample pricing only.</strong> Try a comparison and download the PDF. The rates and APRs are hypothetical, not available Summit pricing.</p>
+  <div class="qw-progress-group" hidden>
+    <div class="qw-progress-meta"><span id="qw-step-count">Step 1 of 3</span><span id="qw-progress-percent" aria-hidden="true">0% complete</span></div>
+    <progress id="qw-progress-meter" max="3" value="0" aria-label="Quote progress"></progress>
+  <ol class="qw-progress" aria-label="Quote steps">
+    <li aria-current="step">1. Your loan</li><li>2. The property</li><li>3. Credit and costs</li>
+  </ol>
+  </div>
+  <div id="qw-interaction" hidden>
+    <section class="qw-step" data-step="0" aria-labelledby="qw-loan">
+      <h3 id="qw-loan" tabindex="-1">What are you looking to do?</h3>
+      <fieldset class="rates-mode">
+        <legend>Loan purpose</legend>
+        <label><input type="radio" name="purpose" value="purchase" checked> Buy a home</label>
+        <label><input type="radio" name="purpose" value="refinance"> Refinance</label>
+      </fieldset>
+      <div class="rates-fields qw-fields">
+        <label>How will you use the home?
+          <select name="occupancy" required><option value="">Choose one</option><option>Primary home</option><option>Second home</option><option>Investment property</option><option>Not sure yet</option></select>
+        </label>
+        <label data-purchase>Are you a first-time buyer?
+          <select name="firstTime" required><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Not sure</option></select>
+        </label>
+
+        <label>Loan term
+          <select name="term"><option value="30">30-year fixed</option><option value="20">20-year fixed</option><option value="15">15-year fixed</option><option value="10">10-year fixed</option></select>
+        </label>
+      </div>
+      <fieldset class="qw-loan-picker"><legend>Choose up to three loan options</legend><p id="qw-pick-help">Pick the options you want to see side by side.</p><div id="qw-loans" aria-describedby="qw-pick-help"></div><p class="qw-field-note" id="qw-picked" aria-live="polite"></p></fieldset>
+    </section>
+    <section class="qw-step" data-step="1" aria-labelledby="qw-property" hidden>
+      <h3 id="qw-property" tabindex="-1">Tell us about the home</h3>
+      <div class="rates-fields qw-fields">
+        <label>Property ZIP code
+          <input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="Enter a five-digit ZIP code" aria-describedby="qw-zip-detail" required>
+        </label>
+
+        <label class="qw-wide">Property type
+          <select name="property" required><option value="">Choose one</option><option>Single-family home</option><option>Townhome</option><option>Condo</option><option>2–4 unit property</option><option>Manufactured home</option><option>Other or not sure</option></select>
+        </label>
+        <label><span id="rates-price-label">Purchase price ($)</span>
+          <input name="price" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="450000" required>
+        </label>
+        <label id="qw-refi" hidden><span>New loan amount ($)</span>
+          <input name="funds" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="355000">
+        </label>
+      </div>
+      <p id="qw-zip-detail" class="qw-field-note" aria-live="polite">County is looked up from the ZIP code when it’s clear.</p><div id="qw-down-payments"></div>
+    </section>
+    <section class="qw-step" data-step="2" aria-labelledby="qw-credit" hidden>
+      <h3 id="qw-credit" tabindex="-1">Credit and monthly costs</h3>
+      <div class="rates-fields qw-fields">
+        <label>Estimated FICO score
+          <select name="creditBand"><option value="">Not sure</option><option>780+</option><option>760–779</option><option>740–759</option><option>720–739</option><option>700–719</option><option>680–699</option><option>660–679</option><option>640–659</option><option>620–639</option><option>600–619</option><option>599 &amp; below</option></select>
+        </label>
+      </div>
+      <p class="qw-field-note">Pick the range you think you’re in. It won’t change the sample rates, and we won’t check your credit.</p>
+      <details class="qw-ownership">
+        <summary>Add property taxes, insurance and dues</summary>
+        <p>These help estimate the full monthly cost. Leave an amount blank if you don’t know it, or enter 0 if there’s no charge.</p>
+        <div class="rates-fields qw-fields">
+          <label>Annual property taxes ($)<input name="annualTax" type="number" inputmode="decimal" min="0" max="1000000" step=".01"></label>
+          <label>Annual homeowners insurance ($)<input name="annualInsurance" type="number" inputmode="decimal" min="0" max="1000000" step=".01"></label>
+          <label>Monthly HOA dues ($)<input name="monthlyHoa" type="number" inputmode="decimal" min="0" max="100000" step=".01"></label>
+        </div>
+      </details>
+    </section>
+    <p id="qw-error" class="qw-field-note" role="alert" hidden></p>
+    <div class="qw-actions">
+      <button class="rates-button" type="button" id="qw-back" hidden>Back</button>
+      <button class="whole-action" type="submit" id="qw-next">Continue</button>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to use the quote form, or call <a href="tel:+18018558535">801-855-8535</a>.</p></noscript>
+</form>
+
+      <div class="rates-sidebar">
+        <section class="rates-outline" aria-labelledby="rates-compare-title">
+          <h2 id="rates-compare-title">What to compare in a quote</h2>
+          <dl>
+            <div><dt>Rate &amp; APR</dt><dd>The interest rate and a broader annual measure that includes certain loan costs.</dd></div>
+            <div><dt>Points &amp; lender fees</dt><dd>What you’d pay up front for the loan and the rate.</dd></div>
+            <div><dt>Monthly payment</dt><dd>What’s included, so you can compare the same costs.</dd></div>
+            <div><dt>Cash to close</dt><dd>What you’d need at closing after payments and credits.</dd></div>
+            <div><dt>Quote date &amp; time</dt><dd>When the lender priced the quote.</dd></div>
+          </dl>
+          <a class="whole-text-link" href="/compare-loan-estimates/">Already have loan estimates? Compare them here.</a>
+        </section>
+
+        <section id="sample-quote-result" class="qw-result" aria-labelledby="qw-result-title" hidden tabindex="-1">
+      <div class="qw-result-header">
+        <div class="qw-report-brand"><img src="/images/summit-logo.svg" alt="Summit Home Loans" width="154" height="73"><div><h2 id="qw-result-title">Home financing comparison</h2><p id="qw-result-meta"></p></div></div>
+        <p class="qw-sample-tag"><strong>Sample only. Not a live quote.</strong> Rates, APRs and fees are hypothetical and aren’t available terms or a rate lock.</p>
+      </div>
+      <h3>Loan assumptions</h3>
+      <dl id="qw-assumptions" class="qw-assumptions"></dl>
+      <h3>Monthly payment comparison</h3>
+      <div class="qw-table-wrap" tabindex="0" role="region" aria-label="Monthly payment comparison">
+        <table id="qw-result-table" aria-label="Monthly payment comparison"></table>
+      </div>
+      <h3>Estimated cash to close</h3>
+      <div class="qw-table-wrap" tabindex="0" role="region" aria-label="Estimated cash to close">
+        <table id="qw-closing-table" aria-label="Estimated cash to close"></table>
+      </div>
+      <div class="qw-takeaway"><strong>What stands out</strong><p id="qw-takeaway"></p></div>
+      <p id="qw-result-note" class="qw-field-note"></p>
+      <div class="qw-actions">
+        <button class="whole-action" id="qw-download" type="button">Download comparison PDF</button>
+        <button class="rates-button" id="qw-edit" type="button">Edit my options</button>
+        <a class="rates-button" href="tel:+18018558535">Call Summit for an actual quote</a>
+        <a href="/rate-assumptions/">See rate assumptions</a>
+      </div>
+      <p id="qw-result-feedback" class="qw-field-note" role="status"></p>
+    </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="rates-related" aria-labelledby="rates-related-title">
+    <div class="layout rates-related-grid">
+      <h2 id="rates-related-title">Still working out the numbers?</h2>
+      <div><h3><a href="/home-plan/">Make a Home Plan</a></h3><p>Get clear on your price range and what to do next.</p></div>
+      <div><h3><a href="/buyer-prep/">Get ready to buy</a></h3><p>See what to gather before you start making offers.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="atlas-footer">
+  <div class="layout footer-cols">
+    <div>
+      <strong>Summit Home Loans LLC</strong>
+      <address><a class="summit-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Summit+Home+Loans%2C+375+N+Main+St%2C+Kaysville%2C+UT&amp;query_place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE">375 N Main St, Suite 201<br>Kaysville, UT 84037</a></address>
+      <a href="tel:+18018558535">801-855-8535</a>
+      <small>Company NMLS #1790749</small>
+    </div>
+    <div>
+      <strong>Explore</strong>
+      <a href="/buy/">Buy a home</a>
+      <a href="/refinance/">Refinance</a>
+      <a href="/loan-options/">Loan options</a>
+      <a href="/tools/">Tools</a>
+      <a href="/sitemap/">Site map</a>
+    </div>
+    <div>
+      <strong>Work with Summit</strong>
+      <a href="/client-help/">Client help</a>
+      <a href="/realtors/">Realtor resources</a>
+      <a href="/about/">About and contact</a>
+      <a href="/reviews/">Google reviews</a>
+    </div>
+    <div>
+      <strong>Company</strong>
+      <a href="/privacy-policy/">Privacy policy</a>
+      <a href="/terms-and-conditions/">Terms</a>
+      <a href="/licensing/">Licensing and disclosures</a>
+      <a href="https://www.nmlsconsumeraccess.org/">NMLS Consumer Access</a>
+    </div>
+  </div>
+<div class="layout summit-footer-copyright"><small>© 2026 Summit Home Loans LLC.</small></div></footer>
+</body>
+</html>

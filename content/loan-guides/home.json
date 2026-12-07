@@ -1,0 +1,189 @@
+[
+  {
+    "slug":"conventional",
+    "title":"Conventional home loans",
+    "intro":"You don’t need 20% down to look at a conventional mortgage. The more useful question is whether putting down more saves enough each month to justify tying up more cash.",
+    "fit":"Start here if you’re buying a home and want a baseline for comparing your options. A conventional mortgage is not backed by FHA, VA or USDA. Some conventional loans fit Fannie Mae or Freddie Mac rules; others, including jumbo loans, don’t.",
+    "next":"Bring a price range, the amount you want to put down and the savings you want left after closing. Ask to see the same home with two down payments rather than picking a percentage first.",
+    "summit":"We’ll set the options side by side so you can see the monthly payment, mortgage insurance, cash to close and what you’d still have in the bank. If FHA makes sense for the same home, we’ll include it in the comparison.",
+    "points":[
+      {"label":"Test a smaller down payment","detail":"Some Fannie Mae fixed-rate purchase options allow up to 97% financing when you meet their requirements. Those options don’t apply to every borrower or property."},
+      {"label":"Count mortgage insurance","detail":"When you put less than 20% down, the lender may require private mortgage insurance, or PMI. Compare the payment with PMI included."},
+      {"label":"Separate principal and interest from the full payment","detail":"A fixed interest rate keeps principal and interest steady. Taxes and insurance can still change what you pay each month."}
+    ],
+    "faq":[
+      {"question":"Can I ask to remove PMI later?","answer":"For loans covered by the federal cancellation rules, you can generally ask once the principal balance is scheduled to reach 80% of the home’s original value, if you meet the other conditions. Ask your servicer which rules apply to your loan."},
+      {"question":"Does putting more down always make sense?","answer":"No. Compare how much the payment and mortgage insurance would fall against the extra cash you’d use. Keeping money for repairs or a few months of expenses may matter more to you."}
+    ],
+    "sources":[
+      {"label":"CFPB: What is a conventional loan?","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-conventional-loan-en-117/"},
+      {"label":"Fannie Mae: 97% loan-to-value options","url":"https://singlefamily.fanniemae.com/learning-center/originating-and-underwriting/faqs-97-ltv-options"},
+      {"label":"CFPB: When you can remove PMI","url":"https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/"},
+      {"label":"CFPB: Compare mortgage terms and rates","url":"https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/"}
+    ],
+    "verified":"2026-12-07"
+  },
+  {
+    "slug":"fha",
+    "title":"FHA home loans",
+    "intro":"FHA is worth comparing if a bigger down payment is holding you back or your credit makes a conventional loan harder to qualify for. HUD says a qualifying borrower may be able to put as little as 3.5% down.",
+    "fit":"An FHA-insured mortgage is for a home you’ll live in. You don’t have to be a first-time buyer. Check the home as well as the financing, especially if you’re buying a condo or a property that needs work.",
+    "next":"Bring your price range, available cash and how you plan to use the property. If you’ve picked a home, bring the address and mention any repairs, unusual features or a condo association.",
+    "summit":"We’ll show you the FHA and conventional numbers on the same home: how much you’d need up front, what you’d pay each month, and how mortgage insurance affects each option.",
+    "points":[
+      {"label":"Budget for both FHA insurance charges","detail":"Most FHA loans have an upfront mortgage insurance premium and an annual premium that you pay in monthly installments."},
+      {"label":"Check the county limit","detail":"FHA loan limits vary by county and by the number of units. Check the limit against what you need to borrow, not the advertised home price by itself."},
+      {"label":"Tell us early if someone will help","detail":"Some gift funds can count toward the down payment. Ask what documentation you’ll need before anyone transfers money."}
+    ],
+    "faq":[
+      {"question":"Is 3.5% all I’ll need at closing?","answer":"No. That’s a possible down payment, not a total. Look at closing costs, prepaid items and any confirmed credits as well."},
+      {"question":"Is FHA mortgage insurance the same as conventional PMI?","answer":"No. FHA uses its own premiums and duration rules. Don’t assume the conventional PMI cancellation rules apply. Ask how long monthly insurance would last in the FHA option you’re comparing."}
+    ],
+    "sources":[
+      {"label":"HUD: How FHA can help buyers","url":"https://answers.hud.gov/FHA/s/article/How-can-FHA-help-me-buy-a-home"},
+      {"label":"HUD: FHA mortgage insurance premiums","url":"https://answers.hud.gov/FHA/s/article/What-is-the-FHA-Mortgage-Insurance-Premium-structure-for-forward-mortgage-loans"},
+      {"label":"HUD: FHA mortgage limits search","url":"https://entp.hud.gov/idapp/html/hicostlook.cfm"},
+      {"label":"HUD: FHA Section 203(b) mortgage insurance","url":"https://www.hud.gov/program_offices/housing/sfh/ins/sfh203b"}
+    ],
+    "verified":"2026-12-07"
+  },
+  {
+    "slug":"va-home-loans",
+    "title":"VA home loans",
+    "intro":"If you’ve served or may qualify as a surviving spouse, check your VA benefit before choosing a loan. A VA-backed purchase can often work with no down payment and no monthly mortgage insurance.",
+    "fit":"Ask about a VA purchase loan if you’ll live in the home and may qualify through your service or as an eligible surviving spouse. If you’ve used the benefit before, the amount you have left matters. A Certificate of Eligibility confirms your VA benefit; the lender still has to approve the loan.",
+    "next":"Tell us whether you’ve used a VA loan before, whether it’s still open and whether you have your Certificate of Eligibility. If you’ve picked a home, bring the address and expected price.",
+    "summit":"We’ll help you work through the certificate and prior-use questions, check whether the funding fee applies, and compare what you’d bring to closing with a VA option and another loan where it makes sense.",
+    "points":[
+      {"label":"Check what you have left","detail":"You may be able to use the benefit again if you have remaining entitlement or can restore entitlement you used before. If you kept a home with a VA loan, check this before making an offer."},
+      {"label":"Price the VA funding fee","detail":"The VA charges a one-time fee on many loans, but some borrowers are exempt. Financing the fee raises what you owe; paying it at closing uses cash."},
+      {"label":"Leave room for closing costs","detail":"No down payment doesn’t mean no cash at closing. If the agreed price is higher than the VA appraised value, you may need to bring cash or renegotiate."}
+    ],
+    "faq":[
+      {"question":"Can I use a VA loan again if I still own the first home?","answer":"Possibly. Ask for a review of your remaining entitlement and how a new loan would work while you keep the old one."},
+      {"question":"Does full entitlement mean I automatically qualify at any price?","answer":"No. Full entitlement removes the VA county loan limit for this purpose; the lender still decides what you qualify for, and the property value matters."}
+    ],
+    "sources":[
+      {"label":"VA: Purchase loan eligibility and terms","url":"https://www.va.gov/housing-assistance/home-loans/loan-types/purchase-loan/"},
+      {"label":"VA: Funding fee and closing costs","url":"https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/"},
+      {"label":"VA: Entitlement and loan limits","url":"https://www.va.gov/housing-assistance/home-loans/loan-limits/"}
+    ],
+    "verified":"2026-12-07"
+  },
+  {
+    "slug":"high-balance",
+    "title":"High-balance home loans",
+    "intro":"If you need to borrow more than the national baseline, you may still be able to use a conforming loan. The county, number of units and amount you’ll borrow determine where to start.",
+    "fit":"Ask about high-balance financing if your loan is above the national baseline but within the higher conforming limit for that county and unit count. If the loan is above the applicable county limit, ask about jumbo instead.",
+    "next":"Bring the property address, number of units, price and planned down payment. Ask which loan limit applies to your transaction before you change how much cash you plan to bring.",
+    "summit":"We’ll check the county and unit limit for your price range. If there’s more than one way to finance it, we’ll compare what it would cost to borrow the full amount versus putting enough down to use a smaller loan.",
+    "points":[
+      {"label":"Use the amount borrowed, not the listing price","detail":"On a $940,000 purchase, $94,000 down leaves an $846,000 loan. Putting $70,000 down leaves $870,000 to borrow. The second loan is over the 2027 one-unit baseline, so check the property’s county limit."},
+      {"label":"Use the right year's limit","detail":"FHFA set the 2027 one-unit baseline at $855,400 for loans Fannie Mae and Freddie Mac acquire in 2027. Check the county table and ask which limit your lender will use."},
+      {"label":"Check the terms separately","detail":"A high-balance loan remains conforming, but Fannie Mae has separate high-balance rules. Don’t assume the same down payment or eligibility as for a loan at the baseline."}
+    ],
+    "faq":[
+      {"question":"Is high-balance the same thing as jumbo?","answer":"No. High-balance is still within the applicable conforming limit, while a nonconforming jumbo loan exceeds it. You may see the older term “conforming jumbo” used for high-balance loans."},
+      {"question":"Do all Utah counties have a high-balance option?","answer":"No. The higher limit is available only where FHFA sets a county and unit limit above the baseline. Check the address rather than assuming the same limit statewide."}
+    ],
+    "sources":[
+      {"label":"FHFA: 2027 conforming loan limits and county table","url":"https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027"},
+      {"label":"Fannie Mae: High-balance eligibility and underwriting","url":"https://selling-guide.fanniemae.com/sel/b5-1-01/high-balance-mortgage-loan-eligibility-and-underwriting"},
+      {"label":"CFPB: How county and unit limits work","url":"https://www.consumerfinance.gov/ask-cfpb/how-can-i-find-the-loan-limit-for-a-conforming-loan-in-my-county-en-1961/"}
+    ],
+    "verified":"2026-12-07"
+  },
+  {
+    "slug":"jumbo",
+    "title":"Jumbo home loans",
+    "intro":"When you need to borrow more than the conforming limit for the property, you’re in jumbo territory. The differences between lenders can matter as much as the headline rate.",
+    "fit":"Consider jumbo if your planned mortgage exceeds the applicable conforming limit. A high purchase price alone doesn’t make it jumbo. The loan amount after your down payment and the limit for that property are what count.",
+    "next":"Bring a purchase price or value, how you’ll use the home and how much you want to keep liquid. Mention if your qualifying income includes a business, bonus or investment income so we can check which documents the lender will use.",
+    "summit":"We’ll check where your loan sits relative to the county limit and compare lenders’ requirements. We’ll put what you’d pay at closing next to what each lender wants you to have left after closing.",
+    "points":[
+      {"label":"Check down payment and reserves separately","detail":"A lender may want money left over after closing in addition to your down payment. Ask how the lender treats your available assets and which accounts it can count."},
+      {"label":"Talk about the house early","detail":"Tell us if it’s a condo, second home or a property with features that make it hard to compare with nearby sales. Jumbo rules are less standardized across lenders."},
+      {"label":"Compare the same loan terms","detail":"Use the same amount, rate type and term when you compare offers. Then look at fees, points, cash to close and what could change later."}
+    ],
+    "faq":[
+      {"question":"Is there one minimum down payment for jumbo loans?","answer":"No. Lenders set their own jumbo terms and eligibility rules. Ask for the requirements tied to your loan amount and how you’ll use the property."},
+      {"question":"Should I put more down to get below the conforming limit?","answer":"Run both options before you decide. Compare fees and monthly payments with the extra cash you’d commit, and decide how much money you want available after closing."}
+    ],
+    "sources":[
+      {"label":"CFPB: Jumbo and other nonconforming loans","url":"https://www.consumerfinance.gov/owning-a-home/conventional-loans/"},
+      {"label":"FHFA: Conforming loan limits by year and county","url":"https://www.fhfa.gov/data/conforming-loan-limit"},
+      {"label":"CFPB: How to review Loan Estimates","url":"https://www.consumerfinance.gov/owning-a-home/compare/review-loan-estimates/"}
+    ],
+    "verified":"2026-12-07"
+  },
+  {
+    "slug":"usda",
+    "title":"USDA guaranteed home loans",
+    "intro":"If you’re looking beyond the city, check the exact address before assuming you need a big down payment. USDA’s guaranteed loan program can offer no-down-payment financing for eligible households and homes.",
+    "fit":"It’s worth checking if you’ll live in the home as your primary residence, the property is in a USDA-eligible area and your household income fits the program for that area. This is the USDA-guaranteed mortgage through a participating lender, not USDA’s separate direct loan.",
+    "next":"Bring a specific address or a few listings, your household size and a rough estimate of household income. Check both the address and income before relying on USDA financing in an offer.",
+    "summit":"We’ll help you check the property and household income rules, then compare USDA, FHA or conventional options that fit the same home. You’ll see what you’d need at closing and what you’d pay each month.",
+    "points":[
+      {"label":"Check the exact address","detail":"USDA’s online map is a screening tool. Don’t assume every home with the same ZIP code qualifies."},
+      {"label":"Count household income","detail":"USDA tests household income against its limit for the area. Ask whose income must be included rather than using just the borrowers’ pay."},
+      {"label":"Look at cash to close","detail":"No down payment doesn’t mean no closing costs. Compare lender fees, prepaid items and any USDA guarantee fees that apply."}
+    ],
+    "faq":[
+      {"question":"Do I have to buy a farm?","answer":"No. This is a home loan for an eligible primary residence. Check the address and program’s property rules."},
+      {"question":"Can I use it for a rental or second home?","answer":"No. The guaranteed program is for a home you’ll use as your primary residence."}
+    ],
+    "sources":[
+      {"label":"USDA: Single Family Housing Guaranteed Loan Program","url":"https://www.rd.usda.gov/programs-services/single-family-housing-programs/single-family-housing-guaranteed-loan-program"},
+      {"label":"USDA: Property and income eligibility lookup","url":"https://eligibility.sc.egov.usda.gov/eligibility/welcomeAction.do"}
+    ],
+    "verified":"2026-12-07"
+  },
+  {
+    "slug":"refinance",
+    "title":"Refinance your mortgage",
+    "intro":"Start with what you want to change: your monthly payment, how soon you’ll be done paying, or how much equity you need to use. Then compare the new loan with keeping the one you have.",
+    "fit":"Consider a refinance if the new loan would solve a specific problem at a cost you’re willing to pay. A smaller monthly payment isn’t proof that you’ll spend less overall, especially if you’re starting a longer term again.",
+    "next":"Bring your latest mortgage statement, estimated home value, what you want to change and how long you expect to keep this mortgage. If you need cash, bring the amount and ask what it would cost to replace your whole loan.",
+    "summit":"We’ll put your current loan next to the refinance and show the new balance, costs, payment and estimated break-even. If you want to use equity, we’ll talk through the cost of replacing your first mortgage versus keeping it and looking at a separate equity option.",
+    "points":[
+      {"label":"Check the simple break-even","detail":"If $3,000 in costs reduces comparable monthly expenses by $150, the simple break-even is 20 months. Treat that as a starting point: also check the new loan balance and remaining term."},
+      {"label":"Look at what happens to the balance","detail":"Paying costs from the new loan instead of your bank account increases what you owe. A lender credit can also trade lower costs today for different loan terms."},
+      {"label":"Keep the same comparison window","detail":"If you expect to move in four years, compare the payments, costs and remaining balance at that point. Comparing just the first monthly payments leaves part of the picture out."}
+    ],
+    "faq":[
+      {"question":"How does cash-out refinancing work?","answer":"You replace the current mortgage with a new one and take some equity in cash. Compare the new rate on the full balance and the cost of closing with any options that would let you keep your current first loan."},
+      {"question":"Does a lower payment mean I’ll pay less interest?","answer":"Not necessarily. A longer term can lower your monthly payment even if you’ll spend more in interest. Compare payments and balances over the time you expect to keep the loan."}
+    ],
+    "sources":[
+      {"label":"CFPB: Should I refinance?","url":"https://files.consumerfinance.gov/f/documents/cfpb_should_i_refinance_handout.pdf"},
+      {"label":"CFPB: How to read a Loan Estimate","url":"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"},
+      {"label":"CFPB: How to compare loan offers","url":"https://www.consumerfinance.gov/owning-a-home/compare/"}
+    ],
+    "verified":"2026-12-07"
+  },
+  {
+    "slug":"reverse-mortgage",
+    "title":"Reverse mortgages for homeowners 62 and older",
+    "intro":"If you want to stay in your home but need room in your monthly budget, a reverse mortgage is one way to use equity. Start by looking at what it costs, which bills you’d still pay and the effect on your equity over time.",
+    "fit":"A Home Equity Conversion Mortgage, or HECM, is an FHA-insured reverse mortgage for eligible borrowers age 62 and older. You must live in the home as your primary residence, have enough equity and complete counseling with a HUD-approved agency.",
+    "next":"Bring the approximate value, any mortgage balance and what you pay for taxes and insurance. Tell us if a spouse or someone else lives in the home and whether you expect to move. Invite family or an adviser to join if you want them involved.",
+    "summit":"We’ll walk through how the balance could grow, the bills you’d still have and what the loan could mean if you move or your family wants to keep the home. We’ll discuss alternatives and explain how to find an independent HUD-approved counselor.",
+    "points":[
+      {"label":"Know which bills stay yours","detail":"A HECM doesn’t require regular principal-and-interest payments while you meet the terms. You still have to pay property taxes and required insurance, keep the property in good repair and use it as your principal residence."},
+      {"label":"Watch what happens to your equity","detail":"Interest and some charges accrue on the loan balance when you don’t pay them as you go. As the balance grows, you may have less equity to use later or leave to family."},
+      {"label":"Review the plan with anyone who lives with you","detail":"A reverse mortgage generally becomes due after a sale, a move out of the home or the borrower’s death. Rules for a co-borrower or eligible non-borrowing spouse can affect timing. Check how that applies to your household."}
+    ],
+    "faq":[
+      {"question":"Does the lender own my house?","answer":"No. You retain title and use the home as collateral. Failing to keep up with the loan obligations, including taxes and required insurance, can put the home at risk."},
+      {"question":"Can I use a HECM to buy a different home?","answer":"An eligible borrower may use HECM for Purchase to buy a new primary residence. You’ll need cash to cover the difference between the purchase price and the amount the loan provides, plus applicable closing costs."}
+    ],
+    "sources":[
+      {"label":"CFPB: How a reverse mortgage works","url":"https://www.consumerfinance.gov/ask-cfpb/what-is-a-reverse-mortgage-en-224/"},
+      {"label":"CFPB: HECM eligibility and counseling","url":"https://www.consumerfinance.gov/ask-cfpb/can-anyone-take-out-a-reverse-mortgage-loan-en-227/"},
+      {"label":"CFPB: Reverse mortgage responsibilities","url":"https://www.consumerfinance.gov/ask-cfpb/what-are-my-responsibilities-as-a-reverse-mortgage-loan-borrower-en-235/"},
+      {"label":"CFPB: When a reverse mortgage is due","url":"https://www.consumerfinance.gov/ask-cfpb/when-do-i-have-to-pay-back-a-reverse-mortgage-loan-en-236/"},
+      {"label":"CFPB: HECM for Purchase","url":"https://www.consumerfinance.gov/ask-cfpb/can-i-use-a-reverse-mortgage-loan-to-buy-a-home-en-238/"}
+    ],
+    "verified":"2026-12-07"
+  }
+]

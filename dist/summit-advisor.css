@@ -1,0 +1,29 @@
+.atlas .roster-profile h1{margin-top:0}
+.roster-profile .advisor-nmls{font-size:.9rem;margin:0 0 .8rem}
+.roster-profile .advisor-actions{gap:.62rem}
+.atlas .advisor-actions .atlas-button,.atlas .advisor-card .atlas-button{min-height:44px;border:1px solid #195480;background:#195480;color:#fff;white-space:normal}
+.atlas .advisor-actions .atlas-button:hover,.atlas .advisor-card .atlas-button:hover{background:#103b5b;border-color:#103b5b}
+.advisor-social{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.advisor-social a,.advisor-intro figcaption a,.advisor-directions{color:#195480;text-underline-offset:.18em}
+.advisor-intro{background:#fff;padding-block:clamp(2rem,6vw,4.5rem)}
+.advisor-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.25rem,5vw,4rem);align-items:center}
+.advisor-intro-video{margin:0}
+.advisor-player{aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:.7rem;background:linear-gradient(130deg,#102939,#214a63);color:#fff}
+.advisor-player iframe{border:0;width:100%;height:100%}
+.advisor-player .advisor-play{display:grid;place-items:center;gap:.7rem;border:0;padding:1rem;background:none;color:#fff;font:inherit;font-weight:750;cursor:pointer;text-align:center}
+.advisor-player .advisor-play[hidden]{display:none}
+.advisor-play-icon{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:100%;background:#fff;color:#18394f;padding-left:.16rem}
+.advisor-player .advisor-play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.advisor-player .advisor-play:hover .advisor-play-icon{background:#e2eff6}
+.advisor-video-noscript{color:#fff;padding:1.1rem}
+.advisor-intro figcaption{margin:.55rem 0 0}
+.advisor-bio h2,.advisor-card h2{margin:0 0 .56rem;color:#183146;font-size:clamp(1.32rem,2.8vw,2rem);line-height:1.15}
+.advisor-bio p,.advisor-card p{max-width:62ch}
+.advisor-details{padding-block:clamp(1.65rem,5vw,3.75rem);background:#f6f8fa}
+.advisor-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.advisor-detail-grid.advisor-single{grid-template-columns:minmax(0,42rem)}
+.advisor-card{border:1px solid #cad5de;border-radius:.65rem;background:#fff;padding:clamp(1rem,3vw,1.65rem);scroll-margin-top:6rem}
+.advisor-card:target{border-color:#195480;box-shadow:0 0 0 2px #195480}
+.advisor-directions{display:block;margin-top:.65rem}
+@media(max-width:700px){.advisor-intro-grid,.advisor-detail-grid{grid-template-columns:1fr}.advisor-bio{grid-row:1}}
+.advisor-booking-hint{font-size:.875rem;color:#48535c}

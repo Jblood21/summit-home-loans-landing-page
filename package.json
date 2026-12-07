@@ -1,0 +1,14 @@
+{
+  "name": "summit-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "serve": "node tools/serve.mjs dist 4173",
+    "test": "node tools/run-checks.mjs",
+    "test:links": "node tools/links.mjs dist",
+    "test:baseline": "node tools/hash.mjs .",
+    "rates": "node rate-service/src/server.mjs",
+    "admin": "node admin/server.mjs"
+  }
+}

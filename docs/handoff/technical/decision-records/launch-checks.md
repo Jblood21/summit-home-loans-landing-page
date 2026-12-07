@@ -1,0 +1,8 @@
+# Summit launch checks
+- Keep the owner-only preview private and noindex. Only the final public deployment gets self-canonicals, sitemap, a reviewed robots policy, and Search Console submission.
+- Reconcile the legacy CFG and Summit URL inventory. Keep working pages that have equivalent content; map changed pages one to one and verify production 301s. Do not redirect applications or borrower access blindly.
+- Confirm the Summit Search Console domain property, Business Profile, GA4 and tag manager ownership before cutover. Test source attribution through to qualified consultations; do not collect personal details or URL form values in analytics. No tracking tags in the preview.
+- Put clear answers in crawlable page copy, with a reviewed author and dates for changing local data. Publish only substantiated business details; no fake ratings or speculative FAQ rich-result markup.
+- Keep public site static; link to the approved HighLevel booking path and separately to verified secure borrower/application paths. No document upload or sensitive inputs on the public pages. Keep secrets outside client assets.
+- Verify production HTTPS and HTTP response headers at the actual host: restrictive CSP including frame-ancestors where appropriate, HSTS after HTTPS and hostname coverage are confirmed, nosniff and a referrer policy. Keep per-tool permissions narrow and MFA on. Verify no CMS admin or old redirects expose unwanted routes.
+- Keep existing Summit privacy and terms links as private-draft placeholders. Review the privacy language and disclosures against the actual forms, tracking and booking data flows before collecting leads. No production changes, publication, or SMS under this checklist.

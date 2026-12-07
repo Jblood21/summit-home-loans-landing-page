@@ -1,0 +1,16 @@
+.buyer-prep .prep-intro{background:#10253a}
+.buyer-prep .prep-intro h1{max-width:16ch;line-height:1.05}
+.buyer-prep .prep-intro p{max-width:42ch}
+.buyer-prep .prep-jumps{display:flex;flex-wrap:wrap;gap:.45rem .75rem;margin-top:1.35rem}
+.buyer-prep .prep-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .78rem;border:1px solid #9bb2c3;border-radius:4px;color:#f6fbff;text-decoration:none;font-size:.9rem;font-weight:670}
+.buyer-prep .prep-jumps a:hover{background:#e8efe8;color:#10253a}
+.buyer-prep .prep-stage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1rem,4.5vw,4.2rem);align-items:start;padding:clamp(1.75rem,5vw,4rem) 0;border-top:1px solid #c6d0cf;scroll-margin-top:2rem}
+.buyer-prep .prep-stage:last-child{padding-bottom:0}
+.buyer-prep .prep-stage h2{font-size:clamp(2.15rem,4vw,3.7rem);margin:0 0 .4em;max-width:15ch}
+.buyer-prep .prep-stage p{margin:0;max-width:40ch;color:#405568}
+.buyer-prep .prep-stage ul{margin:.3rem 0 1.3rem;padding-left:1.23rem;max-width:58ch}
+.buyer-prep .prep-stage li{padding-left:.18rem;margin-bottom:.55rem}
+.buyer-prep .prep-actions{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.buyer-prep .prep-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:.19em}
+.buyer-prep .prep-actions .atlas-button{white-space:normal;text-align:center}
+@media(max-width:760px){.buyer-prep .prep-stage{grid-template-columns:1fr;gap:.75rem}.buyer-prep .prep-stage h2{max-width:22ch}.buyer-prep .prep-jumps a{padding:.35rem .62rem}}

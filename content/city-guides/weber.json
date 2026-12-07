@@ -1,0 +1,853 @@
+[
+  {
+    "name": "Farr West",
+    "slug": "farr-west",
+    "county": "Weber",
+    "intro": "Farr West grew from a farming community in western Weber County. Its city parks now include Smith Family Park and the original Farr West Park.",
+    "buyerNote": "If you plan to improve a lot, check where its storm and sewer lines run before you price the work. Farr West Public Works handles pre-construction verification of those city utilities. Confirm drinking and irrigation water separately for the address.",
+    "utilities": [
+      {
+        "label": "Farr West Public Works",
+        "detail": "Start here for city sewer, stormwater and garbage questions.",
+        "phone": "801-731-4187",
+        "url": "https://farrwestcity.gov/departments/public-works"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Farr West Elementary",
+        "detail": "Weber School District elementary school in Farr West.",
+        "url": "https://farrwest.wsd.net/o/fwe"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Smith Family Park",
+        "detail": "City park with a fishing pond and playground.",
+        "url": "https://farrwestcity.gov/community/recreation/parks"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Utah Education Network history",
+        "url": "https://www.preview.uen.org/utah_history_encyclopedia/f/FARR_WEST_CITY.shtml"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Harrisville",
+    "slug": "harrisville",
+    "county": "Weber",
+    "intro": "Harrisville is just north of Ogden. Its municipal history traces the community back to early Weber County settlements.",
+    "buyerNote": "Ask the seller for a recent Bona Vista bill. It can show more than drinking water: Harrisville lists sewer, stormwater, streetlights and garbage on the same bill.",
+    "utilities": [
+      {
+        "label": "Bona Vista Water Improvement District",
+        "detail": "Harrisville contracts with Bona Vista for drinking water and utility billing. Contact the district to set up service.",
+        "phone": "801-621-0474",
+        "url": "https://harrisvillecity.gov/city-utilities/"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Orion Junior High",
+        "detail": "Weber School District campus in Harrisville.",
+        "url": "https://orion.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Harrisville City parks",
+        "detail": "The city lists its parks and the facilities at each one.",
+        "url": "https://harrisvillecity.gov/parks-and-amenities/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Harrisville history",
+        "url": "https://harrisvillecity.gov/history/"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Hooper",
+    "slug": "hooper",
+    "county": "Weber",
+    "intro": "Hooper began as a farming community west of Ogden and incorporated as a city in 2000.",
+    "buyerNote": "Budget and set up drinking water, irrigation and the city sewer and garbage account separately. Hooper lists a different irrigation contact for Freedom Estates, Freedom Place and Wildwood Estates.",
+    "utilities": [
+      {
+        "label": "Hooper utility billing",
+        "detail": "The city bills covered Weber County addresses for sewer and garbage. New owners submit the service agreement and proof of ownership.",
+        "phone": "801-732-1064 ext. 103",
+        "url": "https://www.hoopercity.gov/utility-billing"
+      },
+      {
+        "label": "Hooper Water Improvement District",
+        "detail": "Contact the district about a drinking-water connection.",
+        "phone": "801-985-1991",
+        "url": "https://www.hooperwater.gov/"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Hooper Elementary",
+        "detail": "Weber School District elementary school in Hooper.",
+        "url": "https://hooper.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Hooper parks and recreation",
+        "detail": "City information on parks, recreation programs and local facilities.",
+        "url": "https://www.hoopercity.gov/parks-and-recreation"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hooper history",
+        "url": "https://www.hoopercity.gov/hooper-history"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Huntsville",
+    "slug": "huntsville",
+    "county": "Weber",
+    "intro": "Huntsville Town was founded in 1860 and incorporated in 1924. It sits on the east side of Pineview Reservoir and is a separate municipality from Ogden Valley City.",
+    "buyerNote": "A Huntsville mailing address does not necessarily put a home inside Huntsville Town. Verify the parcel first, then ask who supplies drinking and irrigation water and how wastewater is handled.",
+    "utilities": [
+      {
+        "label": "Huntsville Town water",
+        "detail": "The town publishes rates and policies for its drinking-water system. Ask Town Hall which services apply to your address.",
+        "phone": "801-745-3420",
+        "url": "https://www.huntsvilleutah.gov/water-rates-and-policies"
+      },
+      {
+        "label": "Huntsville Waterworks",
+        "detail": "The town lists Waterworks as its secondary-water provider. Check how irrigation is arranged for the property.",
+        "phone": "",
+        "url": "https://huntsvilleutah.gov/secondary-water"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Valley Elementary",
+        "detail": "Weber School District elementary school in nearby Eden.",
+        "url": "https://valley.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Huntsville Town Park",
+        "detail": "Local park with town-managed bowery and stage reservations.",
+        "url": "https://www.huntsvilleutah.gov/bowery-and-stage-rental"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Huntsville Town history",
+        "url": "https://www.huntsvilleutah.gov/about-us"
+      },
+      {
+        "label": "Huntsville new resident guide",
+        "url": "https://www.huntsvilleutah.gov/new-residents"
+      },
+      {
+        "label": "Weber County parcel maps",
+        "url": "https://www.webercountyutah.gov/GIS/"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Marriott-Slaterville",
+    "slug": "marriott-slaterville",
+    "county": "Weber",
+    "intro": "Marriott and Slaterville were separate settlements before joining as one city. The city sits on the west side of the Ogden area.",
+    "buyerNote": "Ask Public Works whether a property has the city’s secondary-water service. Marriott-Slaterville publishes a separate application for secondary water and enhanced services, so check those accounts before you budget.",
+    "utilities": [
+      {
+        "label": "Marriott-Slaterville Public Works",
+        "detail": "City contact for sewer, stormwater and local service questions. Ask separately who provides drinking water at the address.",
+        "phone": "801-627-1919",
+        "url": "https://www.marriott-slaterville.gov/1236/Public-Works"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Pioneer Elementary",
+        "detail": "A Weber School District elementary school in Marriott-Slaterville.",
+        "url": "https://pioneer.wsd.net/o/pes"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Marriott Park",
+        "detail": "City park listed in the municipal facilities directory.",
+        "url": "https://www.marriott-slaterville.gov/Facilities/Facility/Details/Marriott-Park-6"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Marriott-Slaterville history",
+        "url": "https://marriott-slaterville.gov/1250/History-of-Marriott-Slaterville"
+      },
+      {
+        "label": "Secondary water application",
+        "url": "https://www.marriott-slaterville.gov/DocumentCenter/View/329/Secondary-Water-and-Enhanced-Service-Application-2025-PDF#page=1"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "North Ogden",
+    "slug": "north-ogden",
+    "county": "Weber",
+    "intro": "North Ogden lies north of Ogden at the foot of the Wasatch Mountains. Its city parks include the Barker Park area.",
+    "buyerNote": "If a yard is part of what you’re buying, check the drinking-water bill and ask separately how that address gets irrigation. Start with city utility billing instead of assuming a listing’s sprinklers tell you who supplies the water.",
+    "utilities": [
+      {
+        "label": "North Ogden utility billing",
+        "detail": "City contact for starting service and checking the city water, sewer and garbage account.",
+        "phone": "801-782-8111",
+        "url": "https://www.northogdencity.com/departments/utilities_public_works/utility_billing/index.php"
+      }
+    ],
+    "schools": [
+      {
+        "label": "North Ogden Elementary",
+        "detail": "Weber School District elementary school in North Ogden.",
+        "url": "https://northogdenelem.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "North Ogden city parks",
+        "detail": "City park information, including Barker Park.",
+        "url": "https://www.northogdencity.com/departments/parks_and_recreation/parks/index.php"
+      }
+    ],
+    "sources": [
+      {
+        "label": "North Ogden city services",
+        "url": "https://www.northogdencity.com/"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Ogden",
+    "slug": "ogden",
+    "county": "Weber",
+    "intro": "Railroading shaped Ogden’s downtown. Union Station now houses museums, and UTA’s FrontRunner still serves Ogden Central.",
+    "buyerNote": "If commuting by rail matters, time the trip from the actual property to Ogden Central and check the schedule in both directions. For older homes, also ask the seller which repairs or replacements are documented before comparing your all-in costs.",
+    "utilities": [
+      {
+        "label": "Ogden City utility billing",
+        "detail": "Set up or transfer city water, sewer, stormwater and garbage service.",
+        "phone": "801-629-8321",
+        "url": "https://ogdencity.gov/483/Utility-Billing"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Ogden High School",
+        "detail": "A high school in the Ogden School District.",
+        "url": "https://ohs.ogdensd.org/"
+      },
+      {
+        "label": "Ogden School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.ogdensd.org/o/ocsd/page/registration"
+      }
+    ],
+    "places": [
+      {
+        "label": "Union Station museums",
+        "detail": "Ogden City operates the museums at the historic rail station.",
+        "url": "https://ogdencity.gov/1329/Museums"
+      },
+      {
+        "label": "Ogden Central FrontRunner",
+        "detail": "Check UTA Route 750’s published timetable.",
+        "url": "https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/750-FrontRunner"
+      }
+    ],
+    "sources": [
+      {
+        "label": "About Ogden",
+        "url": "https://www.ogdencity.gov/560/About-Ogden"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Ogden School District address lookup",
+        "url": "https://www.ogdensd.org/o/ocsd/page/registration"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Ogden Valley",
+    "slug": "ogden-valley",
+    "county": "Weber",
+    "intro": "Ogden Valley City was formally incorporated on January 2, 2026. It serves valley communities around Pineview Reservoir; Huntsville Town remains separate.",
+    "buyerNote": "Ask the seller for the names of the water and sewer providers or for well and septic records. The city says drinking-water service is independently operated, and a nearby subdivision may use a different provider.",
+    "utilities": [
+      {
+        "label": "Ogden Valley service contacts",
+        "detail": "City public works explains how to locate the drinking-water and wastewater providers for a particular property.",
+        "phone": "",
+        "url": "https://ogdenvalley.gov/public-works/"
+      },
+      {
+        "label": "Weber-Morgan Health Department",
+        "detail": "For a property using an individual well or septic system, ask Environmental Health about permits and records.",
+        "phone": "801-399-7160",
+        "url": "https://ogdenvalley.gov/public-works/"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Valley Elementary",
+        "detail": "Weber School District school in Eden.",
+        "url": "https://valley.wsd.net/"
+      },
+      {
+        "label": "Snowcrest Junior High",
+        "detail": "Weber School District junior high in Eden.",
+        "url": "https://snowcrest.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Pineview Loop Pathway",
+        "detail": "City-managed paved route for non-motorized travel and recreation connecting areas around Pineview Reservoir.",
+        "url": "https://ogdenvalley.gov/public-works/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Utah Lieutenant Governor incorporation timeline",
+        "url": "https://le.utah.gov/interim/2026/pdf/00003386.pdf#page=4"
+      },
+      {
+        "label": "Ogden Valley boundary background",
+        "url": "https://ogdenvalley.gov/name-advisory-committee/"
+      },
+      {
+        "label": "Weber County parcel maps",
+        "url": "https://www.webercountyutah.gov/GIS/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Plain City",
+    "slug": "plain-city",
+    "county": "Weber",
+    "intro": "Plain City developed on the western side of Weber County. The city maintains a local history archive and publishes the records of its incorporation and town boards.",
+    "buyerNote": "Plain City lists different sewer treatment charges depending on the system serving the address. Get the actual bill instead of budgeting from a citywide average; check irrigation separately.",
+    "utilities": [
+      {
+        "label": "Bona Vista Water Improvement District",
+        "detail": "Provides drinking water and bills Plain City customers for city utilities. Call to transfer an account.",
+        "phone": "801-621-0474",
+        "url": "https://www.plaincityutah.gov/departments/utilities-garbage-water-sewer"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Plain City Elementary",
+        "detail": "Weber School District elementary school in Plain City.",
+        "url": "https://www.wsd.net/page/plain-city-elementary"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Lee Olsen Park",
+        "detail": "A city park listed in Plain City’s official facilities guide.",
+        "url": "https://www.plaincityutah.gov/departments/parks-facilities-reservations/city-parks-facilities"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Plain City incorporation history",
+        "url": "https://www.plaincityutah.gov/1336/Plain-City-Incorporation-Town-Boards-and"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Pleasant View",
+    "slug": "pleasant-view",
+    "county": "Weber",
+    "intro": "Pleasant View sits at the foot of Mount Ben Lomond in northern Weber County.",
+    "buyerNote": "Put utility setup on your closing checklist. Pleasant View asks new utility customers for proof of ownership, such as a closing document page with their name and property address.",
+    "utilities": [
+      {
+        "label": "Pleasant View utility services",
+        "detail": "Use the city’s residential application to start municipal utility service. Ask which services apply to the property.",
+        "phone": "801-782-8529",
+        "url": "https://www.pleasantviewut.gov/206/Utility-Services-Apply-for-Services-Extr"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Weber High School",
+        "detail": "Weber School District high school with a Pleasant View address.",
+        "url": "https://weber.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Shady Lane Park",
+        "detail": "City park and recreation facility listed by Pleasant View.",
+        "url": "https://www.pleasantviewut.gov/Facilities/Facility/Details/Shady-Lane-Park-3"
+      }
+    ],
+    "sources": [
+      {
+        "label": "About Pleasant View",
+        "url": "https://www.pleasantviewut.gov/161/About-Our-City"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Riverdale",
+    "slug": "riverdale",
+    "county": "Weber",
+    "intro": "Riverdale developed along the Weber River, where early residents diverted water for irrigation. The river corridor is still part of the city’s recreation network.",
+    "buyerNote": "For a property near the river, use the parcel address to check Weber County’s flood maps before relying on an insurance estimate. Check the route to the trail separately from the parcel’s flood status.",
+    "utilities": [
+      {
+        "label": "Riverdale utility setup",
+        "detail": "Contact the city to open a municipal utility account for your address.",
+        "phone": "801-394-5541 ext. 1201",
+        "url": "https://www.riverdaleutah.gov/services/utilities/index.php"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Riverdale Elementary",
+        "detail": "Weber School District elementary school in Riverdale.",
+        "url": "https://www.wsd.net/page/riverdale-elementary"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Riverdale Bike Park Pump Track",
+        "detail": "A city bike facility by the south trailhead parking lot near the Civic Center.",
+        "url": "https://www.riverdaleutah.gov/community/parks/index.php"
+      }
+    ],
+    "sources": [
+      {
+        "label": "About Riverdale",
+        "url": "https://www.riverdaleutah.gov/community/about_riverdale.php"
+      },
+      {
+        "label": "Weber County flood maps",
+        "url": "https://www.webercountyutah.gov/Engineering/flood_maps.php"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Roy",
+    "slug": "roy",
+    "county": "Weber",
+    "intro": "Roy is in southwestern Weber County. It grew from an agricultural settlement and now has a UTA FrontRunner stop.",
+    "buyerNote": "For a home with a yard, ask whether it has a separate irrigation account. If the train is part of your commute, check first and last departures at Roy Station and try the trip from the house.",
+    "utilities": [
+      {
+        "label": "Roy City utilities",
+        "detail": "Start with the city for municipal utility accounts, and verify the irrigation provider separately.",
+        "phone": "801-774-1000",
+        "url": "https://www.royutah.gov/i_want_to/contact/utilities.php"
+      },
+      {
+        "label": "Roy Water Conservancy District",
+        "detail": "Provides secondary irrigation where its service applies. Verify the particular address before setting up an account.",
+        "phone": "801-825-9744",
+        "url": "https://www.roywater.gov/welcome"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Roy Elementary",
+        "detail": "Weber School District elementary school in Roy.",
+        "url": "https://royelem.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Roy Aquatic Center",
+        "detail": "City-run swimming facility. Check the city’s posted operating schedule.",
+        "url": "https://www.royutah.gov/departments/parks___recreation/aquatic_center/index.php"
+      },
+      {
+        "label": "Roy FrontRunner Station",
+        "detail": "See UTA’s schedule for current train service.",
+        "url": "https://www.rideuta.com/Rider-Tools/Schedules-and-Maps/750-FrontRunner"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Utah Education Network history",
+        "url": "https://www.preview.uen.org/utah_history_encyclopedia/r/ROY_CITY.shtml"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "South Ogden",
+    "slug": "south-ogden",
+    "county": "Weber",
+    "intro": "South Ogden is a separate city immediately south of Ogden. Its municipal parks include nature trails and neighborhood recreation facilities.",
+    "buyerNote": "Don’t use an Ogden mailing address or ZIP code to decide which city provides utilities or which school system to check. Use the parcel and school maps, then cross-check the seller’s bill before transferring service.",
+    "utilities": [
+      {
+        "label": "South Ogden utilities",
+        "detail": "City bills for water, sewer, stormwater and garbage. Check the city’s steps for setting up service.",
+        "phone": "801-622-2700",
+        "url": "https://www.southogdencity.com/residents/utilities.php"
+      }
+    ],
+    "schools": [
+      {
+        "label": "South Ogden Junior High",
+        "detail": "Weber School District junior high in South Ogden.",
+        "url": "https://southogden.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "South Ogden city parks",
+        "detail": "City park information and rules for local trails and open spaces.",
+        "url": "https://www.southogdencity.com/departments/parks.php"
+      }
+    ],
+    "sources": [
+      {
+        "label": "South Ogden city services",
+        "url": "https://www.southogdencity.com/"
+      },
+      {
+        "label": "Weber County parcel maps",
+        "url": "https://www.webercountyutah.gov/GIS/"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Uintah",
+    "slug": "uintah",
+    "county": "Weber",
+    "intro": "Uintah is a small city in southern Weber County. Its city history follows the community’s development around the Weber River and the railroad.",
+    "buyerNote": "For a home close to the river, check the county’s flood maps using the actual parcel. Ask the city what the local utility bill covers and confirm any separately billed services with the seller.",
+    "utilities": [
+      {
+        "label": "Uintah City utility billing",
+        "detail": "City contact for the municipal utility account, including culinary water and the applicable city charges.",
+        "phone": "801-479-4130",
+        "url": "https://www.uintahcity.gov/utilities"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Uintah Elementary",
+        "detail": "A nearby Weber School District elementary school; the school name alone does not determine assignment.",
+        "url": "https://uintah.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Uintah parks and facilities",
+        "detail": "City directory with its public facilities and park reservation information.",
+        "url": "https://www.uintahcity.gov/parks-and-facilities"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Uintah City history",
+        "url": "https://www.uintahcity.gov/about-us/page/brief-history-city"
+      },
+      {
+        "label": "Weber County flood maps",
+        "url": "https://www.webercountyutah.gov/Engineering/flood_maps.php"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "Washington Terrace",
+    "slug": "washington-terrace",
+    "county": "Weber",
+    "intro": "Washington Terrace grew out of the wartime housing built in the Ogden area. It has its own municipal utility services and local parks.",
+    "buyerNote": "Use the city’s new-customer utility application when you take ownership, then look at the rate schedule for drinking water, sanitary sewer, stormwater and garbage and recycling.",
+    "utilities": [
+      {
+        "label": "Washington Terrace utility billing",
+        "detail": "City guidance for starting services and the rate schedule for municipal utilities.",
+        "phone": "801-393-8681",
+        "url": "https://washingtonterrace.gov/?SEC=33EA2F02-7C30-425F-B446-4807CBD589E0"
+      }
+    ],
+    "schools": [
+      {
+        "label": "Washington Terrace Elementary",
+        "detail": "Weber School District elementary school in Washington Terrace.",
+        "url": "https://www.wsd.net/page/washington-terrace-elementary/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "Washington Terrace city parks",
+        "detail": "Official city list of parks and recreation facilities.",
+        "url": "https://washingtonterrace.gov/?SEC=416D4D64-BCBB-4FD2-95BA-146CC49146FB"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Washington Terrace history",
+        "url": "https://washingtonterrace.gov/?SEC=9B7648DA-E39F-4061-846F-A8D766C68704"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "name": "West Haven",
+    "slug": "west-haven",
+    "county": "Weber",
+    "intro": "West Haven sits west of Ogden in the Weber River area. The city has neighborhood parks, a trail network and a community arena.",
+    "buyerNote": "Check the city’s utility directory against the property address. Drinking water, irrigation and sewer may have different providers, so request the names and recent bills before you estimate monthly costs.",
+    "utilities": [
+      {
+        "label": "West Haven utility directory",
+        "detail": "City directory for contacting utility providers. Identify the correct service district using the specific address.",
+        "phone": "801-731-5819",
+        "url": "https://www.westhavenut.gov/departments/utilities/index.php"
+      }
+    ],
+    "schools": [
+      {
+        "label": "West Haven Elementary",
+        "detail": "Weber School District elementary school in West Haven.",
+        "url": "https://westhaven.wsd.net/"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "detail": "Enter the property address to verify school assignment. The nearby schools listed here are examples, not assignments.",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "places": [
+      {
+        "label": "R. Kenneth Baldwin Country Park",
+        "detail": "Municipal park with a playground, pavilions and arena facilities.",
+        "url": "https://www.westhavenut.gov/departments/parks.php"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Weber County West Haven community profile",
+        "url": "https://www.webercountyutah.gov/planning/documents/2010_Weber_Plan_Final_11192013_Online.pdf#page=183"
+      },
+      {
+        "label": "Weber County municipal roster",
+        "url": "https://webercountyutah.gov/cities_towns.php"
+      },
+      {
+        "label": "Weber School District address lookup",
+        "url": "https://www.wsd.net/page/boundary-map/"
+      }
+    ],
+    "verified": "2026-12-07"
+  }
+]

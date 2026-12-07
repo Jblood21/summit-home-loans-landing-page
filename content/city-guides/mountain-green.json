@@ -1,0 +1,28 @@
+[
+  {
+    "name":"Mountain Green",
+    "slug":"mountain-green",
+    "county":"Morgan",
+    "intro":"Mountain Green is an unincorporated Morgan County community near the mouth of Weber Canyon. Trapper’s Loop still carries the name of the fur-trade routes that crossed this part of the Wasatch; the Utah Historical Society dates a well-documented meeting between competing parties here to 1825.",
+    "buyerNote":"A Morgan mailing address does not tell you which water or sewer provider bills the property. Ask for current bills and confirm service against the parcel. If you are buying a vacant lot, ask about written service availability and connection costs before committing to the lot.",
+    "utilities":[
+      {"label":"Cottonwood Mutual Water Company","detail":"One local water provider. Confirm that it serves your property before assuming the water account or connection.","phone":"801-876-3895","url":"https://www.cottonwoodwater.com/contact-update.html"},
+      {"label":"Mountain Green Sewer Improvement District","detail":"Billing and new-service questions. Ask the district whether the parcel is inside its service area and whether a connection or impact fee applies.","phone":"801-876-3416","url":"https://www.mountaingreensid.gov/contact-us.html"}
+    ],
+    "schools":[
+      {"label":"Mountain Green Elementary School","detail":"Local Morgan School District elementary school. Confirm attendance by address with the district.","url":"https://www.morgansd.org/mtn-green-elementary-home"},
+      {"label":"Morgan School District","detail":"District resources and school contacts for checking enrollment.","url":"https://www.morgansd.org/"}
+    ],
+    "places":[
+      {"label":"East Canyon State Park","detail":"A regional destination for boating, fishing and camping. Check the park’s conditions page before you go.","url":"https://stateparks.utah.gov/parks/east-canyon/"}
+    ],
+    "sources":[
+      {"label":"Utah Historical Society: Morgan County","url":"https://ilovehistory.utah.gov/post/morgan-county/"},
+      {"label":"Cottonwood Mutual Water Company","url":"https://www.cottonwoodwater.com/contact-update.html"},
+      {"label":"Mountain Green Sewer Improvement District","url":"https://www.mountaingreensid.gov/contact-us.html"},
+      {"label":"Morgan School District: Mountain Green Elementary","url":"https://www.morgansd.org/mtn-green-elementary-home"},
+      {"label":"Utah State Parks: East Canyon","url":"https://stateparks.utah.gov/parks/east-canyon/"}
+    ],
+    "verified":"2026-12-07"
+  }
+]

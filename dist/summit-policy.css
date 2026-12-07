@@ -1,0 +1,6 @@
+.policy-updated{font-size:.93rem;color:#465960}
+.assumptions-intro .policy-updated{margin:.35rem 0 .88rem}
+.policy-links{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.55rem 0 0}
+.policy-links a{color:#174f78;text-underline-offset:.18em;min-height:44px;display:inline-flex;align-items:center}
+.summit-policy-body h2[id]{scroll-margin-top:5.5rem}
+.summit-policy-body a{color:#174f78;text-underline-offset:.18em}

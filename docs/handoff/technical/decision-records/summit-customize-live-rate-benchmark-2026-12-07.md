@@ -1,0 +1,9 @@
+# City Creek rate flow: what Summit adopted (December 7, 2026)
+
+Benchmark: https://citycreekmortgage.com/find-your-best-rate/purchaseOrRefinance and https://citycreekmortgage.com/rate-assumptions/.
+
+City Creek opens with purchase/refinance. Its neutral two-column layout keeps prior answers and progress on the left, one centered question and button choices on the right, and a clear Back control. Purchase uses first home, occupancy, property type, veteran status, ZIP, price, down payment and estimated credit. It shows rate, APR, points, P&I and closing charges side by side before contact details, with an effective date and separate assumptions. A previously verified synthetic test of that path did not send an application or email.
+
+Summit adapts the sequence to three concise steps directly below the homepage hero and on the dedicated rates page: your loan, the property, credit and costs. It keeps the existing Summit styling and normal language, shows the estimated loan amount as the user enters purchase price and down payment, keeps tax/insurance/HOA inputs optional for the call summary, and routes to a concise local summary if pricing is unavailable. A named county avoids relying on ZIP alone for the manual pricing pilot. The first-time buyer and program preference inputs help distinguish which options to compare. VA/USDA/Jumbo and nonpilot scenarios remain useful call-summary routes, not simulated online prices.
+
+No applicant contact details, rate/APR/fees, fake pricing date, competitor rate or application link are shown in the current preview. This is a static build; the admin-fed service and Summit ARIVE link remain separate. A production link requires approval and verification of same-scenario quotes and disclosures, freshness, and a secure supported integration. See summit-rate-disclosure-review-2026-12-07.md.

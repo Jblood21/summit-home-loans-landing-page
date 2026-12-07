@@ -1,0 +1,21 @@
+.city-place-list{display:grid;gap:.6rem}
+.city-place{border:1px solid #d8e0e5;border-radius:.55rem;background:#fff;color:#152d41}
+.city-place summary{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:.85rem;min-height:49px;padding:.7rem .95rem;cursor:pointer;color:#195480;font-weight:650;list-style:none}
+.city-place summary::-webkit-details-marker{display:none}
+.city-place summary:hover,.city-place[open] summary{background:#eef4f7}
+.city-place-open{font-size:.85rem;font-weight:600;white-space:nowrap}
+.city-place-open::after{content:" +"}
+.city-place[open] .city-place-open::after{content:" −"}
+.city-place-description{padding:.7rem .95rem .9rem}
+.city-place-detail{margin:0 0 .65rem}
+.city-place-kind{margin:.1rem 0 .5rem;color:#375365;font-size:.9rem;font-weight:650}
+.city-place-source{display:inline-flex;gap:.3rem;align-items:baseline;flex-wrap:wrap;color:#195480;text-underline-offset:.15em;font-weight:650}
+.city-place-source span{font-size:.83rem;font-weight:400}
+.city-place-dialog:not([open]),.city-place-dialog [hidden]{display:none}
+.city-place-dialog{box-sizing:border-box;width:min(calc(100% - 2rem),33rem);max-height:min(82vh,38rem);max-height:min(82dvh,38rem);padding:0;border:1px solid #d8e0e5;border-radius:.85rem;background:#fff;color:#152d41;overflow:auto;box-shadow:0 .75rem 3rem #102b4560;overscroll-behavior:contain}
+.city-place-dialog::backdrop{background:#102b45b3}
+.city-place-dialog article{padding:clamp(1rem,5vw,1.75rem)}
+.city-place-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.7rem}
+.city-place-dialog h3{margin:0;color:#102b45;font-size:clamp(1.35rem,4.8vw,1.85rem);line-height:1.15;overflow-wrap:anywhere}
+.city-place-close{min-height:44px;padding:.45rem .8rem;flex:none;border:1px solid #c9d7e0;border-radius:.43rem;background:#edf3f7;color:#152d41;font:inherit;font-weight:650;cursor:pointer}
+.city-place summary:focus-visible,.city-place-source:focus-visible,.city-place-close:focus-visible{outline:3px solid #255a85;outline-offset:3px}

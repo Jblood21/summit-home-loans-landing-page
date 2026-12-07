@@ -1,0 +1,50 @@
+{
+  "kaysville": [
+    ["Barnes Park", "A Kaysville city park with ball fields, playgrounds and picnic space. The city lists amenities and pavilion information.", "https://www.kaysville.gov/Facilities/Facility/Details/Barnes-Park-1", "City park"],
+    ["USU Botanical Center", "Explore the grounds on a self-guided visit. Utah State University Extension provides directions, public access information and campus maps.", "https://extension.usu.edu/botanicalcenter/directions", "Gardens and walking"]
+  ],
+  "farmington": [
+    ["Farmington Regional Park", "This city park has a playground, a walking trail, and pickleball, basketball and ball fields. Look up the park on Farmington’s directory before you go.", "https://www.farmington.utah.gov/225/Parks", "City park"]
+  ],
+  "layton": [
+    ["Layton Commons Park", "A city park on Wasatch Drive with picnic and recreation space. Layton’s park page lists the facilities and related city destinations.", "https://www.laytoncityutah.gov/LC/Parks/Park/Layton%20Commons%20Park", "City park"],
+    ["Heritage Museum of Layton", "A local history stop for learning how Layton developed. Check the state museum directory for visitor information.", "https://artsandmuseums.utah.gov/utah-museums-directory/listing/heritage-museum-of-layton/", "Local history"]
+  ],
+  "bountiful": [
+    ["Bountiful Town Square", "The public square has a seasonal water feature. Use the city’s park status page to see whether it’s running before you go.", "https://www.bountiful.gov/280/Park-Facility-Status", "Public square"]
+  ],
+  "clearfield": [
+    ["Clearfield Aquatic & Fitness Center", "The city’s recreation center offers aquatic and fitness facilities. Check the official page for access, schedules and program details.", "https://clearfield.city/aquatic-and-fitness/", "Aquatics and fitness"]
+  ],
+  "centerville": [
+    ["Deuel Creek trails", "Centerville lists Deuel Creek among its mountain trails. Consult the city map for how to reach it and check local conditions before heading out.", "https://www.centervilleutah.gov/recreation-culture/parks-trails-cemetery/trails/", "Foothill trails"],
+    ["Whitaker Museum", "The city shares local history at the Whitaker. Check its tour page for visit options and schedules.", "https://www.centervilleutah.gov/recreation-culture/museum-and-history/museum-tours/", "Local history"]
+  ],
+  "syracuse": [
+    ["Founders Park", "A Syracuse city park and community gathering spot. Check the official facility page for amenities and access.", "https://www.syracuseut.gov/facilities/facility/details/Founders-Park-7", "City park"]
+  ],
+  "ogden": [
+    ["Ogden River Parkway", "A riverside walking and cycling route with several entry points. Visit Ogden suggests starting at Lorin Farr Park or the Ogden Botanical Gardens.", "https://www.visitogden.com/things-to-do/self-guided-tours/ogden-river-parkway/", "Walking and cycling"]
+  ],
+  "roy": [
+    ["Hill Aerospace Museum", "A nearby museum about military aviation and Hill Air Force Base. Check the Utah museum directory for visitor information.", "https://artsandmuseums.utah.gov/utah-museums-directory/listing/hill-aerospace-museum/", "Aviation history"]
+  ],
+  "huntsville": [
+    ["Causey Reservoir", "East of Huntsville, this reservoir is used for paddling and kayaking. Check UDOT’s visitor guide for current access and parking information.", "https://ogdenvalley.udot.utah.gov/recreation/water/", "Nearby water recreation"]
+  ],
+  "ogden-valley": [
+    ["Pineview Reservoir", "The U.S. Forest Service manages this reservoir for activities including boating and fishing. Use UDOT’s guide to check which entrances and developed recreation areas are open.", "https://ogdenvalley.udot.utah.gov/recreation/water/", "Water recreation"]
+  ],
+  "brigham-city": [
+    ["Golden Spike National Historical Park", "A regional outing to the site where the first transcontinental railroad was completed. Use the National Park Service’s visitor information to plan around hours and seasonal conditions.", "https://www.nps.gov/gosp/planyourvisit/basicinfo.htm", "Nearby national historic site"]
+  ],
+  "morgan": [
+    ["East Canyon State Park", "A regional reservoir park for boating, fishing and camping. Utah State Parks posts current access and conditions.", "https://stateparks.utah.gov/parks/east-canyon/", "Nearby state park"]
+  ],
+  "mountain-green": [
+    ["Lost Creek State Park", "A Morgan County reservoir with fishing and other outdoor recreation. Use the state park page to check access, facilities and fees.", "https://stateparks.utah.gov/parks/lost-creek/", "Regional state park"]
+  ],
+  "perry": [
+    ["Willard Bay State Park", "A nearby reservoir park with boating and camping. Check Utah State Parks before visiting for current access and water conditions.", "https://stateparks.utah.gov/parks/willard-bay/", "Nearby state park"]
+  ]
+}

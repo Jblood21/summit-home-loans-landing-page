@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Set a monthly housing budget and see what a home would cost after taxes, insurance and everyday ownership expenses."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Home Affordability | Summit Home Loans</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/architecture.css"><link rel="stylesheet" href="/whole.css"><link rel="stylesheet" href="/home-plan/plan.css"><link rel="stylesheet" href="/affordability/affordability.css"><script type="module" src="/affordability/affordability.mjs"></script><link rel="stylesheet" href="/summit-modern-system.css"><link rel="stylesheet" href="/summit-contact.css"></head><body class="atlas home-plan affordability"><a class="skip" href="#main">Skip to content</a><header class="masthead">
+  <div class="layout">
+    <a class="brand" href="/" aria-label="Summit Home Loans home"><img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans"></a>
+    <nav aria-label="Main navigation" class="desktop-links">
+      <a href="/buy/">Buy</a><a href="/refinance/">Refinance</a><a href="/mortgage-rates/">Rates</a><a href="/tools/" aria-current="page">Tools</a><a href="/realtors/">For Realtors</a><a href="/about/">About</a>
+    </nav>
+    <div class="mast-utilities"><a class="mast-client" href="/client-help/">Client help</a><a class="mast-call" href="tel:+18018558535">Call Summit</a></div>
+    <details class="mobile-links">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="/buy/">Buy</a><a href="/refinance/">Refinance</a><a href="/mortgage-rates/">Rates</a><a href="/tools/" aria-current="page">Tools</a><a href="/realtors/">For Realtors</a><a href="/about/">About</a><a href="/client-help/">Client help</a>
+      </nav>
+    </details>
+  </div>
+</header><main id="main">
+<section class="plan-hero"><div class="layout"><h1>What can you comfortably spend on a home?</h1><p>Start with what you take home, spend and want to save. Then see what owning a specific home would cost, down to the utilities.</p><div class="aff-hero-actions"><a class="plan-button" href="#affordability">Set my monthly budget</a><a class="aff-secondary" href="#budget">Jump to homeownership costs</a></div></div></section>
+<section class="plan-work" id="affordability" aria-labelledby="household-title"><div class="layout plan-grid">
+<form class="plan-sheet" id="household-form" autocomplete="off">
+<h2 id="household-title">1. Set your monthly housing budget</h2>
+<p>Use the amounts that actually hit your bank account. Leave out your current housing costs if the new home will replace them.</p>
+<div class="plan-fields">
+<label>Take-home pay ($/month)<input name="takeHome" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="8,000"><small>What your household brings home after taxes and payroll deductions.</small></label>
+<label>Debt payments ($/month)<input name="debt" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="500"><small>Car payments, student loans and payments on card balances you carry. Enter 0 if none.</small></label>
+<label>Other living expenses ($/month)<input name="living" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="3,400"><small>Groceries, child care, transportation and other non-housing spending. Don’t count debt twice.</small></label>
+<label>Savings and breathing room ($/month)<input name="savings" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="900"><small>Savings beyond payroll deductions, plus a buffer for months that cost more.</small></label>
+</div>
+<div class="plan-actions"><button class="plan-button" type="submit">Set my budget</button><button class="plan-link" id="aff-example" type="button">Try an example</button></div>
+</form>
+<section class="plan-result" aria-labelledby="budget-heading"><h2 id="budget-heading" tabindex="-1">Your monthly housing budget</h2>
+<p id="budget-status" aria-live="polite">Enter your monthly take-home pay, debt, spending and savings.</p>
+<dl class="plan-totals"><div><dt>Left for all housing costs</dt><dd id="housing-budget">Not calculated</dd></div></dl>
+<a class="plan-result-actions" id="budget-jump" href="#budget" hidden>Next: check the costs of a home</a>
+</section>
+</div></section>
+<section class="plan-work aff-property" id="budget" aria-labelledby="property-title"><div class="layout plan-grid">
+<form class="plan-sheet" id="property-form" autocomplete="off">
+<h2 id="property-title">2. Check what a home would cost</h2>
+<p>Use amounts for a home you’re considering. Enter 0 if a cost doesn’t apply. Use Part 1 to see whether it fits your household budget.</p>
+<fieldset><legend>Recurring costs</legend><div class="plan-fields">
+<label>Property taxes ($/month)<input name="taxes" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="250"></label>
+<label>Homeowners insurance ($/month)<input name="insurance" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="100"></label>
+<label>HOA dues, if any ($/month)<input name="hoa" type="number" min="0" max="20000000" step="any" inputmode="decimal" placeholder="0"></label>
+<label>Utilities ($/month)<input name="utilities" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="250"></label>
+<label>Maintenance and repairs ($/month)<input name="maintenance" type="number" min="0" max="20000000" step="any" required inputmode="decimal" placeholder="200"></label>
+<label>Mortgage insurance, if any ($/month)<input name="mi" type="number" min="0" max="20000000" step="any" inputmode="decimal" placeholder="0"></label>
+</div></fieldset>
+<fieldset><legend>Purchase and loan details, if known</legend><div class="plan-fields">
+<label>Home price ($)<input name="price" type="number" min="1" max="20000000" step="any" inputmode="decimal" placeholder="450,000"><small>Leave blank if you’re still setting a price range.</small></label>
+<label>Cash you’d put down ($)<input name="down" type="number" min="0" max="20000000" step="any" inputmode="decimal" placeholder="100,000"><small>Don’t include money set aside for closing costs.</small></label>
+<label>Interest rate (%)<input name="rate" type="number" min="0" max="25" step="any" inputmode="decimal" placeholder="Enter a rate"><small>Use a rate you want to test. If you load the example, its 6.5% rate is for illustration.</small></label>
+<label>Loan term<select name="term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
+</div></fieldset>
+<div class="plan-actions"><button class="plan-button" type="submit">Calculate monthly costs</button></div>
+</form>
+<section class="plan-result" aria-labelledby="property-heading"><h2 id="property-heading" tabindex="-1">Your monthly estimate</h2>
+<p id="property-status" aria-live="polite">Enter the monthly costs, then add a rate or home price if you have one.</p>
+<div id="property-results" hidden>
+<dl class="plan-totals">
+<div><dt>Taxes, insurance and other costs</dt><dd id="operating-costs"></dd></div>
+<div><dt>Mortgage principal and interest</dt><dd id="mortgage-cost"></dd></div>
+<div><dt>Total to own this home each month</dt><dd id="housing-total"></dd></div>
+<div><dt>Room for principal and interest</dt><dd id="mortgage-room"></dd></div>
+<div><dt>Estimated price at that budget</dt><dd id="price-range"></dd></div>
+</dl>
+<p id="margin-detail" class="aff-margin" aria-live="polite"></p><p id="price-detail" class="plan-hint"></p>
+<p class="plan-hint">Use this as a planning estimate. It doesn’t tell you what a lender would approve.</p>
+</div>
+</section>
+</div></section>
+<section class="route-section aff-consider"><div class="layout prose">
+<h2>What to double-check before you decide</h2>
+<dl class="program-list">
+<div><dt>Use costs for this home</dt><dd>Divide annual tax, insurance or HOA bills by 12. Check whether taxes could change after a sale. Ask for an insurance quote and whether the HOA covers any utilities so you don’t count them twice.</dd></div>
+<div><dt>Save for uneven expenses</dt><dd>Use a monthly average for utilities and a monthly set-aside for repairs. A roof or furnace has a way of coming due at once.</dd></div>
+<div><dt>Keep a separate cash plan</dt><dd>Set money aside for the down payment, closing costs and move, even if the monthly payment fits. <a href="/home-plan/">Build a cash and savings plan</a> to see what you still need.</dd></div>
+</dl>
+<div class="plan-actions"><a class="plan-button" href="tel:+18018558535">Talk through my budget</a><a class="plan-link" href="/mortgage-rates/">Understand mortgage rates</a></div>
+</div></section>
+</main><footer class="atlas-footer">
+  <div class="layout footer-cols">
+    <div>
+      <strong>Summit Home Loans LLC</strong>
+      <address><a class="summit-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Summit+Home+Loans%2C+375+N+Main+St%2C+Kaysville%2C+UT&amp;query_place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE">375 N Main St, Suite 201<br>Kaysville, UT 84037</a></address>
+      <a href="tel:+18018558535">801-855-8535</a>
+      <small>Company NMLS #1790749</small>
+    </div>
+    <div>
+      <strong>Explore</strong>
+      <a href="/buy/">Buy a home</a>
+      <a href="/refinance/">Refinance</a>
+      <a href="/loan-options/">Loan options</a>
+      <a href="/tools/">Tools</a>
+      <a href="/sitemap/">Site map</a>
+    </div>
+    <div>
+      <strong>Work with Summit</strong>
+      <a href="/client-help/">Client help</a>
+      <a href="/realtors/">Realtor resources</a>
+      <a href="/about/">About and contact</a>
+      <a href="/reviews/">Google reviews</a>
+    </div>
+    <div>
+      <strong>Company</strong>
+      <a href="/privacy-policy/">Privacy policy</a>
+      <a href="/terms-and-conditions/">Terms</a>
+      <a href="/licensing/">Licensing and disclosures</a>
+      <a href="https://www.nmlsconsumeraccess.org/">NMLS Consumer Access</a>
+    </div>
+  </div>
+<div class="layout summit-footer-copyright"><small>© 2026 Summit Home Loans LLC.</small></div></footer></body></html>

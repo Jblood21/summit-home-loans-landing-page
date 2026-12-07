@@ -1,0 +1,49 @@
+.variant--bento{--vb-ink:#16352f;--vb-paper:#faf8ef;--vb-stone:#f0e8d7;--vb-pink:#f3e2d9;--vb-green:#e1edd9;background:var(--vb-paper)}
+.variant--bento .vb-hero{background:radial-gradient(ellipse at top,#ecf0df 0,transparent 58%),var(--vb-paper);color:var(--vb-ink);padding-block:clamp(2.9rem,5.7vw,5.3rem) clamp(2.4rem,4.3vw,4rem)}
+.variant--bento .vb-intro{text-align:center;margin:0 auto clamp(1.85rem,3vw,2.9rem);max-width:720px}
+.variant--bento .vb-intro h1{font-size:clamp(3.6rem,7.3vw,7rem);line-height:.88;letter-spacing:-.065em;margin:0 0 1.12rem}
+.variant--bento .vb-intro h1 em{color:#365d50;font-weight:400}
+.variant--bento .vb-intro p{font-size:clamp(1.02rem,1.45vw,1.24rem);line-height:1.52;max-width:44ch;margin:0 auto}
+.variant--bento .vb-actions{display:flex;align-items:center;justify-content:center;gap:.9rem 1.35rem;flex-wrap:wrap;margin-top:1.35rem}
+.variant--bento .whole-action{border-radius:999px;background:#d6e78f;border-color:#c5d578;color:#183630}
+.variant--bento .whole-action:hover{background:#e7f2b4}
+.variant--bento .vb-link{font-size:.93rem;font-weight:760;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;text-underline-offset:.28em}
+.variant--bento .vb-board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.65fr);gap:clamp(.75rem,1.4vw,1.2rem)}
+.variant--bento .vb-board article{border-radius:21px;min-width:0;overflow:hidden;position:relative}
+.variant--bento .vb-board h2{font-family:var(--display);font-size:clamp(1.5rem,2.35vw,2.45rem);line-height:1.03;margin:0 0 .6rem}
+.variant--bento .vb-mortgage{background:var(--vb-green);padding:clamp(1.06rem,2vw,1.6rem);border:1px solid #cbdcc4}
+.variant--bento .vb-stats{display:grid;grid-template-columns:1fr 1fr;margin:.93rem 0 .1rem;gap:.7rem}
+.variant--bento .vb-stats>div{border-top:1px solid #9fac9b;padding-top:.65rem}
+.variant--bento .vb-stats dt{font-size:.77rem;line-height:1.3;font-weight:650}
+.variant--bento .vb-stats dd{margin:0;font-variant-numeric:tabular-nums;font-size:clamp(1.78rem,3.1vw,3rem);letter-spacing:-.07em;font-weight:660;line-height:1.13}
+.variant--bento .vb-community{background:#294239;color:white;min-height:185px;display:flex;align-items:end;border:1px solid #294239;isolation:isolate}
+.variant--bento .vb-community::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#112d27f2,#18302840 68%,transparent);z-index:-1}
+.variant--bento .vb-community img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.variant--bento .vb-community-copy{padding:1.35rem 1.3rem .75rem}
+.variant--bento .vb-community-copy .vb-link{color:white}
+.variant--bento .vb-reviews{background:var(--vb-pink);border:1px solid #e9d0c2;display:flex}
+.variant--bento .vb-reviews>a{padding:clamp(1.1rem,2.2vw,1.95rem);display:flex;flex-direction:column;justify-content:center;gap:.8rem;text-decoration:none;width:100%}
+.variant--bento .vb-reviews>a:hover span{text-decoration:underline}
+.variant--bento .vb-reviews strong{font:400 clamp(1.7rem,3vw,3.2rem)/.96 var(--display);letter-spacing:-.055em}
+.variant--bento .vb-reviews span{font-size:.86rem;font-weight:670}
+.variant--bento .fg-work{background:#f0e8d7;border-bottom:0}
+.variant--bento .fg-work .fg-sheet{border-radius:20px;border:1px solid #d8ccb8;box-shadow:none}
+.variant--bento .fg-scenarios{background:var(--vb-paper)}
+.variant--bento .fg-path-card{border-radius:16px;background:#e9eee0}
+.variant--bento .fg-path-move{background:#f0e8d7}
+.variant--bento .estimate-band{background:#e4eddf}
+.variant--bento .whole-close{background:#234238}
+@media(max-width:950px){
+ .variant--bento .vb-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .variant--bento .vb-mortgage{grid-column:1/-1}
+ .variant--bento .vb-stats{max-width:34rem}
+}
+@media(max-width:500px){
+ .variant--bento .vb-intro h1{font-size:clamp(2.67rem,11vw,4rem)}
+ .variant--bento .vb-board{gap:.6rem}
+ .variant--bento .vb-board article{border-radius:14px}
+ .variant--bento .vb-board h2{font-size:1.5rem}
+ .variant--bento .vb-community{min-height:145px}
+ .variant--bento .vb-community-copy,.variant--bento .vb-reviews>a{padding:.83rem .77rem .48rem}
+ .variant--bento .vb-reviews strong{font-size:1.58rem}
+}

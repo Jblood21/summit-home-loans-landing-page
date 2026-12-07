@@ -1,0 +1,160 @@
+/* Summit reception: dark charcoal, a continuous oak edge and pale stone. */
+.atlas.summit-hybrid .summit-reviews{
+  --review-carbon:#242320;
+  --review-paper:#fcfaf6;
+  --review-stone:#f5f1ea;
+  --review-ink:#2e2923;
+  --review-brass:#edc89f;
+  --review-rule:#d8ccbd;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--review-carbon);
+  color:var(--review-paper);
+  border-block:1px solid #47392d;
+  padding-block:clamp(3rem,7vw,6rem);
+}
+
+.summit-hybrid .summit-reviews::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 0 auto;
+  width:clamp(4rem,18vw,16rem);
+  background:
+    linear-gradient(90deg,var(--review-carbon) 0%,#242320de 23%,#24232036 77%,#2423204f 100%),
+    repeating-linear-gradient(90deg,
+      #201a16 0 6px,#503623 6px 8px,#926b48 8px 15px,#a17a53 15px 22px,#715037 22px 24px);
+}
+
+.summit-hybrid .summit-reviews-layout{
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:clamp(1.8rem,6vw,6rem);
+}
+
+.summit-hybrid .summit-reviews-copy h2{
+  color:var(--review-paper);
+  max-width:14ch;
+  text-wrap:balance;
+}
+
+.summit-hybrid .summit-reviews-copy a{
+  color:var(--review-brass);
+  text-underline-offset:.25em;
+}
+
+.summit-hybrid .summit-reviews-copy a:focus-visible{
+  outline:2px solid var(--review-brass);
+  outline-offset:4px;
+}
+
+.summit-hybrid .summit-review-slot{
+  display:block;
+  min-width:0;
+  min-height:0;
+  color:var(--review-ink);
+  background:var(--review-stone);
+  border:1px solid #dfd2c2;
+  border-top:3px solid #b28d63;
+  border-radius:5px;
+  padding:clamp(1.05rem,3vw,2.2rem);
+  box-shadow:0 13px 32px #100d0b52;
+}
+
+.summit-hybrid .summit-review-slot .summit-review-demo-label{
+  color:#554738;
+  font:650 .9rem/1.45 system-ui,sans-serif;
+  margin:0 0 .85rem;
+}
+
+/* One card stays in a consistent stage; movement is always user-controlled. */
+.summit-hybrid .summit-review-sample{
+  min-height:8.3rem;
+  padding:clamp(.9rem,2vw,1.25rem);
+  background:var(--review-paper);
+  border:1px solid var(--review-rule);
+  border-radius:4px;
+}
+
+.summit-hybrid .summit-review-slot [hidden]{display:none}
+.summit-hybrid .summit-review-sample h3{
+  margin:0 0 .35rem;
+  font-size:clamp(1rem,1.6vw,1.15rem);
+  line-height:1.3;
+  letter-spacing:0;
+  color:var(--review-ink);
+}
+.summit-hybrid .summit-review-slot .summit-review-sample p{
+  color:#4e4336;
+  max-width:52ch;
+  margin:0 0 .85rem;
+  line-height:1.5;
+}
+
+/* These muted lines show where a full review will sit, without faking text. */
+.summit-hybrid .summit-review-bars{
+  display:grid;
+  gap:.36rem;
+}
+.summit-hybrid .summit-review-bars:empty::before,
+.summit-hybrid .summit-review-bars:empty::after,
+.summit-hybrid .summit-review-bars>*{
+  content:"";
+  display:block;
+  width:min(90%,24rem);
+  height:.31rem;
+  border-radius:2px;
+  background:#dfd6c9;
+}
+.summit-hybrid .summit-review-bars:empty::after,
+.summit-hybrid .summit-review-bars>:nth-child(2){width:min(65%,16rem)}
+.summit-hybrid .summit-review-bars>:nth-child(3){width:min(76%,19rem)}
+
+.summit-hybrid .summit-review-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.5rem .75rem;
+  margin-top:.9rem;
+}
+.summit-hybrid .summit-review-controls button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-inline-size:44px;
+  min-block-size:44px;
+  padding:.4rem .65rem;
+  background:var(--review-paper);
+  color:var(--review-ink);
+  border:1px solid #927c63;
+  border-radius:5px;
+  font:700 .88rem/1.25 system-ui,sans-serif;
+  cursor:pointer;
+}
+.summit-hybrid .summit-review-controls button:not(:disabled):hover{
+  background:#eae1d5;
+  border-color:#72583e;
+}
+.summit-hybrid .summit-review-controls button:focus-visible{
+  outline:2px solid #654428;
+  outline-offset:2px;
+}
+.summit-hybrid .summit-review-controls button:disabled{
+  opacity:.55;
+  cursor:default;
+}
+.summit-hybrid .summit-review-counter{
+  min-inline-size:3.25rem;
+  color:#554738;
+  font:650 .85rem/1.4 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+}
+
+@media(max-width:740px){
+  .summit-hybrid .summit-reviews::before{width:3.4rem;opacity:.52}
+  .summit-hybrid .summit-reviews-layout{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  .summit-hybrid .summit-reviews-copy h2{max-width:18ch}
+}

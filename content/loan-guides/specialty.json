@@ -1,0 +1,99 @@
+[
+  {
+    "slug": "commercial",
+    "title": "Commercial real estate financing",
+    "intro": "Buying a building for your business and buying one for its rental income are different deals. Start with who will occupy the property, how it will be paid for, and when the money needs to be in place.",
+    "fit": "An office, retail or industrial building for your business, a mixed-use property, an apartment building with five or more units, or a refinance with a loan maturity coming up.",
+    "next": "Write down the property type and address, purchase price or current loan balance, how much financing you need, and your closing or maturity date. If the property is leased, have a current rent roll and recent operating statements handy.",
+    "summit": "For commercial properties and buildings with five or more units, ask Summit to connect you with BluRidge Funding, our commercial financing partner. For a one- to four-unit rental, start with Summit’s rental financing guide.",
+    "points": [
+      {"label": "A building your business will use", "detail": "Ask whether a conventional commercial loan or SBA financing fits. SBA 7(a) can support several eligible business purposes, including buying or improving real estate. SBA 504 focuses on major fixed assets and isn’t a program for passive rental investment."},
+      {"label": "A building tenants will pay for", "detail": "Bring leases or a rent roll, vacancy, and annual operating expenses. Compare what’s left after operating costs with what the loan would require. Also ask about cash at closing, whether a personal guarantee applies, and what happens if a major tenant leaves."},
+      {"label": "A payoff or refinance with a deadline", "detail": "Confirm the current loan’s maturity, payoff amount, and any prepayment or extension terms before comparing offers. Ask whether the proposed loan is fully paid off by its regular payments or leaves a balance due at maturity."}
+    ],
+    "faq": [
+      {"question": "Can I use an SBA loan for a building I plan to rent out?", "answer": "Buying for your operating business is different from buying solely to collect rent. SBA’s 504 program does not fund investment in rental real estate. If your business would occupy part of the property, ask an SBA lender or Certified Development Company to check the proposed use and occupancy."},
+      {"question": "Can I start before I have a full loan package?", "answer": "Yes. An estimate of the price or payoff, the property’s use, the financing you want, and the deadline are enough to have a first conversation. We can route you to BluRidge to identify what they’ll need next."}
+    ],
+    "sources": [
+      {"label": "SBA: 7(a) loans and eligible uses", "url": "https://www.sba.gov/loans/7a-loans/"},
+      {"label": "SBA: 504 loans and eligible uses", "url": "https://www.sba.gov/loans/504-loans/"},
+      {"label": "Fannie Mae Multifamily Guide: eligible properties", "url": "https://mfguide.fanniemae.com/node/3116"},
+      {"label": "Summit: financing a one- to four-unit rental", "url": "/invest/"}
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "slug": "construction",
+    "title": "Construction loans",
+    "intro": "If you’re buying a lot and hiring a builder, work out how the build gets paid for and what the mortgage looks like when you move in. The two stages have different costs and deadlines.",
+    "fit": "You own or are considering a lot and plan to hire a builder, or you’re comparing financing for a custom build with buying a finished home from a builder.",
+    "next": "Bring the lot address, price or payoff if you own it, your builder’s preliminary bid, and a rough schedule. Ask for a side-by-side estimate of cash at the start, payments during the build, and the mortgage after completion.",
+    "summit": "Tell us where you are with the lot and builder. We can discuss which financing structures to compare and what needs to be confirmed before you commit to land or sign a build contract.",
+    "points": [
+      {"label": "One closing or two", "detail": "With a single-close construction-to-permanent loan, the initial financing is set up to convert to a mortgage once the build meets the loan’s conditions. A two-close plan uses a separate mortgage to pay off the construction loan. Compare fees, how the permanent rate is set, and any later review of income, credit or the finished property."},
+      {"label": "How the builder gets paid", "detail": "During the build, the lender generally releases funds in stages called draws. Ask how work is verified, how soon funds are released, which fees apply, and whether your payment is based on the amount drawn."},
+      {"label": "What the bid leaves out", "detail": "Check whether site work, permits, utilities, and finish allowances are in the bid. Ask who pays for changes and overruns, what happens if construction takes longer, and what counts as completion for the permanent loan."}
+    ],
+    "faq": [
+      {"question": "Can I use land I already own?", "answer": "Potentially. A lender can review the lot’s value, ownership, and any lien or payoff before deciding how it affects the financing. Include the property address and any balance you owe when you ask."},
+      {"question": "Do I need a construction loan for a new home in a subdivision?", "answer": "Not necessarily. If the builder pays for construction and you take ownership after completion, ask how your deposit works and whether a purchase mortgage at closing fits. If your contract calls for you to fund the work, compare construction financing first."}
+    ],
+    "sources": [
+      {"label": "CFPB: What is a construction loan?", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-construction-loan-en-108/"},
+      {"label": "Fannie Mae: construction-to-permanent financing and one or two closings", "url": "https://selling-guide.fanniemae.com/sel/b5-3.1-01/conversion-construction-permanent-financing-overview"},
+      {"label": "Fannie Mae: single-closing construction loan rules", "url": "https://selling-guide.fanniemae.com/sel/b5-3.1-02/conversion-construction-permanent-financing-single-closing-transactions"}
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "slug": "doctor",
+    "title": "Doctor and physician mortgages",
+    "intro": "Starting residency, moving for a new role, or buying before the first paycheck? Some lenders have a physician mortgage. Ask how your start date and student loans affect both that option and a conventional mortgage.",
+    "fit": "A resident, fellow, or practicing clinician buying a home to live in, especially if a new employment contract or student loan payments are part of the picture. Eligible professions and career stages depend on the lender.",
+    "next": "Have your role, degree or license, signed contract and start date, and a current student loan statement handy. Keep the estimate for the period before your first paycheck separate from the longer-term payment you can afford.",
+    "summit": "Ask us to compare any physician program available for your situation with conventional financing using the same purchase price and down payment. Look at the payment, closing costs, mortgage insurance, and cash you’d keep after closing.",
+    "points": [
+      {"label": "Buying before you start work", "detail": "Some programs may consider a signed employment contract instead of waiting for a first pay stub. Ask how far ahead of the start date you can close, what employment conditions need to be cleared, and how much cash you need until pay begins."},
+      {"label": "The way your student loans are counted", "detail": "Ask which payment the lender will use when it reviews your monthly debts if you’re in deferment, on an income-driven plan, or about to change plans. A lender may need proof of the plan and the amount due. Don’t assume the payment will be excluded."},
+      {"label": "Compare costs, not just down payments", "detail": "A physician program may handle down payment or mortgage insurance differently. Compare the full payment and cash to close, and check whether the rate is fixed or could change. Buying with less cash up front can mean borrowing more."}
+    ],
+    "faq": [
+      {"question": "Do conventional loans ever use future income from a signed offer?", "answer": "Yes, some may. Fannie Mae has rules for eligible employment offers and contracts that may require specific documents or funds on hand. Ask a lender to compare those requirements against the physician program for your contract and closing dates."},
+      {"question": "Do dentists, podiatrists, or other clinicians qualify?", "answer": "It varies by lender. Some programs include specific dental or other medical degrees, and some limit eligibility by training stage or years in practice. Ask before planning around the option."}
+    ],
+    "sources": [
+      {"label": "Fannie Mae: employment offers or contracts", "url": "https://selling-guide.fanniemae.com/sel/b3-3.3-03/employment-offers-or-contracts"},
+      {"label": "Fannie Mae: how monthly debts, including student loans, are evaluated", "url": "https://selling-guide.fanniemae.com/sel/b3-6-05/monthly-debt-obligations"},
+      {"label": "Truist: one lender’s physician program, as an example of varying terms", "url": "https://www.truist.com/mortgage/doctor-loan"}
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "slug": "other",
+    "title": "Other ways to finance a property",
+    "intro": "Buying a rental, changing homes before a sale, or qualifying with income from your own business each calls for a different conversation. Start with the situation so you can compare the financing that addresses it.",
+    "fit": "A one- to four-unit rental, a self-employed buyer whose income needs a closer look, or a short-term purchase with a clear plan to repay the loan.",
+    "next": "Bring the price and property type, whether you plan to live there, and the issue you’re trying to solve: rental income, documenting your earnings, or a gap between closings. For a short-term loan, bring a backup plan if the sale or refinance doesn’t happen on time.",
+    "summit": "Use Summit’s rental property guide to test the numbers on a one- to four-unit rental. For other situations, call and tell us how you plan to use the property and what has to happen by your deadline. We can check which lenders and terms are available for that transaction.",
+    "points": [
+      {"label": "Rental financing and DSCR", "detail": "Some conventional loans can count documented rental income. A debt service coverage ratio (DSCR) loan instead weighs the rent the lender accepts against the property’s payment as a central part of qualification. Ask what rent counts and how the lender treats a vacancy or short-term rental. Run your own cash flow after repairs, vacancies, and other expenses, too."},
+      {"label": "Bank statements and other income documents", "detail": "Some lenders use bank statements to estimate qualifying self-employment income. Ask which deposits count and what business expenses the lender deducts. Check the cost and cash requirements alongside a loan using more traditional documentation."},
+      {"label": "Bridge financing to buy before you sell", "detail": "A short-term bridge loan may let you use current home equity before the sale closes. Check the fees and repayment deadline, and ask how the bridge and old-home payments affect qualifying for the next mortgage. Compare the cost of owning both homes longer than planned."},
+      {"label": "Private or hard-money financing for rehab", "detail": "Some private lenders offer short-term financing for buying and renovating an investment property. Ask how repairs are funded, what you’ll pay in fees and interest, and what happens if the sale or refinance takes longer. Don’t count on a future refinance until you’ve checked its requirements."}
+    ],
+    "faq": [
+      {"question": "Is a DSCR loan the same as a bank-statement loan?", "answer": "No. A rental DSCR program looks at the property’s rent and payment. A bank-statement program uses eligible deposits and expenses to estimate the borrower’s income. The programs can have different property, occupancy and documentation rules."},
+      {"question": "What if I’m buying a five-unit building or commercial property?", "answer": "Tell Summit the property type, financing amount and deadline and ask to be connected to BluRidge Funding, our commercial financing partner."}
+    ],
+    "sources": [
+      {"label": "Summit: rental financing and cash-flow worksheet", "url": "/invest/"},
+      {"label": "Fannie Mae: rental income from the property being financed", "url": "https://selling-guide.fanniemae.com/sel/b3-3.8-02/rental-income-subject-property"},
+      {"label": "Fannie Mae: bridge and swing loans", "url": "https://selling-guide.fanniemae.com/sel/b3-4.3-14/bridgeswing-loans"},
+      {"label": "Angel Oak: an example of a DSCR rental program", "url": "https://angeloakms.com/programs/investor-cash-flow-mortgage-program/"},
+      {"label": "Angel Oak: an example of a bank-statement mortgage", "url": "https://angeloakms.com/programs/bank-statement-mortgage-program/"},
+      {"label": "Kiavi: an example of private rehab financing", "url": "https://www.kiavi.com/lp/rehab-loans"}
+    ],
+    "verified": "2026-12-07"
+  }
+]

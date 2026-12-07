@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pricing admin | Summit Home Loans</title>
+<link rel="stylesheet" href="/admin.css">
+<script type="module" src="/admin.mjs"></script>
+</head>
+<body>
+<main>
+  <header><p class="brand">Summit Home Loans</p><h1>Update mortgage pricing</h1><p>Use the current rate sheet and a second check before publishing. This form never publishes by itself.</p></header>
+  <section class="panel" aria-labelledby="current-title">
+    <h2 id="current-title">Current snapshot</h2>
+    <p id="current" role="status">Checking current pricing…</p>
+    <button id="load-draft" type="button" hidden>Load saved draft</button>
+    <button id="copy-config" type="button" hidden>Copy last configuration into draft</button>
+    <p id="draft-status" role="status"></p>
+    <p class="help">Copies program rules, mortgage insurance and fee fields. Enter fresh rates, points, dates and review references.</p>
+  </section>
+  <form id="pricing" novalidate>
+    <section class="panel" aria-labelledby="snapshot-title">
+      <h2 id="snapshot-title">Snapshot details</h2>
+      <div class="grid">
+        <label>Snapshot ID<input name="id" required minlength="3" maxlength="80" autocomplete="off"></label>
+        <label>Rate sheet reference<input name="sourceRef" required minlength="3" maxlength="350" autocomplete="off"></label>
+        <label>Reviewed by (staff)<input name="reviewedBy" required minlength="2" maxlength="120" autocomplete="off"></label>
+        <label>Pricing comparison or review reference<input name="parityRef" maxlength="350" autocomplete="off"><small>Required to publish, optional for a draft. Never include borrower information in either reference.</small></label>
+        <label>Rate lock (calendar days)<input name="lockDays" type="number" min="1" max="365" step="1" required></label>
+      </div>
+      <div class="windows">
+        <fieldset><legend>Effective at</legend><div class="grid date-grid">
+          <label>Date<input name="effectiveDate" type="date" required></label>
+          <label>Time<input name="effectiveTime" type="time" required></label>
+          <label>Time zone and offset<select name="effectiveZone" required>
+            <option value="">Select offset</option><option value="-07:00">Mountain Standard Time (UTC−07:00)</option>
+            <option value="-06:00">Mountain Daylight Time (UTC−06:00)</option><option value="+00:00">UTC (UTC+00:00)</option>
+          </select></label>
+        </div></fieldset>
+        <fieldset><legend>Expires at</legend><div class="grid date-grid">
+          <label>Date<input name="expiresDate" type="date" required></label>
+          <label>Time<input name="expiresTime" type="time" required></label>
+          <label>Time zone and offset<select name="expiresZone" required>
+            <option value="">Select offset</option><option value="-07:00">Mountain Standard Time (UTC−07:00)</option>
+            <option value="-06:00">Mountain Daylight Time (UTC−06:00)</option><option value="+00:00">UTC (UTC+00:00)</option>
+          </select></label>
+        </div></fieldset>
+      </div>
+      <p class="help">Choose the offset for the selected date. The form checks Mountain dates against the Denver time zone. Expiration can be up to 24 hours after pricing becomes effective.</p>
+      <output id="times" aria-live="polite"></output>
+    </section>
+    <section class="panel" aria-labelledby="records-title">
+      <h2 id="records-title">Pricing rows</h2>
+      <p class="help">Add one row per exact program, county, inclusive FICO and loan amount band, and pricing combination. The pilot covers 30-year fixed, single-family purchase loans in Davis and Weber counties. Enter percentages as numbers without a percent sign. Enter 0 where a fee or mortgage insurance charge does not apply.</p>
+      <div id="rows"></div>
+      <button id="add-record" type="button">Add pricing row</button>
+    </section>
+    <section class="panel submit-panel" aria-labelledby="publish-title">
+      <h2 id="publish-title">Publish snapshot</h2>
+      <p>Save reviewed numbers as a draft without changing public pricing. Check the dates, pricing and fees before publishing.</p>
+      <button id="save-draft" type="button">Save draft</button>
+      <p id="live-status" aria-live="polite"></p>
+      <label>Type PUBLISH to confirm<input name="approval" autocomplete="off" spellcheck="false"></label>
+      <button class="primary" id="publish" type="submit">Publish reviewed pricing</button>
+      <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
+    </section>
+  </form>
+  <section class="panel" aria-labelledby="pause-title">
+    <h2 id="pause-title">Pause quotes</h2>
+    <p>Pause public pricing if the rate sheet changes or the active snapshot needs to be rechecked.</p>
+    <form id="pause"><label>Type PAUSE to confirm<input name="approval" required pattern="PAUSE" autocomplete="off" spellcheck="false"></label><button id="pause-button" type="submit">Pause live pricing</button></form>
+    <p id="pause-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<template id="row-template">
+  <fieldset class="record">
+    <legend class="row-title">Pricing row</legend>
+    <div class="record-actions"><button class="duplicate-row" type="button">Duplicate configuration</button><button class="remove-row" type="button">Remove pricing row</button></div>
+    <div class="grid">
+      <label>Program<select data-field="product" required><option value="">Select program</option><option value="FHA35">FHA 3.5% down</option><option value="CONV3">Conventional 3% down</option><option value="CONV5">Conventional 5% down</option></select></label>
+      <label>County (FIPS)<select data-field="countyFips" required><option value="">Select county</option><option value="49011">Davis County, UT (49011)</option><option value="49057">Weber County, UT (49057)</option></select></label>
+      <label>Property type<select data-field="propertyType" required><option value="single-family">Single-family</option></select></label>
+      <label>Minimum FICO<input data-field="minFico" type="number" min="300" max="850" step="1" required></label>
+      <label>Maximum FICO<input data-field="maxFico" type="number" min="300" max="850" step="1" required></label>
+      <label>Minimum base loan ($)<input data-field="minBaseLoan" type="number" min="1" step="0.01" required></label>
+      <label>Maximum base loan ($)<input data-field="maxBaseLoan" type="number" min="1" step="0.01" required></label>
+      <label>Maximum LTV (%)<input data-field="maxLtv" type="number" min="1" max="100" step="any" required></label>
+      <label class="check"><input data-field="requireFirstTimeBuyer" type="checkbox"> First-time buyer required</label>
+      <label>Interest rate (%)<input data-field="ratePct" type="number" min="0.001" max="30" step="any" required></label>
+      <label>Discount points (%)<input data-field="pointsPct" type="number" min="0" max="10" step="any" required><small>Enter 0 for no discount points.</small></label>
+    </div>
+    <fieldset><legend>Mortgage insurance</legend><div class="grid">
+      <label>Annual mortgage insurance (%)<input data-field="annualPct" type="number" min="0" max="10" step="any" required></label>
+      <label>Annual insurance duration (months)<input data-field="months" type="number" min="0" max="360" step="1" required></label>
+      <label>Annual insurance basis<select data-field="basis" required><option value="">Select basis</option><option value="scheduled-average">Scheduled average balance</option><option value="original-base">Original base loan</option></select></label>
+      <label>Upfront mortgage insurance (%)<input data-field="upfrontPct" type="number" min="0" max="10" step="any" required></label>
+      <label class="check"><input data-field="financeUpfront" type="checkbox"> Finance upfront mortgage insurance</label>
+    </div></fieldset>
+    <fieldset class="fee-list"><legend>Itemized fees</legend>
+      <p class="help">Include at least one title, lender and recording line item. Enter 0 for a confirmed zero fee. Review which charges belong in the APR.</p><div class="fees"></div><button class="add-fee" type="button">Add fee</button>
+    </fieldset>
+  </fieldset>
+</template>
+<template id="fee-template">
+  <div class="fee grid">
+    <label>Fee name<input data-fee="label" required maxlength="100"></label>
+    <label>Category<select data-fee="category" required><option value="">Select category</option><option value="title">Title</option><option value="lender">Lender</option><option value="recording">Recording</option><option value="other">Other</option></select></label>
+    <label>Flat fee ($)<input data-fee="amount" type="number" min="0" max="1000000" step="0.01" required></label>
+    <label class="check"><input data-fee="aprCharge" type="checkbox"> Included in APR</label>
+    <label class="check"><input class="fee-formula-toggle" type="checkbox"> Add a charge per $1,000</label>
+    <div class="fee-formula grid" hidden>
+      <label>Extra charge ($ per $1,000)<input data-fee="perThousand" type="number" min="0" max="1000" step="any" required disabled></label>
+      <label>Apply charge to<select data-fee="basis" required disabled><option value="">Select basis</option><option value="purchase-price">Purchase price</option><option value="base-loan">Base loan amount</option><option value="note-balance">Total note balance</option></select></label>
+    </div>
+    <button class="remove-fee" type="button">Remove fee</button>
+  </div>
+</template>
+</body>
+</html>

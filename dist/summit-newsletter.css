@@ -1,0 +1,14 @@
+.summit-newsletter{position:relative;isolation:isolate;overflow:hidden;background:#183146;color:#fff;padding:clamp(2rem,5.6vw,5.6rem) 0;scroll-margin-top:5rem}
+.summit-newsletter>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 55%}
+.summit-newsletter::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,#132b3d70,#132b3d1c 65%,#132b3d44)}
+.summit-newsletter-card{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:center;gap:clamp(1.15rem,4vw,4rem);max-width:65rem;margin:auto;background:#183146;padding:clamp(1.35rem,4.2vw,3.5rem);border:1px solid #ffffff30;border-radius:7px;box-shadow:0 18px 30px #09203060}
+.summit-newsletter h2{margin:0 0 .6rem;color:#fff;font-size:clamp(1.9rem,4.25vw,3.5rem);line-height:1.06;max-width:17ch}
+.summit-newsletter p{color:#f5f3ee;margin:0;line-height:1.5}
+.summit-newsletter label{display:block;margin:0 0 .45rem;font-weight:750}
+.summit-newsletter-entry{display:flex;flex-wrap:wrap;gap:.55rem}
+.summit-newsletter-entry input{flex:1 1 13rem;min-width:0;min-height:48px;background:#fff;color:#183146;border:1px solid #c9d2db;border-radius:5px;padding:.6rem .75rem;margin:0;font-size:1rem}
+.summit-newsletter-entry .whole-action{cursor:pointer;min-height:48px}
+.summit-newsletter :is(input,button):focus-visible{outline:2px solid #fff!important;outline-offset:3px}
+#newsletter-status{font-size:.87rem;margin:.68rem 0 0;color:#dbe3e9}
+@media(max-width:740px){.summit-newsletter-card{grid-template-columns:1fr}.summit-newsletter>img{object-position:56% 45%}}
+@media(max-width:480px){.summit-newsletter{padding:6.35rem 0 1.45rem}.summit-newsletter-entry :is(input,button){flex:1 1 100%;width:100%}}

@@ -1,0 +1,71 @@
+.budget-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1rem}
+.budget-hero-actions>a:not(.plan-button){color:white;font-weight:680;text-underline-offset:.2em;display:inline-flex;align-items:center;min-block-size:44px}
+.budget-work{scroll-margin-top:3rem;background:#eef1ec;padding:clamp(2.75rem,6vw,6rem) 0;color:#10253a;border-top:1px solid #ccdbd4}
+.budget-heading{max-width:46rem;margin-bottom:clamp(1.2rem,3vw,2.8rem)}
+.budget-heading h2{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.03;margin:0 0 .65rem}
+.budget-heading p{max-width:57ch;font-size:clamp(1rem,1.4vw,1.17rem);margin:0}
+.budget-layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);align-items:start;gap:clamp(1rem,2.8vw,2.5rem)}
+.budget-sheet,.budget-results{min-width:0;padding:clamp(1.12rem,3vw,2.35rem);background:#fff;border:1px solid #cdd9d2;border-radius:5px}
+.budget-results{background:#f6f9f5;border-top:4px solid #60745d}
+.budget-form-intro{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.budget-sheet h3,.budget-results h3{font:500 clamp(1.6rem,3vw,2.45rem)/1.05 var(--display,Georgia,serif);margin:0 0 .4rem}
+.budget-form-intro p{font-size:.93rem;margin:0}
+.budget-sheet fieldset{min-width:0;padding:0;border:0;margin:1.2rem 0 0}
+.budget-sheet legend{font-size:1.02rem;font-weight:760;padding:0;margin:0 0 .55rem}
+.budget-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.budget-fields label{display:flex;flex-direction:column;gap:.14rem;min-width:0;font-weight:700;font-size:.88rem;line-height:1.33}
+.budget-fields small{font-size:.78rem;font-weight:480;color:#465a56}
+.budget-fields input,.budget-fields select{margin-top:auto;background:#fff;width:100%;min-block-size:44px;min-inline-size:0;padding:.5rem .58rem;color:#10253a;font:16px/1.2 system-ui,sans-serif;border:1px solid #7c8f83;border-radius:3px}
+.budget-fields label input,.budget-fields label select{margin-block-start:auto}
+.budget-fields label:first-line{line-height:1.4}
+.budget-note{margin:.7rem 0 .5rem;font-size:.88rem;line-height:1.5;color:#455e57}
+.budget-sheet [hidden],.budget-results [hidden]{display:none!important}
+.budget-detail{border-bottom:1px solid #d5e0d9;margin-top:.92rem}
+.budget-detail summary{font-size:.98rem;min-height:44px;font-weight:720;padding:.53rem 0;cursor:pointer}
+.budget-detail .budget-fields{padding-bottom:.6rem}
+.budget-detail[open]{padding-bottom:.25rem}
+.budget-sheet fieldset.budget-raise{background:#f2f6f3;border:1px solid #d2ddd4;padding:.7rem .75rem .35rem;margin:.6rem 0 1rem}
+.budget-sheet fieldset.budget-raise legend{padding:0 .3rem}
+.budget-raise [data-remove-raise]{align-self:end;margin-bottom:.05rem;justify-self:start}
+.budget-button{display:inline-flex;align-items:center;justify-content:center;appearance:none;border:1px solid transparent;border-radius:4px;padding:.53rem .83rem;min-height:44px;font:750 .88rem/1.28 system-ui,sans-serif;cursor:pointer;white-space:normal;text-align:center}
+.budget-primary{background:#205a99;color:#fff}
+.budget-primary:hover{background:#154478}
+.budget-quiet{border-color:#b2c6bd;background:#f6f9f5;color:#234d47}
+.budget-quiet:hover{background:#e7eee9}
+.budget-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.05rem}
+.budget-callout{font-weight:750;padding:.68rem .85rem;border-left:3px solid #647c61;background:#e8efe5}
+.budget-figures{margin:.75rem 0 0}
+.budget-figures>div{padding:.58rem 0;border-bottom:1px solid #d0ddd4;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.18rem .5rem}
+.budget-figures dt{font-size:.91rem;text-wrap:pretty}
+.budget-figures dd{margin:0;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.budget-figures small{font-size:.82rem;color:#425a53;grid-column:1/-1}
+.budget-output-section{border-top:1px solid #c7d6cc;margin:.98rem 0 .82rem;padding-top:.77rem}
+.budget-output-section h4{font-size:1.04rem;line-height:1.17;margin:0 0 .35rem}
+.budget-output-section :is(p,ul){font-size:.92rem;margin:0 0 .55rem}
+.budget-output-section ul{padding-left:1.05rem}
+.budget-output-section li+li{margin-top:.27rem}
+.budget-error{font-size:.9rem;color:#8c2c24;font-weight:750;margin:.65rem 0}
+@media(max-width:885px){.budget-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.budget-form-intro{flex-direction:column;gap:.6rem}.budget-fields{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ .budget-work{display:none!important}
+ .budget-print .budget-work{display:block!important;background:#fff;border:0;padding:0}
+ .budget-print .plan-work,.budget-print .budget-sheet,.budget-print .budget-actions{display:none!important}
+ .budget-print .budget-layout{display:block}
+ .budget-print .budget-results{background:white;border:0;padding:0}
+ .budget-print .budget-heading h2{font-size:21pt}
+ .budget-print .budget-heading p{display:none}
+ .budget-print .budget-figures>div,.budget-print .budget-output-section li{break-inside:avoid}
+}
+.plan-timing-review{padding:clamp(2rem,4vw,4rem) 0;background:#fff;border-top:1px solid #ded8ce;scroll-margin-top:5rem}
+.plan-timing-review h2{margin:0 0 .55rem;font:550 clamp(1.7rem,3.3vw,2.8rem)/1.1 var(--display,Georgia,serif)}
+.plan-timing-review p{max-width:60ch}
+.plan-timing-review label{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:700}
+.plan-timing-review input{accent-color:#244b64}
+.plan-timing-review a{display:inline-block;margin-top:.65rem;text-decoration:underline;text-underline-offset:.16em}
+@media print{
+ body.plan-combined-print .budget-work{display:block!important;background:#fff;padding:.5rem 0}
+ body.plan-combined-print .budget-sheet,body.plan-combined-print .plan-sheet,body.plan-combined-print .plan-store-actions,body.plan-combined-print .budget-actions,body.plan-combined-print .plan-result-actions,body.plan-combined-print .plan-timing-review>a{display:none!important}
+ body.plan-combined-print .budget-layout,body.plan-combined-print .plan-grid{display:block}
+ body.plan-combined-print .budget-results,body.plan-combined-print .plan-result{background:white;border:0;padding:.5rem 0}
+}

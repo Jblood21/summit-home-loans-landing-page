@@ -1,0 +1,50 @@
+@font-face{font-family:"Summit Oswald";src:url("/fonts/oswald-preview.woff") format("woff");font-style:normal;font-weight:200 700;font-display:swap}
+@font-face{font-family:"Summit Work Sans";src:url("/fonts/worksans-preview.woff") format("woff");font-style:normal;font-weight:100 900;font-display:swap}
+body.atlas{--summit-display:"Summit Oswald","Arial Narrow",sans-serif;--summit-body:"Summit Work Sans",system-ui,sans-serif;--display:var(--summit-display);font-family:var(--summit-body)!important}
+body.atlas :is(h1,h2,h3,h4,.buyer-path strong,.proof-card strong){font-family:var(--summit-display)!important;font-weight:500;letter-spacing:-.012em;text-transform:none}
+body.atlas :is(.masthead,.atlas-footer,button,input,select,textarea,.plan-button,.whole-action,.atlas-button,.budget-button){font-family:var(--summit-body)!important}
+body.atlas .cc-stage h1{font-weight:500;letter-spacing:-.012em;font-size:clamp(3.15rem,5.7vw,4.7rem);line-height:1.03}
+body.atlas .cc-stage h1 em{font:inherit}
+body.atlas .cc-stage>p{font-weight:400;font-size:clamp(1.06rem,1.35vw,1.24rem);line-height:1.45;max-width:42ch}
+.summit-hybrid .cc-stage:has(.summit-start-actions){padding-block:clamp(4.4rem,8vw,7.25rem) clamp(3.3rem,8vw,5.8rem)}
+.summit-start-actions .summit-start-choice{align-content:center}
+.summit-start-choice span{font-weight:650}
+.j-quick-answer{padding-block:clamp(1.65rem,4vw,3.3rem);background:#f4f2ee;color:#183146}
+.j-quick-answer p{max-width:63ch}
+.j-quick-answer a{color:#195480;font-weight:675;text-underline-offset:.18em}
+@media(max-width:700px){
+ body.atlas .cc-stage h1{font-size:clamp(2.32rem,9.1vw,3.45rem)}
+ .summit-hybrid .cc-stage:has(.summit-start-actions){padding-block:clamp(5.8rem,26vw,7.25rem) 1.85rem}
+ body.atlas .cc-stage>p{font-size:1rem;line-height:1.42;margin-bottom:.8rem}
+ .summit-start-actions{margin-top:.85rem;gap:.45rem}
+ .summit-start-actions .summit-start-choice{padding:.53rem .72rem;min-height:48px}
+}
+
+/* Keep the approved display face and weight above older interior and hero rules. */
+body.atlas.summit-interior :is(.j-hero,.plan-hero) h1{font-family:var(--summit-display)!important;font-weight:500!important}
+body.atlas.summit-hybrid .cc-stage h1 em{font-family:inherit;font-weight:inherit;font-style:normal;font-synthesis:none}
+.summit-hybrid .summit-start-actions .summit-start-choice{min-width:0;white-space:normal;text-wrap:wrap}
+.summit-hybrid .summit-start-actions .summit-start-choice :is(span,small){overflow-wrap:anywhere}
+.summit-hybrid .summit-start-actions .summit-start-choice:focus-visible{outline:3px solid #f5edb7;outline-offset:3px;box-shadow:0 0 0 6px #132d43}
+.summit-hybrid .home-quote-jumps{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.2rem 1.15rem;margin:.45rem 0 0}
+.summit-hybrid .home-quote-jumps a{display:inline-flex;align-items:center;min-height:44px;color:#174f7b;font-size:.94rem;font-weight:650;text-decoration:underline;text-underline-offset:.23em}
+.summit-hybrid .home-quote-jumps a:focus-visible{outline:3px solid #205e8a;outline-offset:2px}
+@media(min-width:761px) and (max-width:1080px){
+ body.atlas .masthead .layout{gap:clamp(.65rem,1.35vw,1.1rem);grid-template-columns:auto minmax(0,1fr) auto}
+ body.atlas .masthead .desktop-links{gap:clamp(.49rem,1.25vw,1rem);min-width:0;flex-wrap:nowrap}
+ body.atlas .masthead nav a{font-size:clamp(.76rem,1.18vw,.87rem)}
+ body.atlas .masthead .brand img{width:clamp(126px,14.05vw,152px)}
+ body.atlas .masthead .mast-utilities{gap:.65rem}
+}
+@media(max-width:700px){
+ body.atlas.summit-hybrid .cc-stage h1{font-size:clamp(2.2rem,9.1vw,3.45rem);line-height:1.04}
+ body.atlas.summit-hybrid .cc-stage:has(.summit-start-actions){padding-block:clamp(5.5rem,25vw,7.25rem) 1.55rem}
+ .summit-hybrid .summit-start-actions{grid-template-columns:minmax(0,1fr)}
+ .summit-hybrid .summit-start-actions .summit-start-choice{min-height:49px;padding:.48rem .7rem;gap:.1rem}
+ .summit-hybrid .summit-start-actions .summit-start-choice span{font-size:.97rem;line-height:1.24}
+ .summit-hybrid .summit-start-actions .summit-start-choice small{font-size:.84rem;line-height:1.32}
+}
+@media(max-width:360px){
+ .summit-hybrid .home-quote-jumps{column-gap:.7rem}
+ .summit-hybrid .home-quote-jumps a{font-size:.85rem}
+}

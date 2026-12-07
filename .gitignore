@@ -1,0 +1,11 @@
+# Local pricing store, secrets and scratch
+rate-service/var/
+admin/var/
+.env
+.env.*
+*.local.*
+.claude/scratch/
+node_modules/
+# OS / editor
+.DS_Store
+Thumbs.db

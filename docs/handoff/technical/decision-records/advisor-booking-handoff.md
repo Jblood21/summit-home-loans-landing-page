@@ -1,0 +1,3 @@
+Summit advisor profile appointment links
+
+HighLevel is the approved scheduling destination, not the old Calendly links from The Mortgage Expert. For the homepage, use an approved Summit team link. For individual profiles, use the approved advisor-specific booking link (matching advisor or their calendar), not a link that could assign someone else. Only replace the phone-based scheduling action when the matching link opens, displays the Summit Kaysville office for in-person appointments, and completes the expected booking and confirmation without unintended team outreach. Until then the preview shows how to schedule by phone and keeps the old Calendly link out.

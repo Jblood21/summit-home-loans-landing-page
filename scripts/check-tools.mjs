@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { estimate } from '../dist/payment.mjs';
+import { overlap } from '../dist/overlap.mjs';
+const base={price:400000,down:10,rate:6.5,years:30,tax:250,insurance:100,mi:150,hoa:0,cost:10000,credits:0};
+const v=estimate(base);
+assert.equal(Math.round(v.month),2775);
+assert.equal(v.cash,50000);
+assert.equal(estimate({...base,down:100}).month,350);
+assert.equal(estimate({...base,rate:0}).pi,1000);
+assert.equal(estimate({...base,credits:65000}).cash,0);
+assert.equal(estimate({...base,price:NaN}),null);
+assert.deepEqual(overlap(1800,3200,3),{monthly:5000,during:15000,extra:5400});
+assert.equal(overlap(1800,3200,0).during,0);
+assert.equal(overlap(1800,3200,37),null);
+const fields=new Map(), outputs=new Map(), handlers={};
+global.document={querySelector:()=>({addEventListener:(key,fn)=>handlers[key]=fn,elements:{namedItem:key=>fields.get(key)},querySelector:key=>outputs.get(key.split('"')[1])})};
+for(const [key,a,b] of [['payment',2500,2580],['fees',800,300],['cash',51000,51000]]){
+ fields.set(key+'-a',{valueAsNumber:a,validity:{valid:true}});
+ fields.set(key+'-b',{valueAsNumber:b,validity:{valid:true}});
+ outputs.set(key,{textContent:''});
+}
+await import('../dist/quote.mjs');
+assert.equal(outputs.get('payment').textContent,'Quote A is $80 lower');
+assert.equal(outputs.get('fees').textContent,'Quote B is $500 lower');
+assert.equal(outputs.get('cash').textContent,'Same amount');
+fields.get('cash-a').valueAsNumber=NaN;
+handlers.input();
+assert.equal(outputs.get('cash').textContent,'Enter both amounts');
+console.log('Payment, two-home overlap and quote comparison checks passed.');
+delete global.document;
+const {cashFlow}=await import('../dist/rental.mjs');
+assert.equal(cashFlow(2300,1650,400),250);
+assert.equal(cashFlow(1800,1650,400),-250);
+assert.equal(cashFlow(2300,1650,NaN),null);
+console.log('Rental cash flow checks passed.');

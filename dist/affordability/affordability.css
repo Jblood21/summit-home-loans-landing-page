@@ -1,0 +1,14 @@
+.affordability .plan-hero {padding:clamp(2.5rem,6vw,5.5rem) 0}
+.affordability .plan-hero h1 {max-width:17ch;font-size:clamp(2.8rem,6.3vw,5.75rem)}
+.affordability .plan-hero p {max-width:52ch}
+.aff-hero-actions {display:flex;flex-wrap:wrap;gap:.65rem 1.3rem;align-items:center}
+.aff-secondary {display:inline-flex;align-items:center;min-height:44px;color:white;text-underline-offset:.24em}
+.affordability .aff-property {background:#edf1ec;border-block:1px solid #d5ddd3}
+.affordability .plan-fields input,.affordability .plan-fields select {margin:0}
+.affordability .plan-fields select {width:100%;background:white;color:var(--ink);font:inherit;padding:.56rem .65rem;min-height:44px;border:1px solid #778a86;border-radius:4px}
+.affordability .plan-fields label small {line-height:1.36}
+.affordability .plan-totals dd {text-align:right;overflow-wrap:anywhere}
+.affordability .aff-margin {margin:.85rem 0 .25rem;font-weight:720}
+.affordability .aff-margin:empty,.affordability #price-detail:empty {display:none}
+.affordability .aff-consider h2 {max-width:24ch}
+.affordability .aff-consider .plan-link {display:inline-flex;align-items:center}
