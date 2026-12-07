@@ -1,6 +1,6 @@
 import {sampleProducts,makeSampleQuote} from './sample-engine.mjs';
 import {downloadSamplePdf} from './sample-pdf.mjs';
-import {quoteReport} from './quote-report.mjs';
+import {quoteReport,titleNote} from './quote-report.mjs';
 import {lookupCounty} from './zip-counties.mjs';
 
 const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
@@ -197,7 +197,7 @@ if(form){
     q('qw-result-meta').textContent=report.scenario+' · '+place+' · Generated '+report.date;
     q('qw-takeaway').textContent=report.takeaway;
     q('qw-result-note').textContent=(report.partial?'* Monthly payment excludes taxes, insurance or dues you didn’t enter. ':'')+
-      'Cash to close excludes unlisted prepaids and initial escrow.';
+      'Cash to close excludes unlisted prepaids and initial escrow. '+titleNote;
     updateProgress(3);result.hidden=false;result.focus();
   }
 

@@ -81,14 +81,42 @@ function estimateApr(amountFinanced, monthlyPi, monthlyMi) {
   return Math.round((low + high) * 600000) / 1000;
 }
 
-function fixedSampleFees(price, base, refinance) {
-  // Mock amounts, not title-company, county, lender or recording schedules.
-  const mockTitle = refinance ? cents(500 + base / 1000 * .72) : cents(575 + price / 1000 * .86);
+// Stewart Title Guaranty, Utah Rate Manual effective April 10, 2023: basic schedule of charges.
+// Coverage rounds up to the next $10,000; one underwriter's filed rates, other Utah underwriters differ.
+// Bands above $2,000,000 are lower in the manual; this sample keeps the $18.50 band there.
+export function utahBasicTitleCharge(coverage) {
+  const units = Math.ceil(Math.max(coverage, 1) / 10000);
+  const bands = [[1, 200], [9, 49], [10, 48], [30, 37.5], [Infinity, 18.5]];
+  let left = units, total = 0;
+  for (const [count, rate] of bands) {
+    const used = Math.min(left, count);
+    total += count === 1 ? (used ? rate : 0) : used * rate;
+    left -= used;
+    if (!left) break;
+  }
+  return Math.max(total, 230);
+}
+
+// Lender's extended loan policy: 66% of the basic schedule (60% on a refinance), rounded up to the dollar.
+export function lendersTitlePolicy(loanAmount, refinance) {
+  return Math.ceil(utahBasicTitleCharge(loanAmount) * (refinance ? .6 : .66) - 1e-9);
+}
+
+function fixedSampleFees(price, base, refinance, noteAmount = base) {
+  // Fee list and amounts supplied by Summit (Dec 7, 2026). Title insurance follows Stewart's Utah manual.
+  // APR flags follow Reg Z 12 CFR 1026.4: lender and lender-required closing-agent charges count (4(b)(3), 4(a)(2));
+  // credit report, appraisal, title insurance/endorsements (4(c)(7)) and recording (4(e)) do not.
+  const titleInsurance = lendersTitlePolicy(noteAmount, refinance);
   return [
-    { label: 'Lender fee', category: 'lender', amount: 1145, aprCharge: true },
-    { label: 'Title and settlement fees', category: 'title', amount: mockTitle, aprCharge: false },
-    { label: 'Recording fees', category: 'recording', amount: 105, aprCharge: false },
-    { label: 'Appraisal estimate', category: 'other', amount: 550, aprCharge: false },
+    { label: 'Underwriting', category: 'lender', amount: 1225, aprCharge: true },
+    { label: 'Credit report', category: 'other', amount: 133, aprCharge: false },
+    { label: 'Appraisal', category: 'other', amount: 620, aprCharge: false },
+    { label: 'Closing / escrow', category: 'title', amount: 325, aprCharge: true },
+    { label: 'Endorsements', category: 'title', amount: 55, aprCharge: false },
+    { label: 'Closing protection letter', category: 'title', amount: 25, aprCharge: true },
+    { label: 'Wire / courier', category: 'title', amount: 25, aprCharge: true },
+    { label: 'Recording', category: 'recording', amount: 90, aprCharge: false },
+    { label: 'Lender’s title insurance', category: 'title', amount: titleInsurance, aprCharge: false },
   ];
 }
 
@@ -143,7 +171,7 @@ export function makeSampleQuote(data, now = new Date()) {
     const monthlyPi = pmt(financedLoan, ratePct, months);
     const mi = estimateMi({ fha, base: baseLoan, principal: financedLoan, ratePct, price, pi: monthlyPi, months });
     const monthlyMi = mi[0];
-    const fees = fixedSampleFees(price, baseLoan, refi);
+    const fees = fixedSampleFees(price, baseLoan, refi, financedLoan);
     const points = cents(baseLoan * scenario.points / 100);
     const aprFees = fees.reduce((sum, fee) => sum + (fee.aprCharge ? fee.amount : 0), 0);
     const aprPct = estimateApr(cents(financedLoan - upfrontMi - points - aprFees), monthlyPi, mi);

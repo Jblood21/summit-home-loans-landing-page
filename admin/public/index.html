@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Summit admin</title>
+<link rel="stylesheet" href="/admin.css">
+<script type="module" src="/admin.mjs"></script>
+</head>
+<body>
+<header class="top">
+  <p class="brand">Summit Home Loans</p>
+  <h1>Website admin</h1>
+  <p class="note">Local only. Nothing here publishes the site or changes live pricing.</p>
+  <nav aria-label="Admin sections">
+    <a href="#overview">Overview</a><a href="#checklist">Launch checklist</a><a href="#pricing">Pricing preview</a><a href="#pages">Pages</a><a href="#checks">Site checks</a>
+  </nav>
+</header>
+<main>
+  <section id="overview" class="panel" aria-labelledby="overview-title">
+    <h2 id="overview-title">Overview</h2>
+    <dl class="stats" id="stats"><div><dt>Loading</dt><dd>…</dd></div></dl>
+    <h3>Open decisions for Alan</h3>
+    <ul id="decisions" class="plain"></ul>
+  </section>
+
+  <section id="checklist" class="panel" aria-labelledby="checklist-title">
+    <h2 id="checklist-title">Launch checklist</h2>
+    <p class="help">From the launch plan in <code>docs/launch-plan.md</code>. Tick an item when it's done and add a short note (no borrower details).</p>
+    <label class="inline">Your name for the record <input id="who" maxlength="60" autocomplete="name"></label>
+    <div id="sections"></div>
+    <p id="checklist-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="pricing" class="panel" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">Pricing preview</h2>
+    <p class="help">Run a scenario against the rate sheet saved in the pricing admin (<code>npm run rates</code>, then /admin on port 4178). Previews never publish anything and use the sheet as of its effective time.</p>
+    <p id="pricing-state" role="status"></p>
+    <form id="preview" class="grid">
+      <label>Rate sheet<select name="sheet"><option value="draft">Saved draft</option><option value="active">Published sheet</option></select></label>
+      <label>County<select name="countyFips"><option value="49011">Davis County</option><option value="49057">Weber County</option></select></label>
+      <label>Purchase price ($)<input name="price" type="number" min="1000" step="0.01" value="400000" required></label>
+      <label>Credit score<input name="fico" type="number" min="300" max="850" step="1" value="740" required></label>
+      <label>Property taxes / yr ($)<input name="annualTax" type="number" min="0" step="0.01" value="2850" required></label>
+      <label>Home insurance / yr ($)<input name="annualInsurance" type="number" min="0" step="0.01" value="1400" required></label>
+      <label>HOA dues / mo ($)<input name="monthlyHoa" type="number" min="0" step="0.01" value="35" required></label>
+      <label class="check"><input name="firstTimeBuyer" type="checkbox" checked> First-time buyer</label>
+      <button type="submit" class="primary">Preview quote</button>
+    </form>
+    <div id="preview-result" aria-live="polite"></div>
+  </section>
+
+  <section id="pages" class="panel" aria-labelledby="pages-title">
+    <h2 id="pages-title">Pages</h2>
+    <p class="help">Every route in the preview. Open one with the local site running (<code>npm run serve</code>).</p>
+    <label class="inline">Filter <input id="page-filter" type="search" placeholder="e.g. utah, refinance"></label>
+    <table><thead><tr><th scope="col">Page</th><th scope="col">Section</th><th scope="col">In production sitemap</th></tr></thead><tbody id="page-rows"></tbody></table>
+  </section>
+
+  <section id="checks" class="panel" aria-labelledby="checks-title">
+    <h2 id="checks-title">Site checks</h2>
+    <p class="help">Runs links, calculators, quote, PDF, pricing and admin tests (the same as <code>npm test</code>).</p>
+    <button id="run-checks" type="button">Run all checks</button>
+    <p id="checks-status" role="status" aria-live="polite"></p>
+    <pre id="checks-output" hidden></pre>
+  </section>
+</main>
+</body>
+</html>

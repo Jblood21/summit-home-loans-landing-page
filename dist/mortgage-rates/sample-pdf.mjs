@@ -1,4 +1,4 @@
-import {quoteReport,money} from './quote-report.mjs';
+import {quoteReport,money,titleNote} from './quote-report.mjs';
 import {logo} from './report-logo.mjs';
 import {reportFonts} from './report-type.mjs';
 const ENCODER=new TextEncoder();
@@ -73,7 +73,9 @@ export function buildSamplePdf(quote){
       put(at(i),top-11,'Loan '+(i+1),9.9,true,white);
       put(at(i),top-22,truncate(report.labels[i],options.length===3?26:41),7.8,false,white);
     });
-    const rowH=15.4;
+    // Tighten rows when itemized fees make the report longer, so it stays on one page.
+    const count=report.payment.length+report.closing.length;
+    const rowH=count>24?12.9:count>19?14.2:15.4;
     rows.forEach(({title,values,style},j)=>{
       const y=Number((top-28-(j+1)*rowH).toFixed(2));
       if(style==='total'||style==='rate')rect(left,y,width,rowH,style==='total'?pale:cloud);
@@ -100,6 +102,7 @@ export function buildSamplePdf(quote){
   lines.forEach((line,i)=>put(left+11,afterClosing-43-i*10,line,9.1));
   if(report.partial)put(left,afterClosing-72,'* Monthly payment excludes taxes, insurance or HOA dues not entered.',8.3,false,gray);
   put(left,afterClosing-(report.partial?85:72),'Cash to close excludes unlisted prepaids and initial escrow. Sample only; not an offer, approval or rate lock.',8.1,false,gray);
+  put(left,afterClosing-(report.partial?97:84),titleNote,8.1,false,gray);
   line(left,54,right,54,navy);
   put(left,37,'Summit Home Loans',10,true);
   put(176,37,'801-855-8535  |  summithomeloans.com',9,false,gray);
