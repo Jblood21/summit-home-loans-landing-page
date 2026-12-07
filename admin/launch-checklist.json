@@ -1,51 +1,210 @@
 {
   "source": "docs/launch-plan.md",
   "sections": [
-    {"id":"decisions","title":"Decisions only Alan can make","items":[
-      {"id":"D1","text":"Choose where the new site is hosted (static host with HTTPS, headers and redirects)","owner":"Alan"},
-      {"id":"D2","text":"Choose launch quote mode: sample, phone-only, or live pricing","owner":"Alan"},
-      {"id":"D3","text":"Approve the verified Summit-owned ARIVE application link for Apply Here","owner":"Alan"},
-      {"id":"D4","text":"Approve the tested Summit HighLevel booking calendar","owner":"Alan"},
-      {"id":"D5","text":"Decide Google reviews display (link only, or authorized feed)","owner":"Alan"},
-      {"id":"D6","text":"Decide newsletter at launch (Summit-owned list or leave out)","owner":"Alan"},
-      {"id":"D7","text":"Approve analytics setup (Summit-owned GA4 and Search Console)","owner":"Alan"},
-      {"id":"D8","text":"Approve the commercial loans destination (BluRidge)","owner":"Alan"},
-      {"id":"D9","text":"Set launch date and the person who approves go-live","owner":"Alan"}
-    ]},
-    {"id":"content","title":"Content and compliance","items":[
-      {"id":"C1","text":"Verify state licenses and NMLS wording (UT, ID, FL, TX, CA)"},
-      {"id":"C2","text":"Review privacy policy and terms against the real data flows"},
-      {"id":"C3","text":"Confirm rights and credits for every photo, video and font"},
-      {"id":"C4","text":"Re-verify team roster, licensing, booking eligibility and photos"},
-      {"id":"C5","text":"Re-verify the Google review count or remove the number"},
-      {"id":"C6","text":"Remove design-history routes from the production build"},
-      {"id":"C7","text":"Match the rate tool heading to the chosen quote mode"},
-      {"id":"C8","text":"Read every page on a phone and fix copy issues"}
-    ]},
-    {"id":"technical","title":"Technical cutover prep","items":[
-      {"id":"T1","text":"Crawl the current site, export Search Console data, save a copy"},
-      {"id":"T2","text":"Build and review the one-to-one redirect map"},
-      {"id":"T3","text":"Make privacy, terms and logo assets live on the new host"},
-      {"id":"T4","text":"Production build: noindex removal on approved URLs, canonicals, sitemap, robots.txt"},
-      {"id":"T5","text":"Set host security headers (CSP, HSTS, nosniff, referrer policy)"},
-      {"id":"T6","text":"Full test pass on the staging URL (checks, phones, keyboard, links, PDFs)"},
-      {"id":"T7","text":"Rollback plan ready; DNS TTL lowered 48 hours before"}
-    ]},
-    {"id":"pricing","title":"Rate tool: path to live pricing","items":[
-      {"id":"P1","text":"Choose the pricing source","owner":"Alan"},
-      {"id":"P2","text":"Enter a real sheet as a draft and preview scenarios"},
-      {"id":"P3","text":"Lender parity check recorded (rate, points, MI, fees, cash, APR)"},
-      {"id":"P4","text":"Compliance review of the consumer quote display (Reg Z 1026.24)"},
-      {"id":"P5","text":"Production hosting for the pricing service with staff sign-in and audit log"},
-      {"id":"P6","text":"Connect the website quote form in staging with call-Summit fallback"},
-      {"id":"P7","text":"Approve pricing go-live","owner":"Alan"}
-    ]},
-    {"id":"launch","title":"Launch day","items":[
-      {"id":"L1","text":"Final checks and staging spot check"},
-      {"id":"L2","text":"Deploy production build with redirects and headers"},
-      {"id":"L3","text":"Switch DNS and confirm HTTPS on all hostnames"},
-      {"id":"L4","text":"Click every phone, booking, apply and review link from a phone"},
-      {"id":"L5","text":"Submit the sitemap in Search Console"}
-    ]}
+    {
+      "id": "decisions",
+      "title": "Decisions only Alan can make",
+      "items": [
+        {
+          "id": "D1",
+          "text": "Choose where the new site is hosted (static host with HTTPS, headers and redirects)",
+          "owner": "Alan"
+        },
+        {
+          "id": "D2",
+          "text": "Choose launch quote mode: sample, phone-only, or live pricing",
+          "owner": "Alan"
+        },
+        {
+          "id": "D3",
+          "text": "Approve the verified Summit-owned ARIVE application link for Apply Here",
+          "owner": "Alan"
+        },
+        {
+          "id": "D4",
+          "text": "Approve the tested Summit HighLevel booking calendar",
+          "owner": "Alan"
+        },
+        {
+          "id": "D5",
+          "text": "Decide Google reviews display (link only, or authorized feed)",
+          "owner": "Alan"
+        },
+        {
+          "id": "D6",
+          "text": "Decide newsletter at launch (Summit-owned list or leave out)",
+          "owner": "Alan"
+        },
+        {
+          "id": "D7",
+          "text": "Approve analytics setup (Summit-owned GA4 and Search Console)",
+          "owner": "Alan"
+        },
+        {
+          "id": "D8",
+          "text": "Approve the commercial loans destination (BluRidge)",
+          "owner": "Alan"
+        },
+        {
+          "id": "D9",
+          "text": "Set launch date and the person who approves go-live",
+          "owner": "Alan"
+        },
+        {
+          "id": "D10",
+          "text": "Confirm the ARIVE agent portal address (1790749.myagentloans.com) and its Summit branding before linking it from the Realtor sign-in page",
+          "owner": "Alan"
+        },
+        {
+          "id": "D11",
+          "text": "Confirm how buyers authorize agent access to their loan file, and what agents can see in ARIVE",
+          "owner": "Alan"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Content and compliance",
+      "items": [
+        {
+          "id": "C1",
+          "text": "Verify state licenses and NMLS wording (UT, ID, FL, TX, CA)"
+        },
+        {
+          "id": "C2",
+          "text": "Review privacy policy and terms against the real data flows"
+        },
+        {
+          "id": "C3",
+          "text": "Confirm rights and credits for every photo, video and font"
+        },
+        {
+          "id": "C4",
+          "text": "Re-verify team roster, licensing, booking eligibility and photos"
+        },
+        {
+          "id": "C5",
+          "text": "Re-verify the Google review count or remove the number"
+        },
+        {
+          "id": "C6",
+          "text": "Remove design-history routes from the production build"
+        },
+        {
+          "id": "C7",
+          "text": "Match the rate tool heading to the chosen quote mode"
+        },
+        {
+          "id": "C8",
+          "text": "Read every page on a phone and fix copy issues"
+        },
+        {
+          "id": "C9",
+          "text": "Recheck city page down payment programs and status (content/city-programs.json) within 30 days of launch, then monthly; rerun tools/seo/city-help.mjs",
+          "owner": "Summit"
+        },
+        {
+          "id": "C10",
+          "text": "Confirm Utah Housing income and price limits and the LoanBaseCamp agent features named on the Realtor sign-in page",
+          "owner": "Summit"
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "title": "Technical cutover prep",
+      "items": [
+        {
+          "id": "T1",
+          "text": "Crawl the current site, export Search Console data, save a copy"
+        },
+        {
+          "id": "T2",
+          "text": "Build and review the one-to-one redirect map"
+        },
+        {
+          "id": "T3",
+          "text": "Make privacy, terms and logo assets live on the new host"
+        },
+        {
+          "id": "T4",
+          "text": "Production build: noindex removal on approved URLs, canonicals, sitemap, robots.txt"
+        },
+        {
+          "id": "T5",
+          "text": "Set host security headers (CSP, HSTS, nosniff, referrer policy)"
+        },
+        {
+          "id": "T6",
+          "text": "Full test pass on the staging URL (checks, phones, keyboard, links, PDFs)"
+        },
+        {
+          "id": "T7",
+          "text": "Rollback plan ready; DNS TTL lowered 48 hours before"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "Rate tool: path to live pricing",
+      "items": [
+        {
+          "id": "P1",
+          "text": "Choose the pricing source",
+          "owner": "Alan"
+        },
+        {
+          "id": "P2",
+          "text": "Enter a real sheet as a draft and preview scenarios"
+        },
+        {
+          "id": "P3",
+          "text": "Lender parity check recorded (rate, points, MI, fees, cash, APR)"
+        },
+        {
+          "id": "P4",
+          "text": "Compliance review of the consumer quote display (Reg Z 1026.24)"
+        },
+        {
+          "id": "P5",
+          "text": "Production hosting for the pricing service with staff sign-in and audit log"
+        },
+        {
+          "id": "P6",
+          "text": "Connect the website quote form in staging with call-Summit fallback"
+        },
+        {
+          "id": "P7",
+          "text": "Approve pricing go-live",
+          "owner": "Alan"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Launch day",
+      "items": [
+        {
+          "id": "L1",
+          "text": "Final checks and staging spot check"
+        },
+        {
+          "id": "L2",
+          "text": "Deploy production build with redirects and headers"
+        },
+        {
+          "id": "L3",
+          "text": "Switch DNS and confirm HTTPS on all hostnames"
+        },
+        {
+          "id": "L4",
+          "text": "Click every phone, booking, apply and review link from a phone"
+        },
+        {
+          "id": "L5",
+          "text": "Submit the sitemap in Search Console"
+        }
+      ]
+    }
   ]
 }

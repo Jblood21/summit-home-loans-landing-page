@@ -11,6 +11,11 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 Give them a place to start on cash, payments and timing. If an offer or financing deadline is coming up, call Summit and tell us what you’re working against.
 - [Talk through a client’s situation](tel:+18018558535)
 
+### Sign in and tools
+
+- [Realtor sign-in](/realtors/sign-in/): Open your Summit loan files in ARIVE or the LoanBaseCamp agent tools.
+- [Appraisal prep tool](/realtors/appraisal-prep/): List upgrades and comparable sales, then print a packet for the appraiser. No sign-in.
+
 ### Send the page that answers their question
 
 - [How much cash will I need?Help a first-time buyer estimate the down payment and closing costs.](/first-time-buyers/#cash)

@@ -7,7 +7,7 @@ const steps=[
   ['Home budget',[node,'scripts/home-budget.test.mjs']],
   ['Home Plan seller credit',[node,'scripts/home-plan-seller-credit.test.mjs']],
   ['Quote wizard, engine, PDF, ZIP',[node,'--test','scripts/rate-wizard.test.mjs','scripts/sample-engine.test.mjs','scripts/sample-pdf.test.mjs','scripts/zip-counties.test.mjs']],
-  ['Quote report itemization',[node,'--test','tools/tests/']],
+  ['Quote report, SEO, Realtor tools',[node,'--test','tools/tests/']],
   ['Rate service',[node,'--test','rate-service/test/']],
   ['Admin site',[node,'--test','admin/test/']],
 ];

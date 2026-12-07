@@ -1,0 +1,14 @@
+/* City and county page: down payment help, loan numbers, FAQ and nearby links (tools/seo/city-help.mjs). */
+.city-help h3{margin:1.6rem 0 .3rem;color:#183146;font-size:1.2rem}
+.city-help .resource-dl dd p{margin:.3rem 0}
+.city-help-status{display:inline-block;font-size:.78rem;font-weight:750;letter-spacing:.02em;padding:.12rem .5rem;border-radius:999px;border:1px solid}
+.city-help-status.open{color:#1d5b37;background:#eaf5ee;border-color:#9cc8ab}
+.city-help-status.paused{color:#6b4a1c;background:#fbf2e4;border-color:#d8b98a}
+.city-help-status.check{color:#3e5161;background:#eef2f5;border-color:#b8c5cf}
+.city-help-source{font-size:.88rem}
+.city-help-note{margin-top:1.2rem;padding:.85rem 1rem;background:#f4f2ee;border-left:3px solid #a7835f;font-size:.95rem}
+.city-help-nearby ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem .75rem}
+.city-help-nearby li a{display:inline-flex;align-items:center;min-height:44px;padding:0 .85rem;border:1px solid #dad4ca;background:#fcfaf7}
+.city-help-nearby h2{margin:0 0 .7rem;color:#183146;font-size:clamp(1.45rem,3vw,2.35rem);line-height:1.12}
+.resource-hub .city-help{margin-bottom:clamp(1.9rem,4vw,3.4rem)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -1,0 +1,143 @@
+// Adds "Down payment help and 100% financing", county loan numbers, a visible FAQ and nearby-city links
+// to every city and county page under dist/utah/. Data: content/city-programs.json, content/city-financing.json.
+// Idempotent: the block sits between <!-- city-help --> markers and is rebuilt on each run.
+// Usage: node tools/seo/city-help.mjs [dist]   (then rerun tools/seo/site-seo.mjs so the FAQ schema updates)
+import fs from 'fs';
+import path from 'path';
+
+const root = path.resolve(process.argv[2] || 'dist');
+const read = (f) => JSON.parse(fs.readFileSync(new URL('../../content/' + f, import.meta.url), 'utf8'));
+const programs = read('city-programs.json');
+const fin = read('city-financing.json');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const pct = (n) => n + '%';
+const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
+const STATUS = { active: ['open', 'Open'], paused: ['paused', 'Paused'], check: ['check', 'Confirm funding'] };
+const START = '<!-- city-help -->', END = '<!-- /city-help -->';
+const CSS = '<link rel="stylesheet" href="/utah/city-help.css">';
+const EXAMPLE_PRICE = 500000;
+
+const countyOf = new Map();
+for (const [county, slugs] of Object.entries(programs.counties)) for (const s of slugs) countyOf.set(s, county);
+
+function localFor(slug, county) {
+  return programs.local.filter((p) => !p.areas.includes('!' + slug) &&
+    (p.areas.includes(slug) || p.areas.includes('county:' + county)))
+    .sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1));
+}
+
+function programItem(p) {
+  const [cls, label] = STATUS[p.status];
+  return `<div><dt>${esc(p.name)} <span class="city-help-status ${cls}">${label}</span></dt>` +
+    `<dd><p>${esc(p.summary)}</p><p><strong>Who it’s for:</strong> ${esc(p.who)}</p>` +
+    (p.statusNote ? `<p><strong>Status:</strong> ${esc(p.statusNote)}</p>` : '') +
+    `<p class="city-help-source">Source: ${link(p.source, p.sourceLabel)}</p></dd></div>`;
+}
+
+function usdaText(place, status) {
+  if (status === 'eligible') return `USDA’s eligibility map shows ${place} inside its eligible rural area, so a USDA guaranteed loan with no down payment may work here if your household income is under the limit below. Confirm the exact address on USDA’s map before you count on it.`;
+  if (status === 'partial') return `Only part of ${place} is inside USDA’s eligible rural area, mostly toward the edges of town. Check the exact address on USDA’s map; if it qualifies, a USDA guaranteed loan with no down payment may work.`;
+  if (status === 'ineligible') return `USDA’s eligibility map places ${place} inside its ineligible area, so USDA financing usually isn’t an option here. Some homes outside town limits may still qualify; check any address on USDA’s map.`;
+  return `USDA eligibility depends on the exact address. Check it on USDA’s map.`;
+}
+
+function taxExample(county) {
+  const rate = fin.propertyTax.counties[county];
+  const yearly = EXAMPLE_PRICE * 0.55 * rate / 100;
+  return { rate, yearly, monthly: yearly / 12 };
+}
+
+function numbers(county) {
+  const lim = fin.loanLimits.counties[county], next = fin.loanLimits.next;
+  const usda = fin.usda.limits[county], tax = taxExample(county);
+  return `<h3>${esc(county)} loan limits and property taxes</h3><dl class="resource-dl city-help-numbers">` +
+    `<div><dt>Conforming loan limit, one-unit home</dt><dd>${usd(lim.conforming)} in 2026 (${usd(next.conforming)} for 2027). Above this, a loan is usually a jumbo.</dd></div>` +
+    `<div><dt>FHA loan limit, one-unit home</dt><dd>${usd(lim.fha)} in 2026 (${usd(next.fha[county])} for 2027).</dd></div>` +
+    `<div><dt>USDA guaranteed income limit</dt><dd>${usd(usda.small)} for households of 1 to 4 people and ${usd(usda.large)} for 5 to 8 people (adjusted household income, effective July 13, 2026).</dd></div>` +
+    `<div><dt>Property tax</dt><dd>Utah taxes a primary residence on 55% of its market value. The typical 2025 rate in ${esc(county)} was ${pct(tax.rate)}, so a ${usd(EXAMPLE_PRICE)} home would owe about ${usd(tax.yearly)} a year (${usd(tax.monthly)} a month). Your exact rate depends on the tax area.</dd></div>` +
+    `</dl><p class="city-help-source">Sources: ${fin.loanLimits.sources.map((s) => link(s.url, s.label)).join(', ')}, ${link(fin.usda.incomeUrl, 'USDA income limits')}, ${link(fin.propertyTax.source, 'Utah State Tax Commission 2025 tax rates')}, ${link(fin.propertyTax.exemptionSource, 'primary residential exemption')}.</p>`;
+}
+
+function faq(place, county, local, usdaStatus) {
+  const lim = fin.loanLimits.counties[county], tax = taxExample(county);
+  const open = local.filter((p) => p.status === 'active');
+  const paused = local.filter((p) => p.status === 'paused');
+  const zeroDown = (usdaStatus === 'eligible' ? `A USDA guaranteed loan may also work, since USDA’s map shows ${place} in its eligible area.` :
+    usdaStatus === 'partial' ? `A USDA guaranteed loan may work for some addresses in ${place}; check the address on USDA’s map.` :
+    `USDA loans usually don’t apply inside ${place}.`);
+  const qa = [
+    [`Can I buy a home in ${place} with no down payment?`,
+      `Eligible veterans and service members can often buy with a VA loan and no down payment. ${zeroDown} Utah Housing’s down payment second mortgage can also cover the 3.5% FHA down payment for buyers who qualify.`],
+    [`Is there down payment assistance in ${place} right now?`,
+      (open.length ? `Yes. ${open.map((p) => p.name).join(' and ')} ${open.length > 1 ? 'are' : 'is'} open as of ${programs.checkedLabel}. ` : `No local program for ${place} was open as of ${programs.checkedLabel}. `) +
+      (paused.length ? `${paused.map((p) => p.name).join(' and ')} ${paused.length > 1 ? 'are' : 'is'} paused. ` : '') +
+      `Utah Housing’s statewide down payment second mortgage is open, and the state’s $20,000 program helps first-time buyers of newly built homes.`],
+    [`What are the 2026 loan limits in ${county}?`,
+      `For a one-unit home, the 2026 conforming loan limit is ${usd(lim.conforming)} and the FHA limit is ${usd(lim.fha)}. For 2027 they rise to ${usd(fin.loanLimits.next.conforming)} and ${usd(fin.loanLimits.next.fha[county])}.`],
+    [`How are property taxes figured in ${place}?`,
+      `Utah taxes a primary residence on 55% of its market value. At ${county}’s typical 2025 rate of ${pct(tax.rate)}, a ${usd(EXAMPLE_PRICE)} home would owe about ${usd(tax.yearly)} a year. Check the county’s tax notice for the exact rate on an address.`]
+  ];
+  return `<section class="resource-faq city-faq" aria-labelledby="city-faq-title"><h2 id="city-faq-title">Common questions about buying in ${esc(place)}</h2>` +
+    qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('') + '</section>';
+}
+
+function nearby(slug, county, names) {
+  const countySlug = Object.entries(programs.countyPages).find(([, c]) => c === county)[0];
+  const others = programs.counties[county].filter((s) => s !== slug && names.has(s)).slice(0, 8);
+  return `<nav class="city-help-nearby" aria-labelledby="city-nearby-title"><h2 id="city-nearby-title">Nearby city guides</h2><ul>` +
+    others.map((s) => `<li><a href="/utah/${s}/">${esc(names.get(s))}</a></li>`).join('') +
+    `<li><a href="/utah/${countySlug}/">All ${esc(county)} guides</a></li></ul></nav>`;
+}
+
+function helpSection(place, county, local, usdaStatus, headingId) {
+  return `<section class="city-help" aria-labelledby="${headingId}"><h2 id="${headingId}">Down payment help and 100% financing in ${esc(place)}</h2>` +
+    `<p>These programs and loan types can lower or remove the down payment for a home in ${esc(place)}. Each program sets its own income, price and credit rules and can change or run out of funds, so confirm with the program before you count on it. Last checked <time datetime="${programs.checked}">${programs.checkedLabel}</time>.</p>` +
+    `<h3>No-down-payment loans</h3><dl class="resource-dl">` +
+    `<div><dt>VA home loan</dt><dd><p>Eligible veterans, service members and some surviving spouses with full entitlement have no VA loan limit, and VA doesn’t require a down payment when the appraisal supports the price. The lender still has to approve the amount.</p><p class="city-help-source">Source: ${link(fin.va.source, 'VA home loan limits')}</p></dd></div>` +
+    `<div><dt>USDA guaranteed loan</dt><dd><p>${esc(usdaText(place, usdaStatus))}</p><p class="city-help-source">Check an address: ${link(fin.usda.mapUrl, 'USDA eligibility map')}</p></dd></div></dl>` +
+    (local.length ? `<h3>Local programs</h3><dl class="resource-dl">${local.map(programItem).join('')}</dl>` :
+      `<h3>Local programs</h3><p>We didn’t find a city or county down payment program for ${esc(place)} as of ${programs.checkedLabel}. The statewide programs below still apply.</p>`) +
+    `<h3>Statewide programs</h3><dl class="resource-dl">${programs.statewide.map(programItem).join('')}</dl>` +
+    numbers(county) +
+    `<p class="city-help-note">Summit Home Loans doesn’t run these programs and can’t promise eligibility or funding. Summit can show how a program would change your payment and cash to close. Call <a href="tel:+18018558535">801-855-8535</a>.</p></section>`;
+}
+
+function upsert(html, block, insertBefore) {
+  html = html.replace(new RegExp(START + '[\\s\\S]*?' + END), '');
+  if (!html.includes(CSS)) html = html.replace('</head>', CSS + '</head>');
+  const at = insertBefore(html);
+  if (at < 0) throw new Error('insertion point not found');
+  return html.slice(0, at) + START + block + END + html.slice(at);
+}
+
+const names = new Map();
+for (const slug of countyOf.keys()) {
+  const h = fs.readFileSync(path.join(root, 'utah', slug, 'index.html'), 'utf8');
+  names.set(slug, h.match(/<h1[^>]*>Buying a home in ([^<]+?), Utah/)[1]);
+}
+
+let changed = 0;
+for (const [slug, county] of countyOf) {
+  const file = path.join(root, 'utah', slug, 'index.html');
+  const before = fs.readFileSync(file, 'utf8'), place = names.get(slug);
+  const local = localFor(slug, county), usdaStatus = fin.usda.areas[place];
+  const block = helpSection(place, county, local, usdaStatus, 'city-help-title') + faq(place, county, local, usdaStatus) + nearby(slug, county, names);
+  const after = upsert(before, block, (h) => h.indexOf('<section class="resource-sources">'));
+  if (after !== before) { fs.writeFileSync(file, after); changed++; }
+}
+for (const [slug, county] of Object.entries(programs.countyPages)) {
+  const file = path.join(root, 'utah', slug, 'index.html');
+  const before = fs.readFileSync(file, 'utf8');
+  const local = programs.local.filter((p) => p.areas.includes('county:' + county));
+  const block = helpSection(county, county, local, null, 'city-help-title').replace(
+    /<div><dt>USDA guaranteed loan<\/dt><dd><p>[\s\S]*?<\/p>/,
+    `<div><dt>USDA guaranteed loan</dt><dd><p>USDA eligibility depends on the exact address. Each city guide in ${esc(county)} says whether USDA’s map shows that city as eligible.</p>`);
+  const after = upsert(before, block, (h) => {
+    const list = h.indexOf('<section class="resource-list">');
+    return list < 0 ? -1 : h.indexOf('</section>', list) + '</section>'.length;
+  });
+  if (after !== before) { fs.writeFileSync(file, after); changed++; }
+}
+console.log('city help sections updated on', changed, 'pages');

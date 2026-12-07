@@ -1,0 +1,137 @@
+{
+  "checked": "2026-12-07",
+  "loanLimits": {
+    "year": 2026,
+    "next": {
+      "year": 2027,
+      "conforming": 855400,
+      "fha": {
+        "Davis County": 745200,
+        "Weber County": 745200,
+        "Morgan County": 745200,
+        "Box Elder County": 556010,
+        "Cache County": 556010
+      }
+    },
+    "counties": {
+      "Davis County": {
+        "conforming": 832750,
+        "fha": 744050
+      },
+      "Weber County": {
+        "conforming": 832750,
+        "fha": 744050
+      },
+      "Morgan County": {
+        "conforming": 832750,
+        "fha": 744050
+      },
+      "Box Elder County": {
+        "conforming": 832750,
+        "fha": 541287
+      },
+      "Cache County": {
+        "conforming": 832750,
+        "fha": 541287
+      }
+    },
+    "sources": [
+      {
+        "label": "FHFA 2026 conforming loan limits",
+        "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026"
+      },
+      {
+        "label": "HUD FHA mortgage limits lookup",
+        "url": "https://entp.hud.gov/idapp/html/hicostlook.cfm"
+      }
+    ]
+  },
+  "usda": {
+    "effective": "2026-07-13",
+    "limits": {
+      "Davis County": {
+        "small": 138600,
+        "large": 183000
+      },
+      "Weber County": {
+        "small": 138600,
+        "large": 183000
+      },
+      "Morgan County": {
+        "small": 138600,
+        "large": 183000
+      },
+      "Box Elder County": {
+        "small": 128950,
+        "large": 170250
+      },
+      "Cache County": {
+        "small": 128950,
+        "large": 170250
+      }
+    },
+    "areas": {
+      "Bountiful": "ineligible",
+      "Centerville": "ineligible",
+      "Clearfield": "ineligible",
+      "Clinton": "ineligible",
+      "Farmington": "ineligible",
+      "Fruit Heights": "ineligible",
+      "Kaysville": "ineligible",
+      "Layton": "ineligible",
+      "North Salt Lake": "ineligible",
+      "South Weber": "ineligible",
+      "Sunset": "ineligible",
+      "Syracuse": "ineligible",
+      "West Bountiful": "ineligible",
+      "West Point": "ineligible",
+      "Woods Cross": "ineligible",
+      "Ogden": "ineligible",
+      "North Ogden": "ineligible",
+      "South Ogden": "ineligible",
+      "Riverdale": "ineligible",
+      "Roy": "ineligible",
+      "Washington Terrace": "ineligible",
+      "Harrisville": "ineligible",
+      "Farr West": "ineligible",
+      "Marriott-Slaterville": "ineligible",
+      "Plain City": "ineligible",
+      "Pleasant View": "ineligible",
+      "Hooper": "ineligible",
+      "West Haven": "ineligible",
+      "Uintah": "ineligible",
+      "Huntsville": "eligible",
+      "Ogden Valley": "eligible",
+      "Morgan": "eligible",
+      "Mountain Green": "eligible",
+      "Brigham City": "eligible",
+      "Perry": "eligible",
+      "Willard": "eligible",
+      "Tremonton": "eligible",
+      "Logan": "ineligible",
+      "North Logan": "partial",
+      "Hyde Park": "partial",
+      "Smithfield": "eligible",
+      "Providence": "partial",
+      "Nibley": "partial",
+      "Hyrum": "eligible"
+    },
+    "mapUrl": "https://eligibility.sc.egov.usda.gov/eligibility/welcomeAction.do",
+    "incomeUrl": "https://eligibility.sc.egov.usda.gov/eligibility/incomeEligibilityAction.do"
+  },
+  "va": {
+    "source": "https://www.va.gov/housing-assistance/home-loans/loan-limits/"
+  },
+  "propertyTax": {
+    "taxYear": 2025,
+    "counties": {
+      "Davis County": 1.0124,
+      "Weber County": 1.0252,
+      "Morgan County": 0.9472,
+      "Box Elder County": 0.9707,
+      "Cache County": 0.6993
+    },
+    "source": "https://files.tax.utah.gov/propertytax/tax-rates/area-rates/taxarearates2025.pdf",
+    "exemptionSource": "https://tax.utah.gov/propertytax/tax-relief/primary-residential-exemption/"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "about": {
+    "description": "Summit Home Loans is an independent mortgage broker in Kaysville, Utah. Meet the team, or go straight to the advisor who referred you."
+  },
+  "about-us/team": {
+    "description": "Meet the Summit Home Loans team in Kaysville, Utah. Find your mortgage advisor, their NMLS number and the best way to reach them."
+  },
+  "booking-preview": {
+    "description": "Preview of how meetings with a Summit Home Loans advisor will be booked. Scheduling isn't live yet; call 801-855-8535 instead."
+  },
+  "buyer-resources": {
+    "title": "Homebuyer Resources and Guides | Summit Home Loans"
+  },
+  "mortgage-loans/commercial-loans": {
+    "description": "Commercial real estate loans in Utah: owner-occupied and investment buildings. Start with who occupies it, how it pays, and your timeline."
+  },
+  "mortgage-loans/construction-loans": {
+    "description": "Construction loans in Utah for buying a lot and building: how the build is paid for, and what your mortgage looks like when you move in."
+  },
+  "mortgage-loans/conventional-loans": {
+    "description": "Conventional home loans in Utah with less than 20% down. Compare how a bigger down payment changes your monthly payment and mortgage insurance."
+  },
+  "mortgage-loans/doctor-loans": {
+    "description": "Physician mortgages in Utah for residents and new doctors. See how your start date and student loans affect a doctor loan vs. conventional."
+  },
+  "mortgage-loans/fha-loans": {
+    "description": "FHA home loans in Utah with as little as 3.5% down for qualifying borrowers. Compare FHA with conventional if credit or down payment is tight."
+  },
+  "mortgage-loans/high-balance-loans": {
+    "description": "High-balance conforming loans in Utah: borrow above the national baseline limit without a jumbo loan. Your county and units set the limit."
+  },
+  "mortgage-loans/jumbo-loans": {
+    "description": "Jumbo home loans in Utah for loan amounts above the conforming limit. Lender differences in reserves and pricing matter as much as rate."
+  },
+  "mortgage-loans/more": {
+    "description": "Other mortgage options in Utah: rental properties, buying before you sell, bank statement and self-employed loans. Start with your situation."
+  },
+  "mortgage-loans/usda-loans": {
+    "description": "USDA guaranteed home loans in Utah: no-down-payment financing for eligible households in eligible areas. Check the exact address first."
+  },
+  "privacy-policy": {
+    "description": "How the Summit Home Loans website handles calculator entries and contact information, what stays in your browser, and who to contact."
+  },
+  "refinance": {
+    "description": "Refinance your Utah mortgage to lower your payment, pay off sooner or take cash out. Compare the new loan with keeping the one you have."
+  },
+  "reverse-mortgage": {
+    "title": "Reverse Mortgages for Homeowners 62+ | Summit Home Loans",
+    "description": "Reverse mortgages in Utah for homeowners 62 and older: what they cost, which bills you still pay, and how they affect your equity."
+  },
+  "terms-and-conditions": {
+    "description": "Terms for using the Summit Home Loans website, calculators and sample rate tools, including what an estimate is and what it isn’t."
+  },
+  "utah/marriott-slaterville": {
+    "title": "Buying a Home in Marriott-Slaterville, UT | Summit"
+  },
+  "utah/washington-terrace": {
+    "title": "Buying a Home in Washington Terrace, UT | Summit"
+  },
+  "va-home-loans": {
+    "description": "VA home loans in Utah for veterans, service members and surviving spouses: often no down payment and no monthly mortgage insurance."
+  }
+}
