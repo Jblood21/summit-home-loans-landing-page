@@ -2,20 +2,75 @@
   "checked": "2026-12-07",
   "checkedLabel": "December 7, 2026",
   "counties": {
-    "Davis County": ["bountiful", "centerville", "clearfield", "clinton", "farmington", "fruit-heights", "kaysville", "layton", "north-salt-lake", "south-weber", "sunset", "syracuse", "west-bountiful", "west-point", "woods-cross"],
-    "Weber County": ["farr-west", "harrisville", "hooper", "huntsville", "marriott-slaterville", "north-ogden", "ogden", "ogden-valley", "plain-city", "pleasant-view", "riverdale", "roy", "south-ogden", "uintah", "washington-terrace", "west-haven"],
-    "Morgan County": ["morgan", "mountain-green"],
-    "Box Elder County": ["brigham-city", "perry", "tremonton", "willard"],
-    "Cache County": ["hyde-park", "hyrum", "logan", "nibley", "north-logan", "providence", "smithfield"]
+    "Davis County": [
+      "bountiful",
+      "centerville",
+      "clearfield",
+      "clinton",
+      "farmington",
+      "fruit-heights",
+      "kaysville",
+      "layton",
+      "north-salt-lake",
+      "south-weber",
+      "sunset",
+      "syracuse",
+      "west-bountiful",
+      "west-point",
+      "woods-cross"
+    ],
+    "Weber County": [
+      "farr-west",
+      "harrisville",
+      "hooper",
+      "huntsville",
+      "marriott-slaterville",
+      "north-ogden",
+      "ogden",
+      "ogden-valley",
+      "plain-city",
+      "pleasant-view",
+      "riverdale",
+      "roy",
+      "south-ogden",
+      "uintah",
+      "washington-terrace",
+      "west-haven"
+    ],
+    "Morgan County": [
+      "morgan",
+      "mountain-green"
+    ],
+    "Box Elder County": [
+      "brigham-city",
+      "perry",
+      "tremonton",
+      "willard"
+    ],
+    "Cache County": [
+      "hyde-park",
+      "hyrum",
+      "logan",
+      "nibley",
+      "north-logan",
+      "providence",
+      "smithfield"
+    ]
   },
-  "countyPages": {"davis-county": "Davis County", "weber-county": "Weber County", "morgan-county": "Morgan County", "box-elder-county": "Box Elder County", "cache-county": "Cache County"},
+  "countyPages": {
+    "davis-county": "Davis County",
+    "weber-county": "Weber County",
+    "morgan-county": "Morgan County",
+    "box-elder-county": "Box Elder County",
+    "cache-county": "Cache County"
+  },
   "statewide": [
     {
       "id": "uhc-dpa",
       "name": "Utah Housing down payment assistance second mortgage",
       "sponsor": "Utah Housing Corporation",
       "status": "active",
-      "summary": "A second loan for down payment and closing costs, paired with a Utah Housing first mortgage. Choose up to 6% of the first loan (max $27,500), repaid monthly at 1% above the first mortgage rate, or up to 3.5% (max $27,500) with no monthly payment, due with 3.5% simple interest at sale, refinance or payoff.",
+      "summary": "A second loan for down payment and closing costs, paired with a Utah Housing first mortgage. There’s a version repaid monthly and a version with no monthly payment that is due at sale, refinance or payoff. Utah Housing sets the amount limits, rates and repayment terms; see the linked source.",
       "who": "First-time and repeat buyers, depending on the first mortgage. Credit score, income and price limits come from the first mortgage program.",
       "source": "https://utahhousingcorp.org/pdf/Form310.pdf",
       "sourceLabel": "Utah Housing Form 310 (rev. 08/24/2026)"
@@ -26,7 +81,7 @@
       "sponsor": "Utah Housing Corporation",
       "status": "active",
       "summary": "Fixed-rate first mortgages that can be paired with the Utah Housing second. FirstHome is for first-time buyers (no home owned in the past 3 years); the FHA/VA and Freddie Mac HFA options also take repeat buyers.",
-      "who": "Minimum credit scores: 620 for the FHA/VA option, 660 for FirstHome FHA/VA, 680 for conventional. Income and purchase price limits apply to some options; Summit checks the current county limits for your scenario.",
+      "who": "Credit score minimums, income limits and purchase price limits depend on the option. Ask Summit whether a Utah Housing loan fits your scenario.",
       "source": "https://utahhousingcorp.org/pdf/Form305.pdf",
       "sourceLabel": "Utah Housing program overview, Form 305"
     },
@@ -35,7 +90,7 @@
       "name": "Utah First-Time Homebuyer Assistance (new construction)",
       "sponsor": "State of Utah, through Utah Housing Corporation",
       "status": "active",
-      "summary": "Up to $20,000 at 0% interest with no monthly payment for down payment, closing costs or a permanent rate buydown on a newly built home that has never been lived in. At sale or refinance you repay the lesser of the assistance or 50% of your equity.",
+      "summary": "Up to $20,000 with no monthly payment for down payment, closing costs or a permanent rate buydown on a newly built home that has never been lived in. It’s repaid at sale or refinance; Utah Housing sets the repayment terms.",
       "who": "First-time buyers who have lived in Utah for the 12 months before closing, with a purchase price of $450,000 or less and a Utah Housing first mortgage. It can be combined with the Utah Housing second.",
       "source": "https://utahhousingcorp.org/pdf/FTHB_Program_Assistance_FAQ.pdf",
       "sourceLabel": "Utah Housing program FAQ (updated 7/16/2026)"
@@ -45,7 +100,7 @@
       "name": "Utah law enforcement and correctional officer homebuyer grant",
       "sponsor": "Utah Housing Corporation",
       "status": "check",
-      "summary": "Up to $25,000 with no interest and no payment, forgiven over 5 years of continued service as a Utah officer. Funds are first come, first served.",
+      "summary": "A grant with no payment, forgiven over 5 years of continued service as a Utah officer. Funds are first come, first served; Utah Housing sets the amount and terms.",
       "who": "Utah law enforcement and correctional officers buying their first home with a Utah Housing first mortgage.",
       "source": "https://utahhousingcorp.org/pdf/UT_First-Time_Homebuyer_LE_Grant_UHC.pdf",
       "sourceLabel": "Utah Housing program flyer"
@@ -65,7 +120,7 @@
       "name": "HomeChoice second mortgage for households with a disability",
       "sponsor": "Neighborhood Nonprofit Housing Corporation",
       "status": "active",
-      "summary": "A 1%, 30-year second mortgage of up to $70,000 for households that include a person with a disability. NNHC describes it as a second mortgage, not a down payment assistance program.",
+      "summary": "A second mortgage for households that include a person with a disability. NNHC sets the amount, rate and terms, and describes it as a second mortgage rather than a down payment assistance program.",
       "who": "Households within HUD income limits, with a 640+ credit score and at least $500 of their own funds.",
       "source": "https://nnhc.org/buy-a-home/",
       "sourceLabel": "NNHC buy-a-home page"
@@ -78,9 +133,11 @@
       "sponsor": "Davis County",
       "status": "paused",
       "statusNote": "2026 funds are used up. The county says applications reopen July 1, 2027.",
-      "summary": "Up to $50,000 at 1% interest with no monthly payments, for principal reduction, a rate buydown or up to half of the down payment and closing costs. Due at sale or refinance.",
+      "summary": "A loan with no monthly payments for principal reduction, a rate buydown or part of the down payment and closing costs, due at sale or refinance. The county sets the amount, rate and terms.",
       "who": "Households at or below 80% of area median income (2026 limits start at $66,050 for one person). First-time buyer status isn't required; a homebuyer class is.",
-      "areas": ["county:Davis County"],
+      "areas": [
+        "county:Davis County"
+      ],
       "source": "https://www.daviscountyutah.gov/ced/homeownership",
       "sourceLabel": "Davis County Homeownership Program"
     },
@@ -90,9 +147,11 @@
       "sponsor": "Layton City",
       "status": "active",
       "statusNote": "Open for the July 2026 to June 2027 program year, first come, first qualified. Confirm funds remain with the city.",
-      "summary": "$10,000 as a no-interest, no-payment loan for down payment, closing costs or principal reduction, forgiven after 5 years in the home.",
+      "summary": "Up to $10,000 with no monthly payment for down payment, closing costs or principal reduction, forgiven after 5 years in the home. The city sets the terms.",
       "who": "Low-to-moderate income households (80% of area median income) buying a home in Layton to live in.",
-      "areas": ["layton"],
+      "areas": [
+        "layton"
+      ],
       "source": "https://lcecon.laytoncityutah.gov/?p=9203",
       "sourceLabel": "Layton City announcement"
     },
@@ -102,9 +161,11 @@
       "sponsor": "Ogden City",
       "status": "paused",
       "statusNote": "Ogden City says applications are briefly paused and expected to reopen January 1, 2027.",
-      "summary": "A 0% deferred loan of $10,000 for down payment or closing costs; $15,000 for teachers serving Ogden students and Ogden City employees; $20,000 for Ogden police and firefighters. Repaid at sale or refinance.",
+      "summary": "A deferred loan for down payment or closing costs, with larger amounts for teachers serving Ogden students, Ogden City employees, and Ogden police and firefighters. Repaid at sale or refinance; the city sets the terms.",
       "who": "Households at or below 80% of area median income buying a home inside Ogden City limits to live in, with a homebuyer class certificate.",
-      "areas": ["ogden"],
+      "areas": [
+        "ogden"
+      ],
       "source": "https://budget.ogdencity.com/259/Own-in-Ogden",
       "sourceLabel": "Ogden City Own in Ogden"
     },
@@ -116,7 +177,9 @@
       "statusNote": "The housing authority says this isn't being offered right now and gives no reopening date.",
       "summary": "Ask the housing authority whether a homebuyer program will return.",
       "who": "Weber County buyers.",
-      "areas": ["county:Weber County"],
+      "areas": [
+        "county:Weber County"
+      ],
       "source": "https://www.weberhousingauthority.gov/",
       "sourceLabel": "Weber Housing Authority"
     },
@@ -126,11 +189,197 @@
       "sponsor": "Bear River Association of Governments",
       "status": "paused",
       "statusNote": "Out of funding since June 2026 and not taking applications; no reopening date.",
-      "summary": "Up to $3,000 as a zero-interest deferred loan for down payment or closing costs.",
+      "summary": "A small deferred loan for down payment or closing costs. BRAG sets the amount and terms.",
       "who": "Low-to-moderate income first-time buyers in Box Elder, Cache and Rich counties (not Logan City) who complete a homebuyer workshop.",
-      "areas": ["county:Box Elder County", "county:Cache County", "!logan"],
+      "areas": [
+        "county:Box Elder County",
+        "county:Cache County",
+        "!logan"
+      ],
       "source": "https://brag.utah.gov/depts/housing-rehab-development/",
       "sourceLabel": "BRAG Housing Rehab and Development"
     }
-  ]
+  ],
+  "coords": {
+    "bountiful": [
+      40.889,
+      -111.881
+    ],
+    "centerville": [
+      40.918,
+      -111.872
+    ],
+    "clearfield": [
+      41.11,
+      -112.026
+    ],
+    "clinton": [
+      41.139,
+      -112.051
+    ],
+    "farmington": [
+      40.98,
+      -111.887
+    ],
+    "fruit-heights": [
+      41.032,
+      -111.902
+    ],
+    "kaysville": [
+      41.035,
+      -111.938
+    ],
+    "layton": [
+      41.06,
+      -111.971
+    ],
+    "north-salt-lake": [
+      40.849,
+      -111.907
+    ],
+    "south-weber": [
+      41.132,
+      -111.93
+    ],
+    "sunset": [
+      41.136,
+      -112.031
+    ],
+    "syracuse": [
+      41.089,
+      -112.065
+    ],
+    "west-bountiful": [
+      40.894,
+      -111.902
+    ],
+    "west-point": [
+      41.118,
+      -112.084
+    ],
+    "woods-cross": [
+      40.872,
+      -111.892
+    ],
+    "farr-west": [
+      41.297,
+      -112.027
+    ],
+    "harrisville": [
+      41.281,
+      -111.988
+    ],
+    "hooper": [
+      41.164,
+      -112.122
+    ],
+    "huntsville": [
+      41.261,
+      -111.77
+    ],
+    "marriott-slaterville": [
+      41.252,
+      -112.023
+    ],
+    "north-ogden": [
+      41.307,
+      -111.96
+    ],
+    "ogden": [
+      41.223,
+      -111.974
+    ],
+    "ogden-valley": [
+      41.3,
+      -111.83
+    ],
+    "plain-city": [
+      41.298,
+      -112.086
+    ],
+    "pleasant-view": [
+      41.318,
+      -111.993
+    ],
+    "riverdale": [
+      41.177,
+      -112.004
+    ],
+    "roy": [
+      41.162,
+      -112.026
+    ],
+    "south-ogden": [
+      41.192,
+      -111.971
+    ],
+    "uintah": [
+      41.144,
+      -111.923
+    ],
+    "washington-terrace": [
+      41.173,
+      -111.977
+    ],
+    "west-haven": [
+      41.203,
+      -112.051
+    ],
+    "morgan": [
+      41.036,
+      -111.677
+    ],
+    "mountain-green": [
+      41.143,
+      -111.791
+    ],
+    "brigham-city": [
+      41.51,
+      -112.016
+    ],
+    "perry": [
+      41.465,
+      -112.033
+    ],
+    "tremonton": [
+      41.712,
+      -112.166
+    ],
+    "willard": [
+      41.409,
+      -112.036
+    ],
+    "hyde-park": [
+      41.799,
+      -111.819
+    ],
+    "hyrum": [
+      41.634,
+      -111.852
+    ],
+    "logan": [
+      41.737,
+      -111.834
+    ],
+    "nibley": [
+      41.674,
+      -111.833
+    ],
+    "north-logan": [
+      41.769,
+      -111.805
+    ],
+    "providence": [
+      41.706,
+      -111.817
+    ],
+    "smithfield": [
+      41.838,
+      -111.833
+    ]
+  },
+  "coordsNote": "Approximate city centers, used only to order \"Nearby city guides\".",
+  "usdaName": {
+    "morgan": "Morgan"
+  }
 }

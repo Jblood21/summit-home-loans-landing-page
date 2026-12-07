@@ -62,7 +62,6 @@
   .realtor-tools .skip,.realtor-tools .masthead,.realtor-tools .atlas-footer,.realtor-tools .ap-screen{display:none!important}
   body.realtor-tools{background:#fff!important;color:#111;font-size:10.5pt;line-height:1.35}
   .realtor-tools .ap-packet{display:block;color:#111}
-  .ap-packet-logo{display:block;width:1.4in;height:auto;margin-bottom:.12in}
   .ap-packet h2{font-size:17pt;line-height:1.15;margin:0 0 .04in;letter-spacing:-.01em}
   .ap-packet h3{font-size:12pt;margin:.18in 0 .06in}
   .ap-packet h4{font-size:10.5pt;margin:0 0 .02in}
@@ -82,3 +81,4 @@
   .ap-packet footer{margin-top:.2in;padding-top:.08in;border-top:1px solid #333;font-size:9pt;break-inside:avoid}
   .ap-packet-independence{font-weight:700}
 }
+.realtor-tools button.ap-danger{color:#9a4a2e}

@@ -24,7 +24,7 @@
     "description": "Physician mortgages in Utah for residents and new doctors. See how your start date and student loans affect a doctor loan vs. conventional."
   },
   "mortgage-loans/fha-loans": {
-    "description": "FHA home loans in Utah with as little as 3.5% down for qualifying borrowers. Compare FHA with conventional if credit or down payment is tight."
+    "description": "FHA home loans in Utah with a low down payment for qualifying borrowers. Compare FHA with conventional if credit or savings are tight."
   },
   "mortgage-loans/high-balance-loans": {
     "description": "High-balance conforming loans in Utah: borrow above the national baseline limit without a jumbo loan. Your county and units set the limit."
@@ -36,7 +36,7 @@
     "description": "Other mortgage options in Utah: rental properties, buying before you sell, bank statement and self-employed loans. Start with your situation."
   },
   "mortgage-loans/usda-loans": {
-    "description": "USDA guaranteed home loans in Utah: no-down-payment financing for eligible households in eligible areas. Check the exact address first."
+    "description": "USDA guaranteed home loans in Utah for eligible households in eligible rural areas. Check the exact address and income limits before you shop."
   },
   "privacy-policy": {
     "description": "How the Summit Home Loans website handles calculator entries and contact information, what stays in your browser, and who to contact."
@@ -58,6 +58,6 @@
     "title": "Buying a Home in Washington Terrace, UT | Summit"
   },
   "va-home-loans": {
-    "description": "VA home loans in Utah for veterans, service members and surviving spouses: often no down payment and no monthly mortgage insurance."
+    "description": "VA home loans in Utah for veterans, service members and surviving spouses. Check your VA benefit and compare it with other loans before you choose."
   }
 }

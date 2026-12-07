@@ -12,3 +12,4 @@
 .realtor-tools .rt-new-tab{font-weight:500}
 .realtor-tools .rt-go:focus-visible,.realtor-tools .rt-card a:focus-visible{outline:3px solid #296b81;outline-offset:3px}
 @media(max-width:1000px){.realtor-tools .rt-cards{grid-template-columns:1fr}}
+main li a[target]{display:inline-flex;align-items:center;min-height:44px}

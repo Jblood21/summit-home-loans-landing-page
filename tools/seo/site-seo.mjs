@@ -104,8 +104,13 @@ export function buildGraph({ route, facts, html, names, isHome, hadBusiness = fa
   if (!facts.types.has('BreadcrumbList') && !isHome) { const b = crumbs(route, names); graph.push(b); page.breadcrumb = { '@id': b['@id'] }; }
   graph.push(page);
   if (isHome) graph.push({ '@type': 'WebSite', '@id': WEBSITE_ID, url: ORIGIN + '/', name: 'Summit Home Loans', publisher: { '@id': BUSINESS_ID }, inLanguage: 'en-US' });
-  // Full business node on the home, about, team and contact-type pages; elsewhere a reference is enough.
+  // Full business node on the home, about, team and contact-type pages. Elsewhere a compact node with the same @id,
+  // because search engines don't follow @id references across pages.
   if (isHome || /^\/(about|about-us\/team|client-help|licensing|reviews)\/$/.test(route)) graph.push({ ...business, '@type': 'FinancialService' });
+  else {
+    const { '@id': id, name, url, telephone, address, identifier } = business;
+    graph.push({ '@type': 'FinancialService', '@id': id, name, url, telephone, address, identifier });
+  }
 
   if (route.startsWith('/team_member/')) {
     const profile = html.slice(html.indexOf('<h1'));

@@ -55,7 +55,7 @@ test('number, date and money helpers',()=>{
   assert.equal(formatMoney('512000'),'$512,000'); assert.equal(formatMoney(''),'');
 });
 
-test('buildPacket lays out facts, tables, notes and the Summit footer',()=>{
+test('buildPacket lays out facts, tables, notes and a footer with no lender branding',()=>{
   const p=buildPacket(sample,new Date('2026-12-07T12:00:00'));
   assert.equal(p.title,'Appraiser packet: 123 Example St');
   assert.match(p.preparedBy,/listing agent on December 7, 2026/);
@@ -64,7 +64,8 @@ test('buildPacket lays out facts, tables, notes and the Summit footer',()=>{
   assert.deepEqual(p.comps[0],{address:'456 Sample Ave',date:'Sep 14, 2026',price:'$512,000',notes:'Same floor plan, no basement finish'});
   assert.deepEqual(p.notes.map(n=>n.label),['Access and showing','Recent repairs']);
   assert.equal(p.independence,INDEPENDENCE_LINE);
-  assert.match(p.footer,/801-855-8535/); assert.match(p.footer,/NMLS #1790749/);
+  // Appraiser independence: the packet must not read as the lender contacting the appraiser.
+  assert.match(p.footer,/did not prepare or review this packet/); assert.doesNotMatch(p.footer,/801-855-8535|NMLS/);
   assert.equal(p.isEmpty,false);
 });
 

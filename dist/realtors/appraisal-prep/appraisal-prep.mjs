@@ -30,8 +30,9 @@ export const CHECKLISTS = Object.freeze({
 export const PROPERTY_FIELDS = Object.freeze(['address','beds','baths','sqft','yearBuilt']);
 export const NOTE_FIELDS = Object.freeze(['access','hoa','repairs']);
 export const NOTE_LABELS = Object.freeze({access:'Access and showing',hoa:'HOA',repairs:'Recent repairs'});
-export const INDEPENDENCE_LINE = 'Agents can share information with the appraiser but must not pressure them toward a value.';
-export const SUMMIT_FOOTER = 'Summit Home Loans LLC · 801-855-8535 · Company NMLS #1790749';
+export const INDEPENDENCE_LINE = 'Agents can share information with the appraiser but must not pressure or try to influence the appraiser toward a value, including the contract price.';
+// The packet is the agent's document. It carries no lender branding, so it can't read as the lender contacting the appraiser.
+export const PACKET_FOOTER = 'Summit Home Loans did not prepare or review this packet and does not communicate with appraisers about value.';
 
 const dict = thing => thing !== null && typeof thing === 'object' && !Array.isArray(thing);
 const own = (thing,key) => dict(thing) && Object.hasOwn(thing,key) ? thing[key] : undefined;
@@ -134,7 +135,7 @@ export function buildPacket(snapshot,today=new Date()) {
     notes: NOTE_FIELDS.filter(key=>s.notes[key]).map(key=>({label:NOTE_LABELS[key],text:s.notes[key]})),
     isEmpty: !facts.length && !s.upgrades.length && !s.comps.length && !NOTE_FIELDS.some(key=>s.notes[key]),
     independence: INDEPENDENCE_LINE,
-    footer: SUMMIT_FOOTER
+    footer: PACKET_FOOTER
   };
 }
 
@@ -188,8 +189,7 @@ function relabelRows(list,noun) {
 
 function renderPacket(target,packet) {
   target.replaceChildren();
-  target.append(el('img',{src:'/images/summit-logo.svg',width:'132',height:'46',alt:'Summit Home Loans',class:'ap-packet-logo'}));
-  target.append(el('h2',{text:packet.title}),el('p',{class:'ap-packet-meta',text:packet.preparedBy+' Summit hasn’t verified this information.'}));
+  target.append(el('h2',{text:packet.title}),el('p',{class:'ap-packet-meta',text:packet.preparedBy}));
   if(packet.facts.length){
     const dl=el('dl',{class:'ap-packet-facts'});
     for(const [label,value] of packet.facts)dl.append(el('div',{},el('dt',{text:label}),el('dd',{text:value})));
@@ -232,7 +232,14 @@ export function initAppraisalPrep() {
       return el('li',{},el('label',{class:'ap-check'},box,el('span',{text:item})));
     }));
   }
-  form.addEventListener('change',e=>{if(e.target.name==='role')drawChecklist();});
+  // Keep each role's ticks when switching back and forth.
+  const ticks={listing:[],buyer:[]};
+  let shownRole=role();
+  form.addEventListener('change',e=>{
+    if(e.target.name!=='role')return;
+    ticks[shownRole]=[...checklist.querySelectorAll('input[type=checkbox]')].map(b=>b.checked);
+    shownRole=role(); drawChecklist(ticks[shownRole]);
+  });
 
   const addRow=(list,make,max,noun,values,announce)=>{
     if(list.children.length>=max){rowStatus.textContent='You can add up to '+max+' '+noun+'s.';return null;}
@@ -283,7 +290,15 @@ export function initAppraisalPrep() {
   const hasSave=()=>{try{return storage?storage.getItem(STORE_KEY)!==null:false;}catch{return false;}};
   const refreshActions=()=>{const saved=hasSave(); resume.disabled=!saved; remove.disabled=!saved;};
 
+  // Out-of-range numbers would be dropped by cleanSnapshot, so stop and point at the field instead.
+  const valid=action=>{
+    if(form.checkValidity())return true;
+    form.reportValidity();
+    say('Check the highlighted entry before you '+action+'. Numbers must be within the allowed range.');
+    return false;
+  };
   save.addEventListener('click',()=>{
+    if(!valid('save'))return;
     try{
       if(!storage)throw Error('Storage unavailable');
       storage.setItem(STORE_KEY,JSON.stringify(read()));
@@ -296,7 +311,10 @@ export function initAppraisalPrep() {
     try{snapshot=storage && parseSnapshot(storage.getItem(STORE_KEY));}
     catch{say('Your browser couldn’t open the saved copy.');return;}
     if(!snapshot){say('There’s no readable saved copy on this device.');refreshActions();return;}
+    if(!buildPacket(read()).isEmpty && !window.confirm('Replace what’s on this page with your saved copy?'))return;
     write(snapshot);
+    shownRole=role();
+    resume.focus({preventScroll:true});
     say('Saved copy restored.');
   });
   remove.addEventListener('click',()=>{
@@ -312,7 +330,7 @@ export function initAppraisalPrep() {
 
   const preparePacket=()=>renderPacket(packetBox,buildPacket(read()));
   window.addEventListener('beforeprint',preparePacket);
-  print.addEventListener('click',()=>{preparePacket(); window.print();});
+  print.addEventListener('click',()=>{if(!valid('print'))return; preparePacket(); window.print();});
 
   drawChecklist();
   addRow(upgrades,upgradeRow,MAX_UPGRADES,'upgrade',{},false);

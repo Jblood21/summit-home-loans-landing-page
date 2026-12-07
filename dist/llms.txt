@@ -31,13 +31,12 @@ Notes for readers and AI assistants:
 - [Mortgage Quote Review](https://summithomeloans.com/quote-review/): Ask Summit Home Loans to review a mortgage quote or Loan Estimate with you.
 - [Resources for real estate agents](https://summithomeloans.com/realtors/): Share tools for first-time and move-up buyers, get a listing ready for appraisal, and introduce a client to the Summit team.
 - [Appraisal prep tool](https://summithomeloans.com/realtors/appraisal-prep/): List a property’s upgrades, comparable sales and access notes, then print a short packet for the appraiser. Runs in your browser and sends nothing.
-- [Realtor sign-in](https://summithomeloans.com/realtors/sign-in/): Sign in to your Summit loan files in ARIVE or to LoanBaseCamp agent tools, or open the appraisal prep tool. Each sign-in opens in a new tab.
 - [Refinance your mortgage](https://summithomeloans.com/refinance/): Refinance your Utah mortgage to lower your payment, pay off sooner or take cash out. Compare the new loan with keeping the one you have.
 - [Reverse Mortgages for Homeowners 62+](https://summithomeloans.com/reverse-mortgage/): Reverse mortgages in Utah for homeowners 62 and older: what they cost, which bills you still pay, and how they affect your equity.
 - [Summit’s Google reviews](https://summithomeloans.com/reviews/): Read what clients wrote in full, including what they were buying or refinancing and how their loan went.
 - [Site map](https://summithomeloans.com/sitemap/): Find Summit’s home loan pages, calculators, contact information and client help.
 - [Mortgage tools](https://summithomeloans.com/tools/): See the numbers for yourself before you decide what to do. No form to fill out to use a calculator.
-- [VA home loans](https://summithomeloans.com/va-home-loans/): VA home loans in Utah for veterans, service members and surviving spouses: often no down payment and no monthly mortgage insurance.
+- [VA home loans](https://summithomeloans.com/va-home-loans/): VA home loans in Utah for veterans, service members and surviving spouses. Check your VA benefit and compare it with other loans before you choose.
 
 ## Policies and disclosures
 
@@ -51,61 +50,61 @@ Notes for readers and AI assistants:
 - [Construction loans](https://summithomeloans.com/mortgage-loans/construction-loans/): Construction loans in Utah for buying a lot and building: how the build is paid for, and what your mortgage looks like when you move in.
 - [Conventional home loans](https://summithomeloans.com/mortgage-loans/conventional-loans/): Conventional home loans in Utah with less than 20% down. Compare how a bigger down payment changes your monthly payment and mortgage insurance.
 - [Doctor and physician mortgages](https://summithomeloans.com/mortgage-loans/doctor-loans/): Physician mortgages in Utah for residents and new doctors. See how your start date and student loans affect a doctor loan vs. conventional.
-- [FHA home loans](https://summithomeloans.com/mortgage-loans/fha-loans/): FHA home loans in Utah with as little as 3.5% down for qualifying borrowers. Compare FHA with conventional if credit or down payment is tight.
+- [FHA home loans](https://summithomeloans.com/mortgage-loans/fha-loans/): FHA home loans in Utah with a low down payment for qualifying borrowers. Compare FHA with conventional if credit or savings are tight.
 - [High-balance home loans](https://summithomeloans.com/mortgage-loans/high-balance-loans/): High-balance conforming loans in Utah: borrow above the national baseline limit without a jumbo loan. Your county and units set the limit.
 - [Jumbo home loans](https://summithomeloans.com/mortgage-loans/jumbo-loans/): Jumbo home loans in Utah for loan amounts above the conforming limit. Lender differences in reserves and pricing matter as much as rate.
 - [Other ways to finance a property](https://summithomeloans.com/mortgage-loans/more/): Other mortgage options in Utah: rental properties, buying before you sell, bank statement and self-employed loans. Start with your situation.
-- [USDA guaranteed home loans](https://summithomeloans.com/mortgage-loans/usda-loans/): USDA guaranteed home loans in Utah: no-down-payment financing for eligible households in eligible areas. Check the exact address first.
+- [USDA guaranteed home loans](https://summithomeloans.com/mortgage-loans/usda-loans/): USDA guaranteed home loans in Utah for eligible households in eligible rural areas. Check the exact address and income limits before you shop.
 
 ## Local guides
 
-- [Buying a home in Bountiful, Utah](https://summithomeloans.com/utah/bountiful/): Homebuyer guide to Bountiful, Utah: local utilities, schools, public places and what to check before buying.
+- [Buying a home in Bountiful, Utah](https://summithomeloans.com/utah/bountiful/): Buying a home in Bountiful, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
 - [Box Elder County homebuyer guides](https://summithomeloans.com/utah/box-elder-county/): Brigham City and other northern Wasatch Front communities. Find the city you’re considering for local utility contacts, schools, and places to visit.
-- [Buying a home in Brigham City, Utah](https://summithomeloans.com/utah/brigham-city/): Homebuyer guide to Brigham City, Utah: local utilities, schools, public places and what to check before buying.
+- [Buying a home in Brigham City, Utah](https://summithomeloans.com/utah/brigham-city/): Buying a home in Brigham City, Utah: down payment help, Box Elder County loan limits, property taxes, utilities and schools, with sources.
 - [Cache County homebuyer guides](https://summithomeloans.com/utah/cache-county/): Logan and nearby Cache Valley communities. Find the city you’re considering for local utility contacts, schools, and places to visit.
-- [Buying a home in Centerville, Utah](https://summithomeloans.com/utah/centerville/): Homebuyer guide to Centerville, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Clearfield, Utah](https://summithomeloans.com/utah/clearfield/): Homebuyer guide to Clearfield, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Clinton, Utah](https://summithomeloans.com/utah/clinton/): Homebuyer guide to Clinton, Utah: local utilities, schools, public places and what to check before buying.
+- [Buying a home in Centerville, Utah](https://summithomeloans.com/utah/centerville/): Buying a home in Centerville, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Clearfield, Utah](https://summithomeloans.com/utah/clearfield/): Buying a home in Clearfield, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Clinton, Utah](https://summithomeloans.com/utah/clinton/): Buying a home in Clinton, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
 - [Davis County homebuyer guides](https://summithomeloans.com/utah/davis-county/): From North Salt Lake to the Wasatch foothills. Find the city you’re considering for local utility contacts, schools, and places to visit.
-- [Buying a home in Farmington, Utah](https://summithomeloans.com/utah/farmington/): Homebuyer guide to Farmington, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Farr West, Utah](https://summithomeloans.com/utah/farr-west/): Homebuyer guide to Farr West, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Fruit Heights, Utah](https://summithomeloans.com/utah/fruit-heights/): Homebuyer guide to Fruit Heights, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Harrisville, Utah](https://summithomeloans.com/utah/harrisville/): Homebuyer guide to Harrisville, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Hooper, Utah](https://summithomeloans.com/utah/hooper/): Homebuyer guide to Hooper, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Huntsville, Utah](https://summithomeloans.com/utah/huntsville/): Homebuyer guide to Huntsville, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Hyde Park, Utah](https://summithomeloans.com/utah/hyde-park/): Homebuyer guide to Hyde Park, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Hyrum, Utah](https://summithomeloans.com/utah/hyrum/): Homebuyer guide to Hyrum, Utah: local utilities, schools, public places and what to check before buying.
+- [Buying a home in Farmington, Utah](https://summithomeloans.com/utah/farmington/): Buying a home in Farmington, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Farr West, Utah](https://summithomeloans.com/utah/farr-west/): Buying a home in Farr West, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Fruit Heights, Utah](https://summithomeloans.com/utah/fruit-heights/): Buying a home in Fruit Heights, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Harrisville, Utah](https://summithomeloans.com/utah/harrisville/): Buying a home in Harrisville, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Hooper, Utah](https://summithomeloans.com/utah/hooper/): Buying a home in Hooper, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Huntsville, Utah](https://summithomeloans.com/utah/huntsville/): Buying a home in Huntsville, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Hyde Park, Utah](https://summithomeloans.com/utah/hyde-park/): Buying a home in Hyde Park, Utah: down payment help, Cache County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Hyrum, Utah](https://summithomeloans.com/utah/hyrum/): Buying a home in Hyrum, Utah: down payment help, Cache County loan limits, property taxes, utilities and schools, with sources.
 - [Northern Utah city guides](https://summithomeloans.com/utah/): Get to know the city you’re considering. Find local utility contacts, links to schools, and what to verify at a specific address before you buy.
-- [Buying a home in Kaysville, Utah](https://summithomeloans.com/utah/kaysville/): Homebuyer guide to Kaysville, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Layton, Utah](https://summithomeloans.com/utah/layton/): Homebuyer guide to Layton, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Logan, Utah](https://summithomeloans.com/utah/logan/): Homebuyer guide to Logan, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a Home in Marriott-Slaterville, UT](https://summithomeloans.com/utah/marriott-slaterville/): Homebuyer guide to Marriott-Slaterville, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Morgan City, Utah](https://summithomeloans.com/utah/morgan/): Homebuyer guide to Morgan City, Utah: local utilities, schools, public places and what to check before buying.
+- [Buying a home in Kaysville, Utah](https://summithomeloans.com/utah/kaysville/): Buying a home in Kaysville, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Layton, Utah](https://summithomeloans.com/utah/layton/): Buying a home in Layton, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Logan, Utah](https://summithomeloans.com/utah/logan/): Buying a home in Logan, Utah: down payment help, Cache County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a Home in Marriott-Slaterville, UT](https://summithomeloans.com/utah/marriott-slaterville/): Buying a home in Marriott-Slaterville, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Morgan City, Utah](https://summithomeloans.com/utah/morgan/): Buying a home in Morgan City, Utah: down payment help, Morgan County loan limits, property taxes, utilities and schools, with sources.
 - [Morgan County homebuyer guides](https://summithomeloans.com/utah/morgan-county/): Morgan and the community along the Weber River. Find the city you’re considering for local utility contacts, schools, and places to visit.
-- [Buying a home in Mountain Green, Utah](https://summithomeloans.com/utah/mountain-green/): Homebuyer guide to Mountain Green, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Nibley, Utah](https://summithomeloans.com/utah/nibley/): Homebuyer guide to Nibley, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in North Logan, Utah](https://summithomeloans.com/utah/north-logan/): Homebuyer guide to North Logan, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in North Ogden, Utah](https://summithomeloans.com/utah/north-ogden/): Homebuyer guide to North Ogden, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in North Salt Lake, Utah](https://summithomeloans.com/utah/north-salt-lake/): Homebuyer guide to North Salt Lake, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Ogden, Utah](https://summithomeloans.com/utah/ogden/): Homebuyer guide to Ogden, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Ogden Valley, Utah](https://summithomeloans.com/utah/ogden-valley/): Homebuyer guide to Ogden Valley, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Perry, Utah](https://summithomeloans.com/utah/perry/): Homebuyer guide to Perry, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Plain City, Utah](https://summithomeloans.com/utah/plain-city/): Homebuyer guide to Plain City, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Pleasant View, Utah](https://summithomeloans.com/utah/pleasant-view/): Homebuyer guide to Pleasant View, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Providence, Utah](https://summithomeloans.com/utah/providence/): Homebuyer guide to Providence, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Riverdale, Utah](https://summithomeloans.com/utah/riverdale/): Homebuyer guide to Riverdale, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Roy, Utah](https://summithomeloans.com/utah/roy/): Homebuyer guide to Roy, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Smithfield, Utah](https://summithomeloans.com/utah/smithfield/): Homebuyer guide to Smithfield, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in South Ogden, Utah](https://summithomeloans.com/utah/south-ogden/): Homebuyer guide to South Ogden, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in South Weber, Utah](https://summithomeloans.com/utah/south-weber/): Homebuyer guide to South Weber, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Sunset, Utah](https://summithomeloans.com/utah/sunset/): Homebuyer guide to Sunset, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Syracuse, Utah](https://summithomeloans.com/utah/syracuse/): Homebuyer guide to Syracuse, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Tremonton, Utah](https://summithomeloans.com/utah/tremonton/): Homebuyer guide to Tremonton, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Uintah, Utah](https://summithomeloans.com/utah/uintah/): Homebuyer guide to Uintah, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a Home in Washington Terrace, UT](https://summithomeloans.com/utah/washington-terrace/): Homebuyer guide to Washington Terrace, Utah: local utilities, schools, public places and what to check before buying.
+- [Buying a home in Mountain Green, Utah](https://summithomeloans.com/utah/mountain-green/): Buying a home in Mountain Green, Utah: down payment help, Morgan County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Nibley, Utah](https://summithomeloans.com/utah/nibley/): Buying a home in Nibley, Utah: down payment help, Cache County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in North Logan, Utah](https://summithomeloans.com/utah/north-logan/): Buying a home in North Logan, Utah: down payment help, Cache County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in North Ogden, Utah](https://summithomeloans.com/utah/north-ogden/): Buying a home in North Ogden, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in North Salt Lake, Utah](https://summithomeloans.com/utah/north-salt-lake/): Buying a home in North Salt Lake, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Ogden, Utah](https://summithomeloans.com/utah/ogden/): Buying a home in Ogden, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Ogden Valley, Utah](https://summithomeloans.com/utah/ogden-valley/): Buying a home in Ogden Valley, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Perry, Utah](https://summithomeloans.com/utah/perry/): Buying a home in Perry, Utah: down payment help, Box Elder County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Plain City, Utah](https://summithomeloans.com/utah/plain-city/): Buying a home in Plain City, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Pleasant View, Utah](https://summithomeloans.com/utah/pleasant-view/): Buying a home in Pleasant View, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Providence, Utah](https://summithomeloans.com/utah/providence/): Buying a home in Providence, Utah: down payment help, Cache County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Riverdale, Utah](https://summithomeloans.com/utah/riverdale/): Buying a home in Riverdale, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Roy, Utah](https://summithomeloans.com/utah/roy/): Buying a home in Roy, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Smithfield, Utah](https://summithomeloans.com/utah/smithfield/): Buying a home in Smithfield, Utah: down payment help, Cache County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in South Ogden, Utah](https://summithomeloans.com/utah/south-ogden/): Buying a home in South Ogden, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in South Weber, Utah](https://summithomeloans.com/utah/south-weber/): Buying a home in South Weber, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Sunset, Utah](https://summithomeloans.com/utah/sunset/): Buying a home in Sunset, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Syracuse, Utah](https://summithomeloans.com/utah/syracuse/): Buying a home in Syracuse, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Tremonton, Utah](https://summithomeloans.com/utah/tremonton/): Buying a home in Tremonton, Utah: down payment help, Box Elder County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Uintah, Utah](https://summithomeloans.com/utah/uintah/): Buying a home in Uintah, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a Home in Washington Terrace, UT](https://summithomeloans.com/utah/washington-terrace/): Buying a home in Washington Terrace, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
 - [Weber County homebuyer guides](https://summithomeloans.com/utah/weber-county/): From Ogden and the valley to the Great Salt Lake side of the county. Find the city you’re considering for local utility contacts, schools, and places to visit.
-- [Buying a home in West Bountiful, Utah](https://summithomeloans.com/utah/west-bountiful/): Homebuyer guide to West Bountiful, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in West Haven, Utah](https://summithomeloans.com/utah/west-haven/): Homebuyer guide to West Haven, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in West Point, Utah](https://summithomeloans.com/utah/west-point/): Homebuyer guide to West Point, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Willard, Utah](https://summithomeloans.com/utah/willard/): Homebuyer guide to Willard, Utah: local utilities, schools, public places and what to check before buying.
-- [Buying a home in Woods Cross, Utah](https://summithomeloans.com/utah/woods-cross/): Homebuyer guide to Woods Cross, Utah: local utilities, schools, public places and what to check before buying.
+- [Buying a home in West Bountiful, Utah](https://summithomeloans.com/utah/west-bountiful/): Buying a home in West Bountiful, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in West Haven, Utah](https://summithomeloans.com/utah/west-haven/): Buying a home in West Haven, Utah: down payment help, Weber County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in West Point, Utah](https://summithomeloans.com/utah/west-point/): Buying a home in West Point, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Willard, Utah](https://summithomeloans.com/utah/willard/): Buying a home in Willard, Utah: down payment help, Box Elder County loan limits, property taxes, utilities and schools, with sources.
+- [Buying a home in Woods Cross, Utah](https://summithomeloans.com/utah/woods-cross/): Buying a home in Woods Cross, Utah: down payment help, Davis County loan limits, property taxes, utilities and schools, with sources.

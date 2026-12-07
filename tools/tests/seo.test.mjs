@@ -57,7 +57,7 @@ test('every city and county page has dated down payment help, FAQ and nearby lin
   assert.equal(slugs.length, 49);
   for (const s of slugs) {
     const h = fs.readFileSync(path.join(dist, 'utah', s, 'index.html'), 'utf8');
-    assert.match(h, /<!-- city-help -->[\s\S]*Down payment help and 100% financing in[\s\S]*<!-- \/city-help -->/, s);
+    assert.match(h, /<!-- city-help -->[\s\S]*Down payment help and low- or no-down-payment loans in[\s\S]*<!-- \/city-help -->/, s);
     assert.match(h, new RegExp('<time datetime="' + programs.checked + '">'), s);
     if (programs.countyPages[s]) continue;
     assert.ok(visibleFaqs(h).length === 4, s + ' FAQ');
@@ -80,4 +80,13 @@ test('llms.txt lists the business and only production routes', () => {
   const t = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
   assert.match(t, /NMLS #1790749/);
   assert.doesNotMatch(t, /homepage-options|city-creek-examples|rocket-examples|booking-preview/);
+});
+
+test('social tags match the page title and description', () => {
+  const un = (s) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  for (const p of live) {
+    const og = (p.html.match(/<meta property="og:description" content="([^"]*)"/) || [])[1];
+    const desc = (p.html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+    if (og !== undefined) assert.equal(un(og), un(desc), p.route);
+  }
 });

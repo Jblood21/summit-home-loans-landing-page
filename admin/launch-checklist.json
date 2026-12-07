@@ -59,6 +59,31 @@
           "id": "D11",
           "text": "Confirm how buyers authorize agent access to their loan file, and what agents can see in ARIVE",
           "owner": "Alan"
+        },
+        {
+          "id": "D12",
+          "text": "Compliance sign-off on city page wording (no-down-payment loan types, program descriptions, FAQ answers) and on adding Equal Housing Opportunity to the shared footer",
+          "owner": "Alan"
+        },
+        {
+          "id": "D13",
+          "text": "Confirm Summit (or its wholesale lenders) can originate Utah Housing loans before city pages mention them",
+          "owner": "Alan"
+        },
+        {
+          "id": "D14",
+          "text": "Confirm rights to the homepage family photo used in the social share image",
+          "owner": "Alan"
+        },
+        {
+          "id": "D15",
+          "text": "Alan Blood bio links to social accounts named “The Mortgage Expert”: keep only if Summit-owned, otherwise remove from the page",
+          "owner": "Alan"
+        },
+        {
+          "id": "D16",
+          "text": "Decide whether team bios, /get-started/ and /rate-assumptions/ should be indexed (route manifest column); they stay noindex until then",
+          "owner": "Alan"
         }
       ]
     },
@@ -141,6 +166,21 @@
         {
           "id": "T7",
           "text": "Rollback plan ready; DNS TTL lowered 48 hours before"
+        },
+        {
+          "id": "T8",
+          "text": "Add a favicon (48px multiple) and apple-touch-icon, and a custom 404 page",
+          "owner": "Summit"
+        },
+        {
+          "id": "T9",
+          "text": "Build the full old-to-new 301 redirect map from a crawl of the live site (build/production/_redirects is a draft)",
+          "owner": "Summit"
+        },
+        {
+          "id": "T10",
+          "text": "Run Google Rich Results Test on the production build; after launch, verify Search Console and Bing Webmaster Tools (sitemap submission needs Alan)",
+          "owner": "Summit"
         }
       ]
     },
