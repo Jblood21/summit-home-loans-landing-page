@@ -29,6 +29,7 @@ Data lives in `portal/var/` (git-ignored): `accounts.json`, `audit.log`, `upload
 | `PORTAL_PORT` | 4185 | Port on 127.0.0.1. |
 | `PORTAL_RETENTION_DAYS` | 30 | Uploads older than this are deleted hourly. |
 | `PORTAL_SITE_ORIGIN` | http://127.0.0.1:4175 | Where links to public site pages go. |
+| `PORTAL_TRUST_PROXY` | off | Where the visitor’s IP comes from, for rate limits and the audit log. Off: the connection’s address, and `X-Forwarded-For` / `CF-Connecting-IP` are ignored. `cloudflare`: `CF-Connecting-IP`. `1`–`9`: the number of your own proxies in front; the IP is the right-most `X-Forwarded-For` entry they didn’t write. Set it only when every request really comes through those proxies, or visitors can fake their IP. Any other value stops the portal at start-up. |
 
 Other commands: `node portal/server.mjs create-agent <email> <name>`, `node portal/server.mjs purge --dry-run`, `node portal/server.mjs purge`. Tests: `node --test portal/test/` (also in `npm test`).
 
@@ -42,9 +43,10 @@ Other commands: `node portal/server.mjs create-agent <email> <name>`, `node port
 
 - **Accounts:** created by Summit staff only (staff page or CLI). No self sign-up. Temporary passwords are shown once and must be changed at first sign-in. Password resets are staff-only and sign the person out everywhere.
 - **Passwords:** scrypt (N=2^15, r=8, p=1) with a unique 16-byte salt, constant-time comparison, the same work done for unknown emails, minimum 12 characters.
-- **Lockout and rate limits:** 5 wrong tries locks an account for 15 minutes; 20 sign-in attempts per connection per 15 minutes; 10 uploads per connection per hour. Login errors don’t reveal whether an account exists.
-- **Two-step sign-in:** TOTP (RFC 6238) with any authenticator app. Required for Summit team accounts before they can see uploads; optional for agents. Codes can’t be reused.
-- **Sessions:** random 256-bit token in an `HttpOnly; SameSite=Strict` cookie (`Secure` and the `__Host-` prefix under HTTPS). Server-side expiry: 30 minutes idle, 12 hours absolute. Only a hash of the token is kept.
+- **Wrong-password throttling, not lockout:** per account, 3 free tries, then each try waits 1, 2, 4 … up to 60 seconds after the last failure (HTTP 429 with `Retry-After`), even with the right password. A stranger can slow an account down but can’t lock the real user out. Only 50 wrong tries in a row (no success in between, counter resets after a day) pause sign-in for an hour; that writes a `login.locked` entry to the audit log for staff, the staff page shows the account as locked, and staff can unlock it. Unknown emails get exactly the same delays, replies and timing. Per-IP limits on top: 20 sign-in attempts per 15 minutes and 10 uploads per hour per visitor IP (see `PORTAL_TRUST_PROXY`). Login errors don’t reveal whether an account exists.
+- **Two-step sign-in:** TOTP (RFC 6238) with any authenticator app. Required for Summit team accounts before they can see uploads; optional for agents. Codes can’t be reused. Turning it on, moving it to a new phone or turning it off needs the current password, plus a code from the current authenticator when one is set; staff can’t turn it off. Changing the password needs the same.
+- **Re-checks:** five wrong passwords or codes on those changes sign the session out (`reauth.signout` in the audit log).
+- **Sessions:** random 256-bit token in an `HttpOnly; SameSite=Strict` cookie (`Secure` and the `__Host-` prefix under HTTPS). Server-side expiry: 30 minutes idle, 12 hours absolute. Only a hash of the token is kept. A new token and CSRF token are issued at sign-in and after any password or two-step change; the old token stops working, and the person’s other sessions are signed out.
 - **CSRF:** every write must come from the portal’s own origin, carry the `X-Summit-Portal: 1` header, and (when signed in) the session’s CSRF token.
 - **Headers:** strict CSP (no inline script), `frame-ancestors 'none'`, `nosniff`, `no-referrer`, `noindex`, `no-store`. Downloads are `attachment` with a sandbox CSP.
 - **Uploads:** PDF, JPG, PNG, HEIC only, checked by the file’s first bytes and required to match the extension; 15 MB limit enforced while reading; consent checkbox required; a hidden honeypot field for bots. Files are never served publicly.
@@ -58,7 +60,7 @@ Other commands: `node portal/server.mjs create-agent <email> <name>`, `node port
 
 This prototype stores everything on one machine’s disk and keeps sessions in memory. Before real borrower documents touch it:
 
-- **Hosting:** a real server or serverless functions behind HTTPS (TLS 1.2+, HSTS), with files in private object storage (e.g. S3, Azure Blob, Cloudflare R2) with public access blocked, server-side encryption, versioning and object lock where it fits. Accounts, sessions and the audit log in a managed database. The rate limiter and sessions must be shared across instances. If behind a proxy, take the client IP only from a trusted proxy header.
+- **Hosting:** a real server or serverless functions behind HTTPS (TLS 1.2+, HSTS), with files in private object storage (e.g. S3, Azure Blob, Cloudflare R2) with public access blocked, server-side encryption, versioning and object lock where it fits. Accounts, sessions and the audit log in a managed database. The rate limiter, sign-in throttle and sessions must be shared across instances. Behind a proxy or CDN, set `PORTAL_TRUST_PROXY` to match it exactly.
 - **Key management:** keys in a managed KMS or secrets manager (not environment files), envelope encryption with a per-file data key, scheduled rotation with re-encryption, restricted access to the key, and a tested recovery plan. Losing the key loses the data.
 - **Backups:** encrypted, access-restricted, tested restores, and retention that matches the upload retention policy (backups must also expire).
 - **Logging and monitoring:** ship the audit log to write-once storage; alert on lockouts, download spikes, failed integrity checks and errors. Uptime and certificate monitoring.
@@ -83,7 +85,7 @@ Uploaded documents are customer financial information. Summit’s written inform
 
 ## Not production-ready (known gaps)
 
-- Single process, local disk, in-memory sessions and rate limits (a restart signs everyone out and resets limits).
+- Single process, local disk, in-memory sessions, rate limits and sign-in delays (a restart signs everyone out and resets limits; only the one-hour pause is saved to disk).
 - No malware scanning, no virus quarantine, no file preview.
 - Deletion unlinks files; it doesn’t securely erase the disk. Rely on encryption and key destruction instead.
 - No email or SMS of any kind; notifications are a commented hook.

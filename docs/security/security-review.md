@@ -2,7 +2,7 @@
 
 Reviewed Dec 7, 2026 against the working tree (preview v43 plus other agents' in-progress edits). Nothing was deployed, no DNS was touched, no vendor or third-party script was turned on, and nothing was committed.
 
-**Bottom line:** the static site is in good shape: strict CSP on 132 of 133 pages, no inline code, no DOM-injection sinks, no third-party scripts, no secrets. The real risks are all ahead of launch: the form and upload endpoints don't exist yet, uploaded files have no malware scanning, and the portal needs three fixes before it faces the internet.
+**Bottom line:** the static site is in good shape: strict CSP on 132 of 133 pages, no inline code, no DOM-injection sinks, no third-party scripts, no secrets. The real risks are all ahead of launch: the form and upload endpoints don't exist yet, uploaded files have no malware scanning, and the portal needed three fixes before it faces the internet (proxy-aware rate limits, no account lockout by strangers, re-authentication for two-step changes; all fixed Dec 7, see H3 and M1).
 
 ## What I changed
 
@@ -28,9 +28,13 @@ Severity is for the launched site. "Owner" is who should fix it.
 
 **H3. Portal login and upload limits key on the socket IP.** `portal/server.mjs:248`, `:303`, `:371`. Behind Cloudflare or any proxy, every visitor shares the proxy's IP: 20 failed sign-ins from anyone lock sign-in for everyone for 15 minutes, and 10 uploads per hour becomes 10 for the whole internet. Separately, `:308` locks an account after 5 bad passwords, which lets anyone who knows an agent's email lock them out repeatedly. Owner: portal agent.
 
+**Fixed (Dec 7, portal agent).** New `PORTAL_TRUST_PROXY` setting, off by default (forwarding headers ignored). `cloudflare` reads `CF-Connecting-IP`; a hop count `1`–`9` takes the right-most `X-Forwarded-For` entry not written by our own proxies; anything else stops start-up. Sign-in and upload limits and the audit log use that IP. The 5-try lock is gone: per account, 3 free tries then a 1, 2, 4 … 60 s delay per try (429 with `Retry-After`), on top of 20 sign-ins per 15 minutes per IP. Only 50 failures in a row pause the account for an hour and write a `login.locked` staff notice to the audit log; staff can unlock. Unknown emails get the same delays, replies and timing. Tests in the Portal group; see `portal/README.md`.
+
 ### Medium
 
 **M1. A stolen portal session can replace two-step sign-in.** `portal/server.mjs:348` and `:355` let a fully signed-in session enroll a new TOTP secret without the current password or code. Owner: portal agent.
+
+**Fixed (Dec 7, portal agent).** Turning two-step sign-in on, replacing it (`/api/totp/confirm`) or turning it off (new `/api/totp/disable`, refused for staff) needs the current password plus a code from the current authenticator when one is set. Changing the password needs the same code. Five wrong re-entries sign the session out. The session id and CSRF token rotate after sign-in and after each of these changes, and the person's other sessions end. Tests in the Portal group.
 
 **M2. `/home-buying-guide/` has no CSP meta tag.** `dist/home-buying-guide/index.html:1` (it never had one). The production `_headers` CSP now covers it on Netlify/Cloudflare, but the preview and any other host don't. Owner: homepage agent.
 
@@ -190,7 +194,7 @@ payload.form_started = started;
 ```
 Field names match `HONEYPOT_FIELD` and `STARTED_FIELD` in `tools/security/form-guard.mjs`. Server: run `checkRequest`, `checkBotSignals`, `verifyTurnstile` from that file before anything else. When `LEADS_ENABLED` turns on, each form page's meta CSP needs `connect-src 'self'` (pages currently say `connect-src 'none'` or rely on `default-src 'none'`); `form-action 'none'` can stay because the forms post with `fetch`.
 
-**Portal agent: `portal/server.mjs`** (H3, M1).
+**Portal agent: `portal/server.mjs`** (H3, M1). *Done Dec 7 with a fuller version of this diff (see the "Fixed" notes under H3 and M1). The H2 scan-status part below is still open.*
 
 ```diff
  export function createPortal({
