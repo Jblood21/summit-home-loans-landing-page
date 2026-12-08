@@ -1,4 +1,4 @@
-const TERM_MONTHS = 360;
+export const TERM_MONTHS = 360;
 const products = new Map([
   ['FHA35', { label: 'FHA · 3.5% down', downPct: 3.5 }],
   ['CONV3', { label: 'Conventional · 3% down', downPct: 3 }],
@@ -6,7 +6,7 @@ const products = new Map([
 ]);
 const feeCategories = new Set(['title', 'lender', 'recording', 'other']);
 const feeBases = new Set(['purchase-price', 'base-loan', 'note-balance']);
-const dollars = (amount) => Math.round((amount + Math.sign(amount) * Number.EPSILON * Math.max(1, Math.abs(amount))) * 100) / 100;
+export const dollars = (amount) => Math.round((amount + Math.sign(amount) * Number.EPSILON * Math.max(1, Math.abs(amount))) * 100) / 100;
 const num = (value, low, high) => typeof value === 'number' && Number.isFinite(value) && value >= low && value <= high;
 const int = (value, low, high) => Number.isInteger(value) && num(value, low, high);
 const money = (value, low = 0, high = 100000000) => num(value, low, high) && Math.abs(value * 100 - Math.round(value * 100)) < .00001;
@@ -17,7 +17,45 @@ const boolean = (value) => typeof value === 'boolean';
 const object = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
 const requireValid = (condition, field) => { if (!condition) throw new TypeError(`Invalid pricing snapshot: ${field}`); };
 
-function timestamp(value) {
+/** Label and down payment for a Summit option code (FHA35, CONV3, CONV5), or null. */
+export function productInfo(id) {
+  const product = products.get(id);
+  return product ? { ...product } : null;
+}
+
+/** Validates the mortgage-insurance block for one Summit option; throws TypeError naming `where`. */
+export function validateMiTerms(mi, productId, where) {
+  requireValid(object(mi) && num(mi.annualPct, 0, 10) && int(mi.months, 0, TERM_MONTHS) &&
+    (mi.basis === 'scheduled-average' || mi.basis === 'original-base') &&
+    num(mi.upfrontPct, 0, 10) && boolean(mi.financeUpfront), `${where}.mortgage insurance`);
+  requireValid((mi.annualPct === 0) === (mi.months === 0), `${where}.mortgage insurance term`);
+  if (productId === 'FHA35') {
+    requireValid(mi.basis === 'scheduled-average' && mi.annualPct > 0 && mi.upfrontPct > 0, `${where}.FHA MIP`);
+  } else {
+    requireValid(mi.upfrontPct === 0 && mi.financeUpfront === false, `${where}.conventional MI upfront`);
+    requireValid(mi.annualPct > 0 && mi.months > 0, `${where}.conventional MI for high LTV`);
+  }
+  return mi;
+}
+
+/** Validates itemized fee rows (title, lender, recording required); throws TypeError naming `where`. */
+export function validateFeeRows(fees, where) {
+  requireValid(Array.isArray(fees) && fees.length >= 3 && fees.length <= 100, `${where}.fees`);
+  const categories = new Set();
+  const labels = new Set();
+  for (const fee of fees) {
+    requireValid(object(fee) && str(fee.label, 100) && feeCategories.has(fee.category) && money(fee.amount, 0, 1000000) && boolean(fee.aprCharge), `${where}.fee row`);
+    const hasRate = Object.hasOwn(fee, 'perThousand'), hasBasis = Object.hasOwn(fee, 'basis');
+    requireValid(hasRate === hasBasis && (!hasRate || (num(fee.perThousand, 0, 1000) && feeBases.has(fee.basis))), `${where}.fee formula`);
+    const feeKey = `${fee.category}:${fee.label.toLowerCase()}`;
+    requireValid(!labels.has(feeKey), `${where}.duplicate fee row`);
+    categories.add(fee.category); labels.add(feeKey);
+  }
+  requireValid(['title', 'lender', 'recording'].every((value) => categories.has(value)), `${where}.required fee categories`);
+  return fees;
+}
+
+export function timestamp(value) {
   // Require an explicit UTC date and disallow dates JS silently rolls into the next month.
   if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value)) return NaN;
   const ms = Date.parse(value);
@@ -43,29 +81,8 @@ export function validateSnapshot(snapshot) {
     requireValid(num(row.maxLtv, 1, 100) && boolean(row.requireFirstTimeBuyer), `records[${i}].LTV/first-time eligibility`);
     if (row.product === 'CONV3') requireValid(row.requireFirstTimeBuyer, `records[${i}].CONV3 first-time eligibility`);
     requireValid(num(row.ratePct, .001, 30) && num(row.pointsPct, 0, 10), `records[${i}].rate/points`);
-    const mi = row.mi;
-    requireValid(object(mi) && num(mi.annualPct, 0, 10) && int(mi.months, 0, TERM_MONTHS) &&
-      (mi.basis === 'scheduled-average' || mi.basis === 'original-base') &&
-      num(mi.upfrontPct, 0, 10) && boolean(mi.financeUpfront), `records[${i}].mortgage insurance`);
-    requireValid((mi.annualPct === 0) === (mi.months === 0), `records[${i}].mortgage insurance term`);
-    if (row.product === 'FHA35') {
-      requireValid(mi.basis === 'scheduled-average' && mi.annualPct > 0 && mi.upfrontPct > 0, `records[${i}].FHA MIP`);
-    } else {
-      requireValid(mi.upfrontPct === 0 && mi.financeUpfront === false, `records[${i}].conventional MI upfront`);
-      requireValid(mi.annualPct > 0 && mi.months > 0, `records[${i}].conventional MI for high LTV`);
-    }
-    requireValid(Array.isArray(row.fees) && row.fees.length >= 3 && row.fees.length <= 100, `records[${i}].fees`);
-    const categories = new Set();
-    const labels = new Set();
-    for (const fee of row.fees) {
-      requireValid(object(fee) && str(fee.label, 100) && feeCategories.has(fee.category) && money(fee.amount, 0, 1000000) && boolean(fee.aprCharge), `records[${i}].fee row`);
-      const hasRate = Object.hasOwn(fee, 'perThousand'), hasBasis = Object.hasOwn(fee, 'basis');
-      requireValid(hasRate === hasBasis && (!hasRate || (num(fee.perThousand, 0, 1000) && feeBases.has(fee.basis))), `records[${i}].fee formula`);
-      const feeKey = `${fee.category}:${fee.label.toLowerCase()}`;
-      requireValid(!labels.has(feeKey), `records[${i}].duplicate fee row`);
-      categories.add(fee.category); labels.add(feeKey);
-    }
-    requireValid(['title', 'lender', 'recording'].every((value) => categories.has(value)), `records[${i}].required fee categories`);
+    validateMiTerms(row.mi, row.product, `records[${i}]`);
+    validateFeeRows(row.fees, `records[${i}]`);
   }
   return snapshot;
 }
@@ -107,7 +124,8 @@ function mortgageInsurance({ mi, product, ratePct }, base, financed, payment) {
   return premiums;
 }
 
-function estimatedApr(amountFinanced, pi, premiums) {
+/** Actuarial APR (percent, 3 decimals) for a regular monthly stream of PI plus MI premiums; null if unsolvable. */
+export function estimatedApr(amountFinanced, pi, premiums) {
   if (!(amountFinanced > 0)) return null;
   const pv = (r) => {
     const discount = 1 / (1 + r);
@@ -125,7 +143,11 @@ function estimatedApr(amountFinanced, pi, premiums) {
   return Math.round((low + high) * 600000) / 1000;
 }
 
-function calculate(row, input, product, downPayment, baseLoan) {
+/**
+ * Prices one option from a row { product, ratePct, pointsPct, mi, fees } (validated by the caller).
+ * Returns the itemized option with rate and APR, or null when the APR cannot be solved.
+ */
+export function calculate(row, input, product, downPayment, baseLoan) {
   const upfrontMi = dollars(baseLoan * row.mi.upfrontPct / 100);
   // HUD allows the fractional dollar to be paid at closing; it is not part of the financed principal.
   const financedUpfrontMi = row.mi.financeUpfront ? Math.floor(upfrontMi) : 0;
