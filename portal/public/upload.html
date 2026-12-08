@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Send a document securely | Summit Home Loans</title>
+<link rel="stylesheet" href="/portal-assets/portal.css">
+<script type="module" src="/portal-assets/upload.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
+  <div class="acct"><a href="/client-help/">Client help</a><a href="tel:+18018558535">801-855-8535</a></div>
+</div></header>
+<main class="wrap" id="main">
+  <p class="note"><strong>Prototype.</strong> This upload page runs only on this computer. Use a made-up test file, never a real client’s documents.</p>
+  <h1>Send a document to Summit securely</h1>
+  <p class="lede">For people working with Summit or thinking about it. Your file is encrypted as soon as it arrives, and only the Summit team can open it.</p>
+  <ul class="plain help">
+    <li>PDF, JPG, PNG or HEIC (iPhone photo). One file at a time, up to 15 MB.</li>
+    <li>Summit deletes uploads after 30 days. Your loan officer moves what’s needed into your loan file before then.</li>
+    <li>Not sure a request came from Summit? Call <a href="tel:+18018558535">801-855-8535</a> before you send tax returns, bank statements or ID.</li>
+  </ul>
+  <section class="panel" aria-labelledby="h-form">
+    <h2 id="h-form">Your details and file</h2>
+    <form id="upload" class="stack" novalidate>
+      <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Email <small>Email or phone, so we can match the document to you</small><input name="email" type="email" autocomplete="email" maxlength="200"></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <label>Loan reference (optional) <small>If your loan officer gave you one. Letters, numbers and dashes.</small><input name="loanRef" maxlength="40" pattern="[A-Za-z0-9-]*" autocomplete="off"></label>
+      <label class="hidden" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      <label>File <input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,application/pdf,image/jpeg,image/png,image/heic" required></label>
+      <label class="check"><input name="consent" type="checkbox" value="yes" required><span>I want Summit Home Loans to receive this document to help with my home loan. I understand it’s kept for up to 30 days here.</span></label>
+      <button class="primary" type="submit">Send securely</button>
+      <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="wrap foot">Summit Home Loans LLC · Company NMLS #1790749 · <a href="/privacy-policy/">Privacy policy</a></footer>
+</body>
+</html>

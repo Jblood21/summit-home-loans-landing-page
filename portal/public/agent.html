@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your agent account | Summit Home Loans portal</title>
+<link rel="stylesheet" href="/portal-assets/portal.css">
+<script type="module" src="/portal-assets/agent.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
+  <div class="acct"><span>Signed in as <strong id="who">…</strong></span><button class="link" id="sign-out" type="button">Sign out</button></div>
+</div></header>
+<main class="wrap" id="main">
+  <h1>Your Summit agent account</h1>
+  <p class="lede">Your saved work from Summit’s agent tools, and the way into your buyers’ loan files.</p>
+
+  <div class="cards">
+    <section class="panel" aria-labelledby="h-arive">
+      <h2 id="h-arive">Your buyers’ loan status</h2>
+      <p>Loan status and documents for buyers you’re working with are in the <strong>ARIVE agent portal</strong>. It’s a separate service with its own sign-in. Your Summit account here doesn’t sign you in to ARIVE, so use the ARIVE password from your email invitation.</p>
+      <p class="help">You’ll see only the loans a Summit loan officer has shared with you, with the buyer’s permission. No invitation yet? Call <a href="tel:+18018558535">801-855-8535</a>.</p>
+      <a class="button primary" id="arive-link" href="https://1790749.myagentloans.com/" target="_blank" rel="noopener noreferrer">Open the ARIVE agent portal (new tab)</a>
+    </section>
+    <section class="panel" aria-labelledby="h-tools">
+      <h2 id="h-tools">Agent tools</h2>
+      <ul class="plain">
+        <li><a href="/agent/appraisal-prep/">Appraisal prep tool</a>, with “Save to my account”</li>
+        <li><a href="/realtors/">Realtor resources</a> to share with buyers</li>
+        <li><a href="/first-time-buyers/">How much cash will I need?</a></li>
+        <li><a href="/buy-before-you-sell/">Can I buy before I sell?</a></li>
+        <li><a href="/compare-loan-estimates/">Compare loan estimates</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-packets">
+    <h2 id="h-packets">Your saved appraisal packets</h2>
+    <p class="help">Only you can see these. Summit stores them encrypted. Don’t include owner names or anything you wouldn’t hand the appraiser.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Property</th><th scope="col">Your side</th><th scope="col">Last saved</th><th scope="col"><span class="hidden">Actions</span></th></tr></thead>
+      <tbody id="packets"><tr><td colspan="4">Loading…</td></tr></tbody>
+    </table></div>
+    <p><a class="button" href="/agent/appraisal-prep/">Start a new packet</a></p>
+    <p id="packets-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-security">
+    <h2 id="h-security">Sign-in security</h2>
+    <p id="mfa-state">…</p>
+    <div id="mfa-setup" class="hidden">
+      <p>In your authenticator app, add an account, choose to enter a setup key, and type: <span id="mfa-secret" class="secret"></span></p>
+      <form id="mfa" class="stack" novalidate>
+        <label>6-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+        <button class="primary" type="submit">Turn on two-step sign-in</button>
+      </form>
+    </div>
+    <button id="mfa-start" type="button" class="hidden">Set up two-step sign-in</button>
+    <p class="help">You’ll be signed out after 30 minutes without activity, and after 12 hours in any case. Need a new password? Summit resets it, and you’ll choose your own the next time you sign in.</p>
+    <p id="mfa-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<footer class="wrap foot">Summit Home Loans LLC · Company NMLS #1790749 · <a href="/client-help/">Client help</a></footer>
+</body>
+</html>

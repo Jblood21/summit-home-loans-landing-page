@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Get ready to buy a home.
 
-Know what you can spend, how much to save and what to check before you make an offer. Start wherever you are today.
+Know what you can spend, how much to save and what to check before you make an offer. This covers the first two steps of buying a home: set your budget and get preapproved. [See all four steps](/home-buying-guide/#steps).
 
 ### Set a budget you can live with.
 

@@ -13,17 +13,10 @@ What to do before you make an offer, what to compare when you get a quote, and w
 
 ### How we’ll get you to closing
 
-- Get pre-approvedTell us what you’re looking for and what you’re comfortable paying each month. We’ll review your finances and, if you qualify, get you a letter for when you’re ready to make an offer.
-
-#### Get pre-approved
-
-- Get clear to closeOnce your offer is accepted, we’ll coordinate the appraisal and final loan review. We’ll keep you posted and tell you what we still need from you.
-
-#### Get clear to close
-
-- Move in!Sign your closing documents, get the keys, and make it yours.
-
-#### Move in!
+1. **Set your budget.** Work out a monthly payment you’re comfortable with and the cash you’ll need at closing. We’ll show you what changes with a different loan or down payment. [Build my Home Plan](/home-plan/)
+2. **Get preapproved.** Tell us what you’re looking for. We’ll review your finances and, if you qualify, get you a preapproval letter for when you’re ready to make an offer.
+3. **Get clear to close.** Once your offer is accepted, we’ll coordinate the appraisal and final loan review. We’ll keep you posted and tell you what we still need from you.
+4. **Move in!** Sign your closing documents, get the keys, and make it yours.
 
 Still working out a comfortable payment? Build your homeownership budget.
 

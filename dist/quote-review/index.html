@@ -6,14 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Ask Summit Home Loans to review a mortgage quote or Loan Estimate with you.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Mortgage Quote Review | Summit Home Loans</title><!-- summit-seo --><link rel="canonical" href="https://summithomeloans.com/quote-review/"><meta property="og:type" content="article"><meta property="og:site_name" content="Summit Home Loans"><meta property="og:title" content="Mortgage Quote Review"><meta property="og:description" content="Ask Summit Home Loans to review a mortgage quote or Loan Estimate with you."><meta property="og:url" content="https://summithomeloans.com/quote-review/"><meta property="og:image" content="https://summithomeloans.com/images/share/summit-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Summit Home Loans, Kaysville, Utah"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mortgage Quote Review"><meta name="twitter:description" content="Ask Summit Home Loans to review a mortgage quote or Loan Estimate with you."><meta name="twitter:image" content="https://summithomeloans.com/images/share/summit-share.jpg"><meta name="format-detection" content="telephone=no"><script type="application/ld+json" data-summit-seo>{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://summithomeloans.com/quote-review/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Summit Home Loans","item":"https://summithomeloans.com/"},{"@type":"ListItem","position":2,"name":"Already have a quote? Let’s look at it.","item":"https://summithomeloans.com/quote-review/"}]},{"@type":"WebPage","@id":"https://summithomeloans.com/quote-review/#webpage","url":"https://summithomeloans.com/quote-review/","name":"Mortgage Quote Review | Summit Home Loans","description":"Ask Summit Home Loans to review a mortgage quote or Loan Estimate with you.","isPartOf":{"@id":"https://summithomeloans.com/#website"},"publisher":{"@id":"https://summithomeloans.com/#business"},"inLanguage":"en-US","primaryImageOfPage":{"@type":"ImageObject","url":"https://summithomeloans.com/images/share/summit-share.jpg"},"breadcrumb":{"@id":"https://summithomeloans.com/quote-review/#breadcrumb"}},{"@type":"FinancialService","@id":"https://summithomeloans.com/#business","name":"Summit Home Loans","url":"https://summithomeloans.com/","telephone":"+1-801-855-8535","address":{"@type":"PostalAddress","streetAddress":"375 N Main St, Suite 201","addressLocality":"Kaysville","addressRegion":"UT","postalCode":"84037","addressCountry":"US"},"identifier":{"@type":"PropertyValue","propertyID":"NMLS","value":"1790749"}}]}</script><!-- /summit-seo -->
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/architecture.css">
 <link rel="stylesheet" href="/whole.css">
 <link rel="stylesheet" href="/summit-homepage.css">
 <link rel="stylesheet" href="/quote-review/quote-review.css">
-<link rel="stylesheet" href="/summit-modern-system.css"><link rel="stylesheet" href="/summit-contact.css"></head>
+<link rel="stylesheet" href="/summit-modern-system.css"><link rel="stylesheet" href="/summit-contact.css"><link rel="stylesheet" href="/lead-capture.css"><script type="module" src="/lead-capture.mjs"></script>
+</head>
 <body class="atlas summit-whole summit-quote-review">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -59,7 +60,25 @@
     </div>
     <div class="layout qr-self">
       <p>Prefer to compare the numbers on your own?</p>
-      <a class="whole-text-link" href="/compare-loan-estimates/">Compare Loan Estimates</a><p><a href="/downloads/compare-loan-estimates-worksheet.pdf" download>Download the comparison worksheet (PDF)</a></p>
+      <a class="whole-text-link" href="/compare-loan-estimates/">Compare Loan Estimates</a><p><a href="/downloads/compare-loan-estimates-worksheet.pdf" download>Download the comparison worksheet (PDF)</a></p><div class="lead-slot" data-lead-email-me="compare-loan-estimates-worksheet"></div>
+    </div>
+  </section>
+
+  <section class="qr-request" aria-labelledby="qr-request-title">
+    <div class="layout">
+      <h2 id="qr-request-title">Ask us to look at your quote</h2>
+      <p>Tell us how to reach you and what you want checked. We’ll reply with a secure way to send the Loan Estimate. Please don’t type account numbers or your Social Security number here.</p>
+      <form class="lead-form" data-lead-form="quote_review" data-lead-success="Thanks. We’ll reply with a secure way to send your quote." hidden>
+        <label class="lead-field"><span>First name</span><input name="firstName" autocomplete="given-name" maxlength="60" required></label>
+        <label class="lead-field"><span>Last name (optional)</span><input name="lastName" autocomplete="family-name" maxlength="60"></label>
+        <label class="lead-field"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+        <label class="lead-field"><span>Phone (optional)</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+        <label class="lead-field"><span>What should we look at? (optional)</span><textarea name="message" maxlength="2000"></textarea></label>
+        <div data-consent="sms_question"></div>
+        <div data-consent="contact_notice"></div>
+        <div class="lead-actions"><button type="submit" class="whole-action">Send my request</button></div>
+      </form>
+      <noscript><p>Call <a href="tel:+18018558535">801-855-8535</a> and we’ll set up a time to go over your quote.</p></noscript>
     </div>
   </section>
 </main>

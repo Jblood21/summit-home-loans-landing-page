@@ -52,7 +52,7 @@
         },
         {
           "id": "D10",
-          "text": "Confirm the ARIVE agent portal address (1790749.myagentloans.com) and its Summit branding before linking it from the Realtor sign-in page",
+          "text": "Confirm the exact ARIVE agent portal address (1790749.myagentloans.com) and the borrower portal address to link from the site (agents and borrowers already sign in to ARIVE)",
           "owner": "Alan"
         },
         {
@@ -63,16 +63,6 @@
         {
           "id": "D12",
           "text": "Compliance sign-off on city page wording (no-down-payment loan types, program descriptions, FAQ answers) and on adding Equal Housing Opportunity to the shared footer",
-          "owner": "Alan"
-        },
-        {
-          "id": "D13",
-          "text": "Confirm Summit (or its wholesale lenders) can originate Utah Housing loans before city pages mention them",
-          "owner": "Alan"
-        },
-        {
-          "id": "D14",
-          "text": "Confirm rights to the homepage family photo used in the social share image",
           "owner": "Alan"
         },
         {
@@ -130,7 +120,12 @@
         },
         {
           "id": "C10",
-          "text": "Confirm Utah Housing income and price limits and the LoanBaseCamp agent features named on the Realtor sign-in page",
+          "text": "Confirm Utah Housing income and price limits by county (Summit offers Utah Housing loans) and the LoanBaseCamp agent features named on the Realtor sign-in page",
+          "owner": "Summit"
+        },
+        {
+          "id": "C11",
+          "text": "Replace placeholder photos (homepage, Home Plan, city tour, foothills, quote table) with real Summit photos; attribution lines were removed because these are placeholders",
           "owner": "Summit"
         }
       ]

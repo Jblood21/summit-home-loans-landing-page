@@ -1,8 +1,10 @@
 # Local pricing store, secrets and scratch
 rate-service/var/
 admin/var/
+portal/var/
 .env
 .env.*
+!.env.example
 *.local.*
 .claude/scratch/
 node_modules/

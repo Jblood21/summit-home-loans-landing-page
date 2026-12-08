@@ -76,10 +76,19 @@ if(monthly && cash && cashOutput && info){
     set(monthly,'mortgage',Math.round(estimate),changed);
     reportAndSubmit(monthly,'Your estimated principal and interest is in the monthly budget. Taxes, insurance, and other costs stay separate.','#monthly-budget');
   });
-  document.querySelector('#plan-print-summary')?.addEventListener('click',()=>{
+  const printPlan=()=>{
+    const budgetOut=document.querySelector('#budget-output');
+    if(cashOutput.hidden && (!budgetOut || budgetOut.hidden)){
+      const where=document.querySelector('#plan-store-status');
+      if(where)where.textContent='There’s nothing to print yet. Compare your monthly budget or calculate your cash plan first.';
+      document.querySelector('#my-home-plan')?.scrollIntoView();
+      return;
+    }
     document.body.classList.add('plan-combined-print');
     window.print();
     document.body.classList.remove('plan-combined-print');
-  });
+  };
+  document.querySelector('#plan-print-summary')?.addEventListener('click',printPlan);
+  document.querySelector('#plan-print-handoff')?.addEventListener('click',printPlan);
   window.addEventListener('afterprint',()=>document.body.classList.remove('plan-combined-print'));
 }

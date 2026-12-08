@@ -1,0 +1,32 @@
+/* Shared styles for lead forms built by /lead-capture.mjs */
+.lead-form{display:grid;gap:.85rem;max-width:34rem;margin:.75rem 0 0;color:var(--summit-ink,#183146)}
+.lead-form[hidden]{display:none}
+.lead-form p{margin:0}
+.lead-intro{font-size:.95rem;line-height:1.5;color:var(--summit-muted,#48535c)}
+.lead-field{display:grid;gap:.3rem;font-weight:700;font-size:.95rem}
+.lead-field :is(input,select,textarea){font:inherit;font-weight:400;min-height:48px;width:100%;box-sizing:border-box;padding:.6rem .75rem;border:1px solid #8a96a1;border-radius:5px;background:#fff;color:var(--summit-ink,#183146)}
+.lead-field textarea{min-height:7rem;resize:vertical}
+.lead-field :is(input,select,textarea):focus-visible,.lead-check input:focus-visible,.lead-email-me summary:focus-visible{outline:3px solid var(--summit-ink,#183146);outline-offset:2px}
+.lead-field [aria-invalid=true],.lead-check [aria-invalid=true]{border-color:#a3261b;box-shadow:0 0 0 1px #a3261b}
+.lead-check{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:start;font-size:.9rem;line-height:1.45}
+.lead-check input{width:1.25rem;height:1.25rem;margin:.1rem 0 0;accent-color:var(--summit-ink,#183146)}
+.lead-notice{font-size:.88rem;line-height:1.45;color:var(--summit-muted,#48535c)}
+.lead-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.lead-actions button{cursor:pointer;min-height:48px}
+.lead-actions button:disabled{opacity:.6;cursor:wait}
+.lead-preview{font-size:.9rem;padding:.6rem .75rem;border-left:4px solid var(--summit-metal,#866649);background:var(--summit-stone,#f4f2ee)}
+.lead-summary{padding:.75rem 1rem;border:2px solid #a3261b;border-radius:5px;background:#fff}
+.lead-summary[hidden]{display:none}
+.lead-summary ul{margin:.35rem 0 0;padding-left:1.2rem}
+.lead-summary a{color:#a3261b}
+.lead-error{color:#a3261b;font-size:.88rem;font-weight:700;margin:-.35rem 0 0}
+.lead-status:empty{display:none}
+.lead-status{font-size:.92rem}
+.lead-status-error{color:#a3261b;font-weight:700}
+.lead-success{padding:1rem;border-left:4px solid #2f6b3a;background:#f1f6f1;display:grid;gap:.4rem}
+.lead-success:focus{outline:3px solid var(--summit-ink,#183146);outline-offset:2px}
+.lead-email-me{margin:.6rem 0 0}
+.lead-email-me summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center;width:max-content;max-width:100%}
+.lead-hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.lead-form{position:relative}
+@media(max-width:480px){.lead-actions button{width:100%}}

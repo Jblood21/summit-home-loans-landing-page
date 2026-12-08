@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Summit team | Summit Home Loans portal</title>
+<link rel="stylesheet" href="/portal-assets/portal.css">
+<script type="module" src="/portal-assets/staff.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
+  <div class="acct"><span>Signed in as <strong id="who">…</strong></span><button class="link" id="sign-out" type="button">Sign out</button></div>
+</div></header>
+<main class="wrap" id="main">
+  <h1>Summit team</h1>
+  <p class="lede">Uploaded documents, agent accounts and the record of who did what. Every list, download and change is logged.</p>
+  <nav class="tabs" aria-label="Sections"><a href="#uploads">Uploads</a><a href="#accounts">Accounts</a><a href="#retention">Retention</a><a href="#audit">Audit log</a></nav>
+
+  <section class="panel" id="uploads" aria-labelledby="h-uploads">
+    <h2 id="h-uploads">Uploaded documents</h2>
+    <p class="help">Download a file, move it into the borrower’s loan file in ARIVE, then delete it here. Files are deleted automatically after <span id="retention-days">30</span> days.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Received</th><th scope="col">From</th><th scope="col">Loan ref</th><th scope="col">File</th><th scope="col"><span class="hidden">Actions</span></th></tr></thead>
+      <tbody id="upload-rows"><tr><td colspan="5">Loading…</td></tr></tbody>
+    </table></div>
+    <p id="uploads-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="accounts" aria-labelledby="h-accounts">
+    <h2 id="h-accounts">Accounts</h2>
+    <p class="help">Agents can’t sign up on their own. Add them here. You’ll see a temporary password once: give it to the agent by phone or in person, not by email. They choose their own at first sign-in.</p>
+    <form id="new-account" class="grid" novalidate>
+      <label>Name <input name="name" required maxlength="100" autocomplete="off"></label>
+      <label>Email <input name="email" type="email" required maxlength="200" autocomplete="off"></label>
+      <label>Role <select name="role"><option value="agent">Real estate agent</option><option value="staff">Summit team</option></select></label>
+      <button class="primary" type="submit">Add account</button>
+    </form>
+    <p id="temp-box" class="hidden" role="alert">Temporary password for <strong id="temp-who"></strong>: <span id="temp-pass" class="secret"></span> It won’t be shown again.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col"><span class="hidden">Actions</span></th></tr></thead>
+      <tbody id="account-rows"></tbody>
+    </table></div>
+    <p id="accounts-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="retention" aria-labelledby="h-retention">
+    <h2 id="h-retention">Retention</h2>
+    <p class="help">The portal deletes uploads past the retention period every hour. Check what’s due now, or delete it immediately.</p>
+    <p><button id="purge-check" type="button">List uploads due for deletion</button> <button id="purge-run" type="button" class="danger">Delete them now</button></p>
+    <ul id="purge-list" class="plain"></ul>
+    <p id="purge-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="audit" aria-labelledby="h-audit">
+    <h2 id="h-audit">Audit log</h2>
+    <p class="help" id="chain"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Item</th><th scope="col">Detail</th></tr></thead>
+      <tbody id="audit-rows"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer class="wrap foot">Prototype. Local only. Use made-up test data.</footer>
+</body>
+</html>

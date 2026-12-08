@@ -1,0 +1,25 @@
+/* HECM estimator on /reverse-mortgage/. Builds on /home-plan/plan.css. */
+.hecm-tool{--ink:#10253a;--muted:#455a55;--sage:#596b54;--pale:#e5ebe1;--blue:#205a99;--border:#d5ddd3}
+.hecm-tool [hidden],.hecm-notes [hidden]{display:none!important}
+.hecm-tool .plan-sheet h2,.hecm-tool .plan-result h2{font-family:var(--display,Georgia,serif)}
+/* Subgrid keeps each row of labels, inputs and hints lined up across the two columns. */
+.hecm-tool .plan-fields label{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:.25rem;align-items:end}
+.hecm-tool .plan-fields label small{align-self:start}
+.hecm-tool .plan-fields label input,.hecm-tool .plan-fields label select{margin-top:0}
+.hecm-tool .plan-fields select{width:100%;color:var(--ink);background:#fff;border-radius:4px;border:1px solid #778a86;min-height:44px;font:inherit;padding:.5rem .65rem}
+.hecm-tool .plan-totals dt small{display:block;font-weight:500;color:var(--muted);font-size:.84rem;line-height:1.35;margin-top:.15rem}
+.hecm-tool .plan-totals dd{text-align:right;overflow-wrap:anywhere}
+.hecm-tool .plan-error{color:#8a261f;font-weight:700;margin:.8rem 0 0}
+.hecm-tool .plan-text-note{font-size:.91rem;margin:.6rem 0;color:var(--muted)}
+.hecm-tool .plan-output-section{border-top:2px solid var(--sage);margin-top:1.3rem;padding-top:.95rem}
+.hecm-tool .plan-output-section h3{margin:0 0 .3rem;font-size:1.25rem}
+.hecm-tool .plan-result h2:focus{outline:none}
+.hecm-tool .plan-result h2:focus-visible,.hecm-tool :focus-visible{outline:3px solid #286cb5;outline-offset:3px}
+.hecm-notes{background:#fff}
+.hecm-notes h2{max-width:24ch}
+@media(max-width:520px){
+  .hecm-tool .plan-fields{grid-template-columns:minmax(0,1fr)}
+  .hecm-tool .plan-totals>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .hecm-tool .plan-totals dd{text-align:left}
+  .hecm-notes .program-list div{grid-template-columns:1fr;gap:.3rem}
+}

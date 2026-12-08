@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sign in | Summit Home Loans portal</title>
+<link rel="stylesheet" href="/portal-assets/portal.css">
+<script type="module" src="/portal-assets/sign-in.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
+  <div class="acct"><a href="/upload/">Send a document</a></div>
+</div></header>
+<main class="wrap" id="main">
+  <p class="note"><strong>Prototype.</strong> This portal runs only on this computer. Use made-up test details, never a real client’s information.</p>
+
+  <section id="step-sign-in" aria-labelledby="h-sign-in">
+    <h1 id="h-sign-in">Sign in to your Summit account</h1>
+    <p class="lede">For real estate agents and the Summit team. Agent accounts are set up by Summit. There’s no self sign-up. Call <a href="tel:+18018558535">801-855-8535</a> if you need one.</p>
+    <form id="sign-in" class="stack" novalidate>
+      <label>Email <input name="email" type="email" autocomplete="username" required maxlength="200"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <label id="code-row" class="hidden">6-digit code from your authenticator app <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+      <button class="primary" type="submit">Sign in</button>
+      <p id="sign-in-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="help">Forgot your password? Call Summit. Only the Summit team can reset it, after checking it’s you.</p>
+    <p class="help">Looking for your buyers’ loan files? Those are in the ARIVE agent portal, which has its own sign-in. You’ll find the link after you sign in here, or on the <a href="/realtors/sign-in/">Realtor sign-in page</a>.</p>
+  </section>
+
+  <section id="step-password" class="hidden" aria-labelledby="h-password">
+    <h1 id="h-password">Choose a new password</h1>
+    <p class="lede">You signed in with a temporary password. Pick your own before you continue.</p>
+    <form id="password" class="stack" novalidate>
+      <label>Temporary or current password <input name="current" type="password" autocomplete="current-password" required></label>
+      <label>New password <small>At least 12 characters. A short phrase works well.</small><input name="next" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></label>
+      <button class="primary" type="submit">Save new password</button>
+      <p id="password-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="step-mfa" class="hidden" aria-labelledby="h-mfa">
+    <h1 id="h-mfa">Set up two-step sign-in</h1>
+    <p class="lede">Summit team accounts need a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password) each time you sign in.</p>
+    <ol>
+      <li>In your authenticator app, add an account and choose to enter a setup key.</li>
+      <li>Type this key: <span id="mfa-secret" class="secret">…</span></li>
+      <li>Enter the 6-digit code the app shows.</li>
+    </ol>
+    <form id="mfa" class="stack" novalidate>
+      <label>6-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button class="primary" type="submit">Turn on two-step sign-in</button>
+      <p id="mfa-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="wrap foot">Summit Home Loans LLC · Company NMLS #1790749 · 375 N Main St, Suite 201, Kaysville, UT 84037</footer>
+</body>
+</html>

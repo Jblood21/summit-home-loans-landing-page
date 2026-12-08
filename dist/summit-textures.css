@@ -1,0 +1,57 @@
+/* Summit warm mountain modern textures. Stand-ins cropped from the office reference boards (docs/design/imagery-and-textures-plan.md);
+   swap a file in /images/textures/ to update it everywhere. One texture per screen, behind plain panels, never under body text. */
+:root{
+  --tex-brick:url("/images/textures/brick.webp");
+  --tex-slats:url("/images/textures/oak-slats.webp");
+  --tex-concrete:url("/images/textures/concrete.webp");
+  --tex-charcoal:url("/images/textures/charcoal.webp");
+  --tex-rug:url("/images/textures/rug.webp");
+  --tex-leather:url("/images/textures/leather.webp");
+  --tex-oak:url("/images/textures/honey-oak.webp");
+  --tex-timber:url("/images/textures/timber.webp");
+  --tex-plaster:url("/images/textures/plaster.webp");
+  --tex-oatmeal:url("/images/textures/oatmeal.webp");
+  --tex-limestone:url("/images/textures/limestone.webp");
+  --tex-contours:url("/images/textures/contours.webp");
+  --tex-panels:url("/images/summit-wall-panels.svg");
+  /* Office accent colors (accents only, never text on white: oak and brass fail contrast as text). */
+  --summit-oak:#c4a17b;
+  --summit-brass:#dfb985;
+  --summit-leather:#a9622c;
+  --summit-clay:#864e40;
+  --summit-charcoal:#242320;
+}
+
+/* Footer: a faint charcoal-ceiling texture under the navy. */
+.atlas .atlas-footer,.atlas-footer{position:relative;background-color:#0b243a;background-image:var(--tex-charcoal);background-size:420px;background-blend-mode:soft-light}
+
+/* Oak-slat band across the top of each tool, so the tools read as one set. */
+#rate-quote .qw-step:not([hidden]),.plan-work,.realtor-tools,.bbys-tool,.hecm-tool{position:relative}
+#rate-quote::before,.plan-work::before,.realtor-tools::before,.bbys-tool::before,.hecm-tool::before{
+  content:"";display:block;height:10px;margin-bottom:1.25rem;border-radius:2px;
+  background:var(--tex-slats) left center/auto 160px repeat-x}
+#rate-quote::before{margin:0 auto 0;max-width:none;border-radius:0}
+
+/* Team: a light brick wash ties the section to the headshots, all shot in front of the office brick. */
+.atlas .summit-people{background-color:#f4f2ee;background-image:linear-gradient(rgba(244,242,238,.9),rgba(244,242,238,.9)),var(--tex-brick);background-size:auto,380px}
+
+/* City and county guides: Wasatch contour lines behind the page heading. */
+.resource-hero.city-hero{background-color:#f4f2ee;background-image:var(--tex-contours);background-size:444px 200px}
+
+/* Soft hand-troweled plaster instead of flat beige on other content heroes and the "next step" panels. */
+.resource-hero:not(.city-hero){background-color:#f4f2ee;background-image:var(--tex-plaster);background-size:444px 200px}
+.resource-next{background-color:#fcfaf7;background-image:linear-gradient(rgba(252,250,247,.82),rgba(252,250,247,.82)),var(--tex-oatmeal);background-size:auto,444px 200px}
+
+/* Learn articles and policy pages: very light wall panels, behind the reading column only. */
+.learn-article,.policy-page{background-image:var(--tex-panels);background-size:640px;background-attachment:local}
+
+/* Utility classes for new sections. Put text on .tex-panel, not directly on a texture. */
+.tex-brick{background:var(--tex-brick) center/380px}
+.tex-slats{background:var(--tex-slats) left top/auto 220px}
+.tex-concrete{background:#dfdad1 var(--tex-concrete) center/520px}
+.tex-oak{background:var(--tex-oak) center/776px 308px}
+.tex-leather{background:var(--tex-leather) center/776px 308px}
+.tex-panel{background:#fff;border-radius:8px;box-shadow:0 18px 40px -24px rgba(36,35,32,.45)}
+
+@media (prefers-reduced-transparency:reduce){.atlas .summit-people,.resource-next{background-image:none}}
+@media print{#rate-quote::before,.plan-work::before{display:none}}

@@ -1,0 +1,93 @@
+# Summit portal prototype
+
+Agent accounts, agent-saved appraisal prep packets, a secure document upload for clients and prospects, and a staff page to review uploads and manage accounts.
+
+**Status: prototype. Loopback only, off by default, not production-ready.** Use made-up test data only. Nothing here is connected to ARIVE, HighLevel, email or any other service.
+
+## Run it locally
+
+```powershell
+# 1. Make a key in your shell session only. Never write it into a file in this folder.
+$env:PORTAL_ENC_KEY = node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+
+# 2. Create the first Summit team account. The temporary password prints once.
+node portal/server.mjs create-staff staff@example.com "Test Staff"
+
+# 3. Start the portal and the static site preview
+npm run portal          # http://127.0.0.1:4185/
+npm run serve           # http://127.0.0.1:4173/  (or the 4175 preview the portal links to)
+```
+
+Sign in at `/`, choose a new password, then set up two-step sign-in (required for Summit team accounts). Add agent accounts on `/staff/`. The public upload page is `/upload/`.
+
+Data lives in `portal/var/` (git-ignored): `accounts.json`, `audit.log`, `uploads/`, `packets/`. If you lose `PORTAL_ENC_KEY`, encrypted uploads, packets and two-step secrets can’t be recovered.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORTAL_ENC_KEY` | required | 32 random bytes, base64. AES-256-GCM key for files, contact details, packets and two-step secrets. |
+| `PORTAL_ENC_KEY_PREVIOUS` | none | Comma-separated old keys, still accepted for decrypting during a rotation. |
+| `PORTAL_PORT` | 4185 | Port on 127.0.0.1. |
+| `PORTAL_RETENTION_DAYS` | 30 | Uploads older than this are deleted hourly. |
+| `PORTAL_SITE_ORIGIN` | http://127.0.0.1:4175 | Where links to public site pages go. |
+
+Other commands: `node portal/server.mjs create-agent <email> <name>`, `node portal/server.mjs purge --dry-run`, `node portal/server.mjs purge`. Tests: `node --test portal/test/` (also in `npm test`).
+
+## How it fits together
+
+- `server.mjs`: one Node HTTP server, no dependencies. Serves the portal pages, read-only public site assets (styles, fonts, images, the appraisal prep module), and a JSON API.
+- `lib/security.mjs`: scrypt password hashing, TOTP, AES-256-GCM sealing, upload type detection.
+- `public/`: sign-in, agent dashboard, staff page, upload page. `ap-account.mjs` adds “Save to my account” to the appraisal prep tool when it’s opened through the portal (`/agent/appraisal-prep/`), using the `appraisalPrepApi` export in `dist/realtors/appraisal-prep/appraisal-prep.mjs`. On the public site that export is unused and the tool still sends nothing.
+
+## Security controls in the prototype
+
+- **Accounts:** created by Summit staff only (staff page or CLI). No self sign-up. Temporary passwords are shown once and must be changed at first sign-in. Password resets are staff-only and sign the person out everywhere.
+- **Passwords:** scrypt (N=2^15, r=8, p=1) with a unique 16-byte salt, constant-time comparison, the same work done for unknown emails, minimum 12 characters.
+- **Lockout and rate limits:** 5 wrong tries locks an account for 15 minutes; 20 sign-in attempts per connection per 15 minutes; 10 uploads per connection per hour. Login errors don’t reveal whether an account exists.
+- **Two-step sign-in:** TOTP (RFC 6238) with any authenticator app. Required for Summit team accounts before they can see uploads; optional for agents. Codes can’t be reused.
+- **Sessions:** random 256-bit token in an `HttpOnly; SameSite=Strict` cookie (`Secure` and the `__Host-` prefix under HTTPS). Server-side expiry: 30 minutes idle, 12 hours absolute. Only a hash of the token is kept.
+- **CSRF:** every write must come from the portal’s own origin, carry the `X-Summit-Portal: 1` header, and (when signed in) the session’s CSRF token.
+- **Headers:** strict CSP (no inline script), `frame-ancestors 'none'`, `nosniff`, `no-referrer`, `noindex`, `no-store`. Downloads are `attachment` with a sandbox CSP.
+- **Uploads:** PDF, JPG, PNG, HEIC only, checked by the file’s first bytes and required to match the extension; 15 MB limit enforced while reading; consent checkbox required; a hidden honeypot field for bots. Files are never served publicly.
+- **Encryption at rest:** AES-256-GCM per file with a random 12-byte IV; the record id is bound as additional data, so a file moved to another record fails to decrypt. Contact details, original file names, agent packets and two-step secrets are encrypted too. A SHA-256 of each file is checked after decryption.
+- **Isolation:** an agent’s packets are stored in one encrypted file per agent, looked up only by the signed-in agent’s id; another agent’s id returns “Not found.”
+- **Audit log:** append-only JSON lines (who, when, what, which record, IP), each entry hash-chained to the previous so edits or deletions show up as a failed integrity check on the staff page. Logs sign-ins, failures, lockouts, uploads, every staff list/download/delete, purges and account changes.
+- **Retention:** uploads carry a purge date; the server deletes expired uploads hourly. Dry-run listing on the staff page and CLI.
+- **Notification hook:** commented in the upload handler (`HOOK (not wired)`). When approved, send only the upload id and time to a verified Summit-owned destination (HighLevel workflow or staff email), never the file or contact details.
+
+## What production would need
+
+This prototype stores everything on one machine’s disk and keeps sessions in memory. Before real borrower documents touch it:
+
+- **Hosting:** a real server or serverless functions behind HTTPS (TLS 1.2+, HSTS), with files in private object storage (e.g. S3, Azure Blob, Cloudflare R2) with public access blocked, server-side encryption, versioning and object lock where it fits. Accounts, sessions and the audit log in a managed database. The rate limiter and sessions must be shared across instances. If behind a proxy, take the client IP only from a trusted proxy header.
+- **Key management:** keys in a managed KMS or secrets manager (not environment files), envelope encryption with a per-file data key, scheduled rotation with re-encryption, restricted access to the key, and a tested recovery plan. Losing the key loses the data.
+- **Backups:** encrypted, access-restricted, tested restores, and retention that matches the upload retention policy (backups must also expire).
+- **Logging and monitoring:** ship the audit log to write-once storage; alert on lockouts, download spikes, failed integrity checks and errors. Uptime and certificate monitoring.
+- **Malware scanning** of uploads before staff open them (e.g. a scanning service on the storage bucket), and PDF/image re-rendering or sanitising if staff preview in the browser.
+- **Email:** password reset is by phone today. Any email (upload notices, invitations) needs SPF/DKIM/DMARC on a Summit-owned domain and must never include document contents.
+- **Accessibility and copy review**, a privacy notice update covering uploads and retention, and Alan’s approval of the live URLs before anything links to them.
+
+## GLBA Safeguards Rule (16 CFR 314) considerations
+
+Uploaded documents are customer financial information. Summit’s written information security program would need to cover this system:
+
+- **Qualified individual and risk assessment:** name the person responsible; document risks for upload, storage, staff access and the agent portal before launch, and reassess periodically.
+- **Access control:** least privilege (staff only see uploads; agents only see their own data), quarterly access reviews, prompt removal when people leave. Agents never see uploaded documents.
+- **Encryption:** in transit (HTTPS only) and at rest (done here; production uses KMS-managed keys).
+- **MFA:** required for anyone accessing customer information. Enforced for staff in this prototype; production should enforce it for every staff path, including the hosting and storage consoles.
+- **Monitoring and logging:** the audit log of authorised users’ activity, reviewed regularly, plus detection of unauthorised access.
+- **Secure development and change management:** code review, dependency and configuration review, and testing before each change.
+- **Vendor oversight:** due diligence and contract terms for the hosting, storage, KMS, email and scanning providers (and ARIVE/HighLevel if they ever receive data).
+- **Incident response:** a written plan; notify the FTC within 30 days of discovering an event involving unencrypted information of 500 or more consumers.
+- **Disposal:** delete customer information no later than two years after last use unless needed for business or law; this prototype deletes uploads after 30 days by default. Check Summit’s document retention policy and lender/investor requirements before choosing the number.
+- **Training and annual report** to the board or senior management.
+
+## Not production-ready (known gaps)
+
+- Single process, local disk, in-memory sessions and rate limits (a restart signs everyone out and resets limits).
+- No malware scanning, no virus quarantine, no file preview.
+- Deletion unlinks files; it doesn’t securely erase the disk. Rely on encryption and key destruction instead.
+- No email or SMS of any kind; notifications are a commented hook.
+- No account recovery for lost two-step devices other than staff resetting it.
+- No CAPTCHA; the honeypot and per-connection limits only slow simple bots.
+- Not load-tested, not pen-tested, no accessibility audit beyond basic labels and focus states.
+- ARIVE is a separate system with no single sign-on. The portal only links to it.

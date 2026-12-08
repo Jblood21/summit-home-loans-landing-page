@@ -120,6 +120,7 @@ function describe(html, place, county) {
 function upsert(html, block, insertBefore) {
   html = html.replace(new RegExp(START + '[\\s\\S]*?' + END), '');
   if (!html.includes(CSS)) html = html.replace('</head>', CSS + '</head>');
+  html = html.replace('<section class="resource-hero">', '<section class="resource-hero city-hero">'); // contour texture (summit-textures.css)
   const at = insertBefore(html);
   if (at < 0) throw new Error('insertion point not found');
   return html.slice(0, at) + START + block + END + html.slice(at);

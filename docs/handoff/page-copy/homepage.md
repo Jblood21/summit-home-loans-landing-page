@@ -77,67 +77,111 @@ Not sure which loan makes sense? Call our local team. We’ll explain how the op
 ### Want a second opinion?
 
 We’ll put your quote next to ours so you can see what you’d pay at closing and each month.
-- [Go over my quote](/quote-review/)
-- Meet the Summit team
+- Send us a photo or PDF of the quote or Loan Estimate you have.
+- We’ll check the rate, the APR, points and lender fees, and what’s included in the payment.
+- Then we’ll call you with what we’d offer on the same loan, if we can do better, and tell you if we can’t.
+- [Go over my quote](#quote-upload)
+- [Meet the Summit team](#meet-the-team)
+
+Example comparison (labeled **Example only** on the page). Columns: Summit Home Loans logo | Other Quote.
+
+Caption: Example only, not an actual quote: a $521,000 purchase with 20% down and a $416,800 30-year fixed loan
+
+| | Summit Home Loans | Other Quote |
+|---|---|---|
+| Interest rate | 6.125% (6.170% APR) | 6.375% (6.480% APR) |
+| Principal and interest | $2,533/mo | $2,600/mo |
+| Lender fees, including points | $1,995 | $4,570 |
+| Other closing costs and prepaids | $9,000 | $9,000 |
+| Estimated cash to close | $115,195 | $117,770 |
+
+**This is an illustration, not an offer or a real loan comparison.** The rates, APRs and fees are made up to show how we lay two quotes side by side. Actual rates and costs vary with your credit, down payment, property, loan program and the day you lock, and they change daily. We can’t promise our quote will be lower than the one you have.
+
+Both columns assume the same $104,200 down payment and the same $9,000 in title, appraisal, escrow and other third-party costs. APRs treat the lender fees shown as the only prepaid finance charges. The $521,000 price is Utah’s statewide median sale price for October 2026 (Utah Association of Realtors data).
+
+#### Send us the quote you have
+
+Upload a photo or PDF of another lender’s quote or Loan Estimate. Cover up your Social Security number and any account numbers first. We only need the loan details, rate and fees.
+
+What happens next
+1. A Summit advisor reads your quote and notes anything that’s missing.
+2. We call or text you to confirm the loan, price and down payment.
+3. We show you our numbers on the same loan, side by side, so you can decide.
+
+- Choose a photo or PDF, or drag it here. JPG, PNG, HEIC, WebP or PDF, up to 10 MB.
+- Your name
+- Phone number
+- I’m asking Summit Home Loans to review this quote and contact me about it. I’ve covered my Social Security and account numbers.
+- Send my quote for review
+
+After submit (preview): **Uploads aren’t switched on yet.** Nothing was sent, and your file stays on this page only. Please call us at 801-855-8535 and we’ll tell you how to share your quote securely.
+
+Preview: this form doesn’t send files or contact details anywhere yet.
 
 ### What our clients say about working with us
 
-- [Read all reviews on Google](https://www.google.com/maps/place/Summit%2BHome%2BLoans/@41.0407314,-111.9444552,15z/data=!4m2!3m1!1s0x0%3A0x213f3d40e74405a1?place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE)
-Google review preview
-First home
-Space for the full written review, with the reviewer’s name and date.
-Buying and selling
-A longer review will stay readable without squeezing it into a single line.
-Refinancing
-Visitors can move through reviews at their own pace or open Google to read more.
-- ‹
-- ›
+Our clients leave their reviews on Google, in their own words. Read what they say about buying their first home, moving up, refinancing and working with our team.
+- [Read our reviews on Google](https://www.google.com/maps/place/Summit%2BHome%2BLoans/@41.0407314,-111.9444552,15z/data=!4m2!3m1!1s0x0%3A0x213f3d40e74405a1?place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE)
+- [More about our reviews](/reviews/)
 
-### What are you working on?
+Placeholder card until the HighLevel reviews widget is approved and mounted in `#highlevel-reviews-widget`:
 
-Choose a situation to see what to do next.
-- [How much do I need to buy my first home?Find out what you’ll need for a down payment and closing costs before you start looking.See how much I’d need](/first-time-buyers/)
+Real reviews from Summit clients will appear here, straight from Google.
+We don’t rewrite, trim or pick out quotes. Until the live feed is connected, you can read every review on our Google profile.
+- Open Summit’s Google reviews
 
-#### How much do I need to buy my first home?
+### How do I…?
 
-Find out what you’ll need for a down payment and closing costs before you start looking.
-- [Can I buy before I sell?See what happens if you sell first, make an offer that depends on your home selling, or buy first.Compare the three ways to move](/buy-before-you-sell/)
-
-#### Can I buy before I sell?
-
-See what happens if you sell first, make an offer that depends on your home selling, or buy first.
-- [Can I use my VA loan benefit?Check where to start](/va-home-loans/)
-- [Would a reverse mortgage help?See how it works](/reverse-mortgage/)
-- [Do the numbers work on this rental?See what’s left after expenses](/invest/)
+Pick the question closest to yours. Each one opens a page with the numbers to check and what to do next.
+- […figure out how much I need to buy my first home?](/first-time-buyers/) See what you’d need for a down payment and closing costs before you start looking. *See how much I’d need*
+- […decide if I can buy before I sell?](/buy-before-you-sell/) Compare selling first, making an offer that depends on your sale, and buying first. *Compare the three ways to move*
+- […use my VA loan benefit?](/va-home-loans/) *Check where to start*
+- […tell whether a reverse mortgage would help?](/reverse-mortgage/) *See how it works*
+- […know whether the numbers work on a rental?](/invest/) *See what’s left after expenses*
+- […know whether the quote I have is a good one?](#second-opinion) *Get a second opinion*
+- […get ready if I’m not buying yet?](/home-plan/) *Build my Home Plan*
 
 ### Not ready to buy yet?
 
-Use the Summit Plan to see what would change in your budget after you buy, how much you’d need to save, and what you can do now to get ready. No email needed.
-- [Build my Summit Plan](/home-plan/)
+Use the Home Plan to see what would change in your budget after you buy, how much you’d need to save, and when you could move. It stays on your device and needs no email.
+- [Build my Home Plan](/home-plan/)
 - [Explore buyer resources](/buyer-resources/)
 
 ### Get the home without the hassle.
 
 We’ll tell you what we need, what’s done, and what happens next. You shouldn’t have to chase an update after you send your paperwork.
-- Get pre-approvedTell us what you’re looking for and what you’re comfortable paying each month. We’ll review your finances and, if you qualify, get you a letter for when you’re ready to make an offer.
 
-#### Get pre-approved
-
-- Get clear to closeOnce your offer is accepted, we’ll coordinate the appraisal and final loan review. We’ll keep you posted and tell you what we still need from you.
-
-#### Get clear to close
-
-- Move in!Sign your closing documents, get the keys, and make it yours.
-
-#### Move in!
+1. **Set your budget.** Work out a monthly payment you’re comfortable with and the cash you’ll need at closing. We’ll show you what changes with a different loan or down payment.
+2. **Get preapproved.** Tell us what you’re looking for. We’ll review your finances and, if you qualify, get you a preapproval letter for when you’re ready to make an offer.
+3. **Get clear to close.** Once your offer is accepted, we’ll coordinate the appraisal and final loan review. We’ll keep you posted and tell you what we still need from you.
+4. **Move in!** Sign your closing documents, get the keys, and make it yours.
 
 - [Call to get started](tel:+18018558535)
+- [See each step in the buying guide](/home-buying-guide/#steps)
 
-### What if your home takes longer to sell?
+### Buying before you sell
 
-If you buy before you sell, you could be paying two mortgages for a while. See how much each extra month could cost.
+Moving up while you still own your current home? Here’s what people ask us most.
+
+#### What if my home takes longer to sell?
+
+If you buy first, you could pay for both homes until the sale closes: two mortgage payments, plus taxes, insurance and utilities on the home you’re selling. At $1,800 a month for your current home, one extra month is $1,800, two are $3,600 and three are $5,400, on top of the new payment. Decide ahead of time how many months you could carry.
 - [See what two payments would cost](/buy-before-you-sell/#overlap)
-Example uses the current payment only. Add the new payment to see total monthly housing costs.
+
+#### What costs should I plan for if I buy before I sell?
+
+Plan for a down payment without money from the sale, closing costs on the new home, both mortgage payments, utilities and insurance on two homes, and getting the old home ready to list. A bridge loan or a home equity line can help, but it has its own costs.
+- [Read the costs to plan for](/learn/buying-before-you-sell/)
+
+#### Could I keep my current home as a rental instead?
+
+Maybe. Compare the rent you could charge with the mortgage, taxes, insurance, repairs and vacancy. Lenders may count only part of the expected rent, and you’d still need cash for the new home without the sale.
+- [Read about keeping your home as a rental](/learn/keeping-your-home-as-a-rental/)
+
+#### Should I sell first, make a contingent offer or buy first?
+
+It depends on the cash you have now, how quickly homes are selling near you and how much risk you can carry. Put your numbers into the comparison to see what each choice would take at closing.
+- [Compare the three ways to move](/buy-before-you-sell/)
 
 ### Expert Results
 
@@ -146,44 +190,44 @@ Prefer to watch first? Start with a video, then use a Summit guide or calculator
 #### Buying your first home
 
 How much do you need up front, and what happens after your offer is accepted? We’ll help you compare financing options, work out what fits each month, and know what to expect before you start making offers.
-- Watch video: Buying your first home
+- Play video (thumbnail image, loads YouTube on click): Buying your first home
 - [Watch on YouTube: Buying your first home](https://www.youtube.com/watch?v=oE6EZjXnpC0)
 - [First-time buyer guide](/first-time-buyers/)
 
 #### Buying your next home
 
 Sell first, buy first, or keep your current place as a rental? We’ll look at what each option would take at closing, what two payments could cost, and how to time the move.
-- Watch video: Buying your next home
+- Play video (thumbnail image, loads YouTube on click): Buying your next home
 - [Watch on YouTube: Buying your next home](https://www.youtube.com/watch?v=LazpwcMRf-g)
 - [Compare ways to buy and sell](/buy-before-you-sell/)
 
 #### Reverse mortgages
 
 Want to stay in your home but need more room in your budget? We’ll walk through how a reverse mortgage works, what you’d still be responsible for, and alternatives worth considering.
-- Watch video: Reverse mortgages
+- Play video (thumbnail image, loads YouTube on click): Reverse mortgages
 - [Watch on YouTube: Reverse mortgages](https://www.youtube.com/watch?v=cqJ0Oyzvpck)
 - [Explore reverse mortgages](/reverse-mortgage/)
 
 #### Financing an investment property
 
 Buying a long-term rental and financing a renovation are different problems. We’ll look at how you plan to use the property, how the numbers work, and which financing options fit.
-- Watch video: Financing an investment property
+- Play video (thumbnail image, loads YouTube on click): Financing an investment property
 - [Watch on YouTube: Financing an investment property](https://www.youtube.com/watch?v=Yb49CEBHqXQ)
 - [Explore investor financing](/invest/)
 
 #### Refinancing
 
 A lower rate doesn’t always make a refinance worthwhile. We’ll compare closing costs, the new payment, and how long it could take to break even so you can decide whether to move ahead or leave your loan alone.
-- Watch video: Refinancing
+- Play video (thumbnail image, loads YouTube on click): Refinancing
 - [Watch on YouTube: Refinancing](https://www.youtube.com/watch?v=b23QkxpDbLc)
 - [See when refinancing may make sense](/refinance/)
 
 #### How credit affects your mortgage
 
 If you’re not ready to buy yet, find out what lenders look at and what you can work on now. We’ll explain what your credit means for your loan options.
-- Watch video: How credit affects your mortgage
+- Play video (thumbnail image, loads YouTube on click): How credit affects your mortgage
 - [Watch on YouTube: How credit affects your mortgage](https://www.youtube.com/watch?v=KB-8IGfKDCk)
-- [Start a Summit Plan](/home-plan/)
+- [Start a Home Plan](/home-plan/)
 
 ### Mortgage loan options
 

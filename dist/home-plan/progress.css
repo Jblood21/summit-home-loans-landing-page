@@ -31,3 +31,20 @@
 @media(max-width:720px){.home-plan .plan-progress-panel{grid-template-columns:1fr}}
 @media(max-width:360px){.home-plan .plan-progress-steps{grid-template-columns:1fr;gap:.5rem}}
 @media print{.home-plan .plan-progress-section,.home-plan .plan-timing-review,.home-plan .plan-confirm-timing{display:none!important}}
+.home-plan .plan-how{margin:.2rem 0 .9rem;padding-left:1.25rem;max-width:44rem}
+.home-plan .plan-how li{margin:.28rem 0}
+.home-plan .plan-privacy{font-size:.95rem;color:#48535c;max-width:44rem}
+.home-plan .plan-progress-panel h3{margin-top:0}
+.home-plan .plan-timing-hint{font-size:.92rem;color:#5b6267}
+.home-plan .plan-timing-hint[hidden]{display:none}
+.home-plan .plan-handoff{padding-block:clamp(1.9rem,4.5vw,3.6rem);background:#fff;border-top:1px solid #ded8d0}
+.home-plan .plan-handoff h2{margin:0 0 .45em;line-height:1.08;font-size:clamp(1.85rem,3.45vw,2.85rem)}
+.home-plan .plan-handoff p{max-width:65ch;color:#4d5962}
+.home-plan .plan-handoff-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0;padding:0;list-style:none;counter-reset:handoff}
+.home-plan .plan-handoff-steps li{counter-increment:handoff;padding:1rem;border:1px solid #ddd6cb;border-top:3px solid #355b7b;border-radius:4px;background:#fcfaf7;display:flex;flex-direction:column;gap:.45rem;align-items:flex-start}
+.home-plan .plan-handoff-steps li::before{content:counter(handoff);font:500 1.5rem/1 var(--display,Georgia,serif);color:#866649}
+.home-plan .plan-handoff-steps a,.home-plan .plan-handoff-steps button{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.home-plan .plan-handoff-steps button{border:1px solid #9caaaf;padding:.38rem .75rem;border-radius:4px;background:#fff;color:#193b45;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:760px){.home-plan .plan-handoff-steps{grid-template-columns:1fr}}
+@media print{.home-plan .plan-handoff,.home-plan .plan-how,.home-plan .plan-privacy{display:none!important}}
+.home-plan .plan-hero .budget-hero-actions a:not(.plan-button){color:#183146;font-weight:650;text-underline-offset:.22em;min-height:44px;display:inline-flex;align-items:center}

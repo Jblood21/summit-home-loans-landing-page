@@ -68,3 +68,11 @@ Today: sample numbers on the site; a separate loopback-only pricing service with
 - Watch call and booking volume against the previous month.
 - Collect team feedback; route fixes through the improvement agents.
 - After two weeks: raise HSTS max-age, review analytics against the privacy policy.
+
+## Confirmed by Alan (2026-12-07)
+
+- Summit Home Loans offers Utah Housing loans.
+- City pages use county property tax rates only; city-level rates are not needed.
+- Agents and borrowers currently sign in to ARIVE with their own logins.
+- Rights to the site's images are valid. Current photos are placeholders (AI-generated office images stand in until real photos are shot); no photo credits are shown.
+- The Stewart Utah title rate manual (eff. 2023-04-10) is current, and the seller customarily pays the owner's title policy in Utah.

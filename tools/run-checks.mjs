@@ -10,6 +10,7 @@ const steps=[
   ['Quote report, SEO, Realtor tools',[node,'--test','tools/tests/']],
   ['Rate service',[node,'--test','rate-service/test/']],
   ['Admin site',[node,'--test','admin/test/']],
+  ['Portal',[node,'--test','portal/test/']],
 ];
 let failed=0;
 for(const [name,[cmd,...args]] of steps){

@@ -339,4 +339,7 @@ export function initAppraisalPrep() {
   return {read,write};
 }
 
-if(typeof document!=='undefined')initAppraisalPrep();
+// Optional hook for the Summit agent portal's "Save to my account" panel, which imports this live binding to
+// read and fill the form. On the public site nothing uses it and nothing is sent anywhere.
+export let appraisalPrepApi=null;
+if(typeof document!=='undefined')appraisalPrepApi=initAppraisalPrep();

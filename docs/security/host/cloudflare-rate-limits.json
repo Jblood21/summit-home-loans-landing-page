@@ -1,0 +1,32 @@
+{
+  "rules": [
+    {
+      "description": "Rate limit: form endpoints, 5 posts per minute per IP, then block 10 minutes",
+      "expression": "starts_with(http.request.uri.path, \"/api/\") and http.request.method eq \"POST\"",
+      "action": "block",
+      "ratelimit": {
+        "characteristics": [
+          "cf.colo.id",
+          "ip.src"
+        ],
+        "period": 60,
+        "requests_per_period": 5,
+        "mitigation_timeout": 600
+      }
+    },
+    {
+      "description": "Rate limit: page crawling by unverified clients, 300 requests per minute per IP",
+      "expression": "http.host in {\"summithomeloans.com\" \"www.summithomeloans.com\"} and not cf.client.bot",
+      "action": "managed_challenge",
+      "ratelimit": {
+        "characteristics": [
+          "cf.colo.id",
+          "ip.src"
+        ],
+        "period": 60,
+        "requests_per_period": 300,
+        "mitigation_timeout": 600
+      }
+    }
+  ]
+}

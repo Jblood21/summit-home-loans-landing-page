@@ -1,0 +1,53 @@
+{
+  "rules": [
+    {
+      "description": "Skip: verified search and AI answer bots (Cloudflare-verified only; spoofed user agents are not verified)",
+      "expression": "cf.client.bot",
+      "action": "skip",
+      "action_parameters": {
+        "ruleset": "current",
+        "phases": [
+          "http_ratelimit"
+        ],
+        "products": [
+          "bic",
+          "uaBlock",
+          "securityLevel"
+        ]
+      },
+      "logging": {
+        "enabled": true
+      }
+    },
+    {
+      "description": "Block: scrapers and data resellers listed in robots.txt",
+      "expression": "(lower(http.user_agent) contains \"bytespider\" or lower(http.user_agent) contains \"mj12bot\" or lower(http.user_agent) contains \"dotbot\" or lower(http.user_agent) contains \"blexbot\" or lower(http.user_agent) contains \"dataforseobot\" or lower(http.user_agent) contains \"petalbot\" or lower(http.user_agent) contains \"imagesiftbot\" or lower(http.user_agent) contains \"diffbot\" or lower(http.user_agent) contains \"timpibot\" or lower(http.user_agent) contains \"omgili\" or lower(http.user_agent) contains \"omgilibot\" or lower(http.user_agent) contains \"magpie-crawler\" or lower(http.user_agent) contains \"seekportbot\" or lower(http.user_agent) contains \"scrapy\")",
+      "action": "block"
+    },
+    {
+      "description": "Block: requests that claim to be a search engine but are not verified by Cloudflare",
+      "expression": "(lower(http.user_agent) contains \"googlebot\" or lower(http.user_agent) contains \"bingbot\" or lower(http.user_agent) contains \"applebot\" or lower(http.user_agent) contains \"duckduckbot\") and not cf.client.bot",
+      "action": "block"
+    },
+    {
+      "description": "Block: scans for software this static site does not run",
+      "expression": "(starts_with(lower(http.request.uri.path), \"/wp-admin\") or starts_with(lower(http.request.uri.path), \"/wp-login.php\") or starts_with(lower(http.request.uri.path), \"/xmlrpc.php\") or starts_with(lower(http.request.uri.path), \"/.env\") or starts_with(lower(http.request.uri.path), \"/.git\") or starts_with(lower(http.request.uri.path), \"/phpmyadmin\") or starts_with(lower(http.request.uri.path), \"/vendor/phpunit\") or starts_with(lower(http.request.uri.path), \"/cgi-bin\") or starts_with(lower(http.request.uri.path), \"/server-status\"))",
+      "action": "block"
+    },
+    {
+      "description": "Block: anything but GET/HEAD outside /api/",
+      "expression": "not http.request.method in {\"GET\" \"HEAD\"} and not starts_with(http.request.uri.path, \"/api/\")",
+      "action": "block"
+    },
+    {
+      "description": "Block: form posts that do not come from a Summit page",
+      "expression": "starts_with(http.request.uri.path, \"/api/\") and http.request.method eq \"POST\" and not any(http.request.headers[\"origin\"][*] in {\"https://summithomeloans.com\" \"https://www.summithomeloans.com\"})",
+      "action": "block"
+    },
+    {
+      "description": "Block: empty or scripting-library user agents on form endpoints",
+      "expression": "starts_with(http.request.uri.path, \"/api/\") and (http.user_agent eq \"\" or lower(http.user_agent) contains \"curl\" or lower(http.user_agent) contains \"python-requests\" or lower(http.user_agent) contains \"go-http-client\" or lower(http.user_agent) contains \"wget\")",
+      "action": "block"
+    }
+  ]
+}

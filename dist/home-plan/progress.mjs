@@ -34,6 +34,18 @@ export function cleanSnapshot(data) {
   return {version:1,budget,cash,raises,done:{budget:valueOf(data.done,'budget')===true,cash:ready,timing:ready && valueOf(data.done,'timing')===true}};
 }
 
+// Saved copies may carry a savedAt timestamp beside the version 1 fields.
+// cleanSnapshot ignores it, so older saves without it still load.
+export function savedAtOf(raw) {
+  if(typeof raw!=='string'||raw.length>MAX_SAVED_CHARS)return null;
+  try{
+    const value=JSON.parse(raw)?.savedAt;
+    if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(value))return null;
+    const date=new Date(value);
+    return Number.isNaN(date.getTime())?null:date;
+  }catch{return null;}
+}
+
 export function parseSnapshot(raw) {
   if(typeof raw!=='string'||raw.length>MAX_SAVED_CHARS)return null;
   try{return cleanSnapshot(JSON.parse(raw));}catch{return null;}
@@ -59,6 +71,8 @@ export function initProgress() {
     const timingAvailable=cashDone && Boolean(ready.textContent.trim()) && (formField(cash,'path')?.value!=='move' || visible(move));
     if(!timingAvailable && confirm.checked)confirm.checked=false;
     confirm.disabled=!timingAvailable;
+    const hint=$('plan-timing-hint');
+    if(hint)hint.hidden=timingAvailable;
     current={budget:budgetDone,cash:cashDone,timing:timingAvailable && confirm.checked};
     const count=Object.values(current).filter(Boolean).length;
     progress.value=count;
@@ -99,6 +113,20 @@ export function initProgress() {
     const saved=hasSave();
     resume.disabled=!saved;
     remove.disabled=!saved;
+    if(!saved)disarmDelete();
+  }
+  let deleteArmed=null;
+  const deleteLabel=remove.textContent;
+  function disarmDelete(){
+    if(deleteArmed){clearTimeout(deleteArmed);deleteArmed=null;}
+    remove.textContent=deleteLabel;
+  }
+  function savedLine(){
+    let raw=null;
+    try{raw=storage?storage.getItem(STORE_KEY):null;}catch{raw=null;}
+    if(raw===null)return '';
+    const when=savedAtOf(raw);
+    return when?'You have a plan saved on this device from '+when.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})+'. Choose Resume saved plan to load it.':'You have a plan saved on this device. Choose Resume saved plan to load it.';
   }
 
   save.addEventListener('click',()=>{
@@ -109,7 +137,7 @@ export function initProgress() {
     });
     try{
       if(!storage)throw Error('Storage unavailable');
-      storage.setItem(STORE_KEY,JSON.stringify(snapshot));
+      storage.setItem(STORE_KEY,JSON.stringify({...snapshot,savedAt:new Date().toISOString()}));
       say('Saved on this device. Saving again replaces this copy.');
     }catch{say('Your browser couldn’t save this plan. Your numbers are still on this page.');}
     refreshActions();
@@ -171,6 +199,13 @@ export function initProgress() {
   });
 
   remove.addEventListener('click',()=>{
+    if(!deleteArmed){
+      remove.textContent='Tap again to delete';
+      say('This removes the saved copy from this device. The numbers on this page stay.');
+      deleteArmed=setTimeout(disarmDelete,6000);
+      return;
+    }
+    disarmDelete();
     try{
       if(!storage)throw Error('Storage unavailable');
       storage.removeItem(STORE_KEY);
@@ -182,6 +217,13 @@ export function initProgress() {
   window.addEventListener('storage',e=>{if(e.key===STORE_KEY||e.key===null)refreshActions();});
 
   refreshActions();
+  if(!storage){
+    save.disabled=true;
+    say('This browser isn’t letting the page save. You can still use the plan and print it.');
+  }else{
+    const line=savedLine();
+    if(line)say(line);
+  }
   sync();
   return {sync};
 }

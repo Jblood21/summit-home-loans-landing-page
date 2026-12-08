@@ -13,7 +13,7 @@ Give them a place to start on cash, payments and timing. If an offer or financin
 
 ### Sign in and tools
 
-- [Realtor sign-in](/realtors/sign-in/): Open your Summit loan files in ARIVE or the LoanBaseCamp agent tools.
+- [Realtor sign-in](/realtors/sign-in/): How agent sign-in works: your Summit agent account for saved tool work, and the ARIVE agent portal for your buyers’ loan status. They’re separate sign-ins.
 - [Appraisal prep tool](/realtors/appraisal-prep/): List upgrades and comparable sales, then print a packet for the appraiser. No sign-in.
 
 ### Send the page that answers their question

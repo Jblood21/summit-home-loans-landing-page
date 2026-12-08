@@ -21,3 +21,7 @@
 .summit-quote-review .qr-self p{margin:0;color:var(--qr-muted)}
 @media (max-width:740px){.summit-quote-review .qr-hero-grid,.summit-quote-review .qr-path-grid{grid-template-columns:1fr}.summit-quote-review .qr-photo{width:min(100%,35rem)}}
 @media (max-width:425px){.summit-quote-review .qr-card .whole-action{width:100%;justify-content:center}.summit-quote-review h1{font-size:clamp(2.6rem,11.1vw,3.6rem)}}
+.summit-quote-review .qr-self .lead-slot{flex-basis:100%}
+.summit-quote-review .qr-request{padding-block:clamp(1.8rem,4.75vw,4rem);background:#fff;border-top:1px solid var(--qr-rule)}
+.summit-quote-review .qr-request h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.07;margin:0 0 .4em}
+.summit-quote-review .qr-request .layout>p{color:var(--qr-muted);max-width:56ch;margin:0}

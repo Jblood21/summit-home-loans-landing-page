@@ -3,14 +3,26 @@
 // - removes noindex only from pages the route manifest puts in the production sitemap; the rest keep it
 // - writes robots.txt, sitemap.xml (lastmod from the page's own date, else its last commit), _headers
 //   and a draft _redirects
-// Usage: node tools/build-production.mjs [outDir]
+// - writes the security and crawler files from tools/security/site-policy.mjs: _headers (CSP with
+//   frame-ancestors, HSTS, COOP/CORP, Permissions-Policy), robots.txt, ai.txt and /.well-known/security.txt
+// Usage: node tools/build-production.mjs [outDir] [--hsts=launch|full|preload]
+//   --hsts  launch (default, 1 day) for the first two weeks, then full (1 year). preload only with Alan's approval.
+// Turnstile: the CSP allows challenges.cloudflare.com only when dist/lead-config.mjs has a TURNSTILE_SITE_KEY.
+// No third-party script is added to any page by this build.
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import { execFileSync } from 'child_process';
 import { HISTORY, ORIGIN } from './seo/site-seo.mjs';
+import { headersFile, robotsTxt, aiTxt, securityTxt, TURNSTILE_ORIGIN } from './security/site-policy.mjs';
 
+const args = process.argv.slice(2);
+const flag = (name) => (args.find((a) => a.startsWith('--' + name + '=')) || '').split('=')[1];
 const src = path.resolve('dist');
-const out = path.resolve(process.argv[2] || 'build/production');
+const out = path.resolve(args.find((a) => !a.startsWith('--')) || 'build/production');
+const hsts = flag('hsts') || 'launch';
+let turnstile = false;
+try { turnstile = !!(await import(pathToFileURL(path.join(src, 'lead-config.mjs')).href)).TURNSTILE_SITE_KEY; } catch { turnstile = false; }
 const today = new Date().toISOString().slice(0, 10);
 
 const manifest = fs.readFileSync('docs/handoff/route-manifest.csv', 'utf8').replace(/^﻿/, '').split(/\r?\n/).slice(1);
@@ -54,27 +66,31 @@ const lastmod = (r) => {
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   keep.map((r) => `  <url><loc>${ORIGIN}${r}</loc><lastmod>${lastmod(r)}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
-fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+// ---- Security and crawler files (policy: tools/security/site-policy.mjs) ----
+fs.writeFileSync(path.join(out, 'robots.txt'), robotsTxt());
+fs.writeFileSync(path.join(out, 'ai.txt'), aiTxt());
+fs.mkdirSync(path.join(out, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(out, '.well-known', 'security.txt'), securityTxt());
+// Static-host headers (Netlify / Cloudflare Pages format). Browsers enforce these and each page's meta CSP.
+fs.writeFileSync(path.join(out, '_headers'), headersFile({ hsts, turnstile }));
 
-// Static-host headers (Netlify / Cloudflare Pages format). The page-level CSP meta tags stay as a fallback.
-fs.writeFileSync(path.join(out, '_headers'), `/*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  X-Frame-Options: DENY
-
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-/images/*
-  Cache-Control: public, max-age=2592000
-/*.css
-  Cache-Control: public, max-age=86400
-/*.mjs
-  Cache-Control: public, max-age=86400
-/llms.txt
-  Content-Type: text/plain; charset=utf-8
-`);
+// With a Turnstile site key set, pages with a form also need the widget's origin in their own meta CSP.
+if (turnstile) {
+  const allow = (csp, directive, source) => {
+    const parts = csp.split(';').map((p) => p.trim()).filter(Boolean);
+    const i = parts.findIndex((p) => p.split(' ')[0] === directive);
+    if (i < 0) parts.push(directive + ' ' + source);
+    else if (!parts[i].split(' ').includes(source)) parts[i] += ' ' + source;
+    return parts.join('; ');
+  };
+  for (const r of routes) {
+    const f = path.join(out, r, 'index.html');
+    const h = fs.readFileSync(f, 'utf8');
+    if (!/<form[\s>]/.test(h)) continue;
+    fs.writeFileSync(f, h.replace(/(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")/, (m, a, csp, b) =>
+      a + allow(allow(csp, 'script-src', TURNSTILE_ORIGIN), 'frame-src', TURNSTILE_ORIGIN) + b));
+  }
+}
 
 // Draft redirects: old-site paths must be mapped from a crawl of the live site before launch.
 fs.writeFileSync(path.join(out, '_redirects'), `# DRAFT. Build the full old-to-new 301 map from a crawl of the live site before launch.
@@ -82,4 +98,10 @@ fs.writeFileSync(path.join(out, '_redirects'), `# DRAFT. Build the full old-to-n
 /about-us/   /about/  301
 `);
 
-console.log(`build/production: ${routes.length} pages, ${keep.length} in sitemap`);
+// No redirect may point off-site (open redirect) or to a protocol-relative URL.
+for (const line of fs.readFileSync(path.join(out, '_redirects'), 'utf8').split('\n')) {
+  const target = line.trim().split(/\s+/)[1];
+  if (line.trim() && !line.trim().startsWith('#') && !/^\/(?!\/)/.test(target || '')) throw new Error('Off-site redirect target: ' + line);
+}
+
+console.log(`build/production: ${routes.length} pages, ${keep.length} in sitemap; HSTS ${hsts}; Turnstile CSP ${turnstile ? 'ON' : 'off'}`);

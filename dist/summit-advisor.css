@@ -27,3 +27,6 @@
 .advisor-directions{display:block;margin-top:.65rem}
 @media(max-width:700px){.advisor-intro-grid,.advisor-detail-grid{grid-template-columns:1fr}.advisor-bio{grid-row:1}}
 .advisor-booking-hint{font-size:.875rem;color:#48535c}
+
+.advisor-player .advisor-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.advisor-player .advisor-play{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(11,36,58,.55))}

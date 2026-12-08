@@ -1,3 +1,4 @@
+@import url("/summit-textures.css");
 /* Summit — shared editorial type and materials. Load last, after page styles. */
 @font-face {
   font-family:"Summit Manrope";

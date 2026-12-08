@@ -1,4 +1,4 @@
-# Summit Plan | Summit Home Loans
+# Home Plan | Summit Home Loans
 
 Route: `/home-plan/`
 Filed under: Main site. In proposed production sitemap: yes.
@@ -6,11 +6,16 @@ Filed under: Main site. In proposed production sitemap: yes.
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling.
 
 
-## Summit Plan
+## Home Plan
 
 See what changes in your monthly budget after you buy. Then check how much cash you’ll need, when you could move, or how long you could carry two homes.
-- Compare my monthly budget
-- Check my savings and timing
+1. **Compare your monthly budget.** Today’s costs next to life after you buy.
+2. **Plan your cash to close.** Down payment, closing costs and when savings get you there.
+3. **Check your timing.** When you could buy, and what happens if you’re selling too.
+
+No account or email. Your numbers stay in this browser unless you print them or bring them to us.
+- Start with my monthly budget
+- Skip to cash and timing
 
 ### Your Home Plan
 
@@ -18,7 +23,11 @@ See what changes in your monthly budget after you buy. Then check how much cash 
 - Monthly budgetTo do
 - Cash to closeTo do
 - Purchase timingTo do
-Pick up where you left off in this browser. Only save on a device you trust.
+#### Save and come back later
+
+Choose **Save on this device** to keep your numbers in this browser. Nothing is sent to Summit. Clearing your browser data, or using a private window, removes the saved copy. Only save on a device you trust.
+
+Status messages: “You have a plan saved on this device from [date]. Choose Resume saved plan to load it.” · Delete asks once more (“Tap again to delete”). · Print with nothing calculated: “There’s nothing to print yet. Compare your monthly budget or calculate your cash plan first.” · Storage blocked: “This browser isn’t letting the page save. You can still use the plan and print it.”
 - Save on this device
 - Resume saved plan
 - Delete saved plan
@@ -80,7 +89,7 @@ Enter only increases that aren’t already in the take-home pay above. Use the a
 - Remove
 - Compare my budget
 - Clear numbers
-Your budget stays on this page. Enter numbers separately in the savings and timing tool.
+Your numbers stay in this browser. After you compare, you can carry them into the cash plan below.
 
 #### Your budget comparison
 
@@ -159,4 +168,14 @@ Planning estimates, not a loan quote or approval.
 
 Check the savings date in your cash plan against the month you want to buy. If you already own a home, compare the options for selling before or after you buy.
 - I’ve reviewed when I could buy
+Finish the cash plan first. If you’re selling a home too, choose “Buying and selling” so you can compare the options. (Shown until the timing check is available.)
 - Back to my progress
+
+### Ready to talk it through?
+
+Your plan isn’t sent to Summit automatically. When you want a second set of eyes, bring it to us one of these ways:
+1. **Print it or save it as a PDF.** Print my plan
+2. **Call us.** Have the plan open and we’ll go over the budget, cash and timing with you. [801-855-8535](tel:+18018558535)
+3. **Ask what a preapproval would confirm.** We’ll tell you which numbers we’d verify and what we’d need from you. [Ask a question](/get-started/#question)
+
+The Home Plan is a planning estimate, not a loan quote, approval or rate lock.

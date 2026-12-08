@@ -18,9 +18,9 @@ See the numbers for yourself before you decide what to do. No form to fill out t
 #### Get ready to buy
 
 Set your budget, plan what you’ll save and see what to check before making an offer.
-- [Summit PlanSee what to save for your next home and what buying before you sell could cost.Build my Summit Plan](/home-plan/)
+- [Home PlanSee what to save for your next home and what buying before you sell could cost.Build my Home Plan](/home-plan/)
 
-#### Summit Plan
+#### Home Plan
 
 See what to save for your next home and what buying before you sell could cost.
 - [Monthly payment and cash to closeSet the home price, down payment and estimated expenses.Example for a $500,000 home$3,344 estimated monthly$60,000 estimated cash to closeOpen payment calculator](/#estimate)
