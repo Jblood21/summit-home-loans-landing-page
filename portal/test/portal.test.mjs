@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import http from 'node:http';
-import {createPortal,parseMultipart} from '../server.mjs';
+import {createPortal,parseMultipart,parseTrustProxy,clientIp} from '../server.mjs';
 import {hashPassword,verifyPassword,keyring,seal,open,detectType,typeForName,base32Decode,base32Encode,totp,totpAt,verifyTotp} from '../lib/security.mjs';
 
 // Synthetic fixtures only: made-up people, example.com addresses, generated keys.
@@ -41,7 +41,8 @@ async function start(t,opts={}){
         if(r.status===200){const s=await api('/api/session');csrf=s.data.csrf||'';}
         return r;
       },
-      setCsrf(v){csrf=v;},get cookie(){return cookie;}};
+      async refresh(){const s=await api('/api/session');csrf=s.data.csrf||'';return s;},
+      setCsrf(v){csrf=v;},setCookie(v){cookie=v;},get cookie(){return cookie;},get csrf(){return csrf;}};
   };
   return {dir,clock,origin,p,client,server};
 }
@@ -52,7 +53,8 @@ async function staffClient(env){
   const setup=await c.api('/api/totp/setup',{method:'POST',body:{}});
   assert.equal(setup.status,200);
   const code=totp(base32Decode(setup.data.secret),env.clock.t);
-  assert.equal((await c.api('/api/totp/confirm',{method:'POST',body:{code}})).status,200);
+  assert.equal((await c.api('/api/totp/confirm',{method:'POST',body:{code,current:PW_S}})).status,200);
+  await c.refresh(); // the session id and CSRF token change after two-step setup
   return {c,secret:setup.data.secret};
 }
 function uploadForm(fields,file,name){
@@ -89,19 +91,109 @@ test('TOTP matches the RFC 6238 test vector and rejects reuse',()=>{
   assert.equal(verifyTotp(secret,'12345',t),-1);
 });
 
-test('locks an account after five wrong passwords, and staff can unlock it',async t=>{
-  const env=await start(t);
+test('wrong passwords slow an account down (1, 2, 4 … 60 s) instead of locking out the real user',async t=>{
+  const env=await start(t,{loginsPerWindow:1000});
   await env.p.createUser({email:'agent-a@example.com',name:'Agent A',password:PW_A,mustChange:false});
   const c=env.client();
-  for(let i=0;i<5;i++) assert.equal((await c.login('agent-a@example.com','wrong password '+i)).status,401);
-  const locked=await c.login('agent-a@example.com',PW_A);
-  assert.equal(locked.status,401,'right password is refused while locked');
-  assert.match(locked.data.error,/locked for 15 minutes/);
-  env.clock.t+=16*60_000;
-  assert.equal((await c.login('agent-a@example.com',PW_A)).status,200,'lock expires');
-  const audit=env.p.readAudit();
-  assert.ok(audit.some(e=>e.action==='login.locked'));
+  for(let i=0;i<3;i++) assert.equal((await c.login('agent-a@example.com','wrong password '+i)).status,401,'three free tries');
+  const slowed=await c.login('agent-a@example.com',PW_A);
+  assert.equal(slowed.status,429,'even the right password waits out the delay');
+  assert.equal(slowed.data.retryAfter,1);assert.equal(slowed.res.headers.get('retry-after'),'1');
+  env.clock.t+=1000;
+  assert.equal((await c.login('agent-a@example.com','wrong password 3')).status,401);
+  assert.equal((await c.login('agent-a@example.com',PW_A)).data.retryAfter,2,'delay doubles');
+  // Keep failing: the delay caps at 60 seconds, and the account never hard-locks below the high threshold.
+  for(let i=0;i<10;i++){env.clock.t+=60_000;assert.equal((await c.login('agent-a@example.com','wrong '+i)).status,401);}
+  assert.equal((await c.login('agent-a@example.com',PW_A)).data.retryAfter,60,'capped at 60 s');
+  env.clock.t+=60_000;
+  assert.equal((await c.login('agent-a@example.com',PW_A)).status,200,'the real user gets in after waiting');
+  assert.equal((await env.client().login('agent-a@example.com','wrong again')).status,401,'success resets the count');
+  assert.ok(!env.p.readAudit().some(e=>e.action==='login.locked'));
   assert.ok(env.p.verifyAuditChain());
+});
+
+test('unknown emails get the same throttle replies as real accounts',async t=>{
+  const env=await start(t,{loginsPerWindow:1000});
+  await env.p.createUser({email:'agent-a@example.com',name:'Agent A',password:PW_A,mustChange:false});
+  const run=async email=>{
+    const c=env.client(), out=[];
+    for(let i=0;i<5;i++){const r=await c.login(email,'wrong password '+i);out.push([r.status,r.data.error,r.data.retryAfter??null]);}
+    return out;
+  };
+  const known=await run('agent-a@example.com'), unknown=await run('nobody@example.com');
+  assert.deepEqual(unknown,known);
+  assert.deepEqual(known.map(x=>x[0]),[401,401,401,429,429]);
+});
+
+test('after many wrong tries the account pauses for an hour, staff are told in the audit log, and staff can unlock it',async t=>{
+  const env=await start(t,{loginsPerWindow:1000,hardLockAfter:8});
+  const {c:staff}=await staffClient(env);
+  await env.p.createUser({email:'agent-a@example.com',name:'Agent A',password:PW_A,mustChange:false});
+  const c=env.client();
+  for(let i=0;i<8;i++){env.clock.t+=60_000;assert.equal((await c.login('agent-a@example.com','wrong password '+i)).status,401);}
+  env.clock.t+=5*60_000;
+  const paused=await c.login('agent-a@example.com',PW_A);
+  assert.equal(paused.status,429);assert.match(paused.data.error,/paused/);
+  const entry=env.p.readAudit().find(e=>e.action==='login.locked');
+  assert.ok(entry,'staff notice in the audit log');assert.match(entry.detail,/Staff:/);assert.ok(entry.target);
+  const acct=(await staff.api('/api/staff/accounts')).data.accounts.find(a=>a.email==='agent-a@example.com');
+  assert.equal(acct.locked,true,'shown as locked on the staff page');
+  assert.equal((await staff.api('/api/staff/accounts/'+acct.id+'/unlock',{method:'POST',body:{}})).status,200);
+  assert.equal((await c.login('agent-a@example.com',PW_A)).status,200,'unlock clears the pause and the delay');
+  // Without staff, the pause ends by itself after an hour.
+  for(let i=0;i<8;i++){env.clock.t+=60_000;await c.login('agent-a@example.com','wrong password '+i);}
+  env.clock.t+=59*60_000;
+  assert.equal((await c.login('agent-a@example.com',PW_A)).status,429);
+  env.clock.t+=2*60_000;
+  assert.equal((await c.login('agent-a@example.com',PW_A)).status,200);
+});
+
+test('sign-in attempts are also limited per client IP',async t=>{
+  const env=await start(t);
+  const c=env.client();
+  for(let i=0;i<20;i++) await c.login('user'+i+'@example.com','wrong password');
+  const r=await c.login('another@example.com','wrong password');
+  assert.equal(r.status,429);assert.match(r.data.error,/this connection/);
+});
+
+test('forwarding headers are ignored unless PORTAL_TRUST_PROXY is set',async t=>{
+  const env=await start(t,{uploadsPerHour:2});
+  const c=env.client();
+  const up=headers=>c.api('/api/uploads',{method:'POST',form:uploadForm(goodFields,PDF,'a.pdf'),headers});
+  assert.equal((await up({'X-Forwarded-For':'203.0.113.1'})).status,200);
+  assert.equal((await up({'CF-Connecting-IP':'203.0.113.2'})).status,200);
+  assert.equal((await up({'X-Forwarded-For':'203.0.113.3','CF-Connecting-IP':'203.0.113.3'})).status,429,'spoofed headers don’t buy a fresh limit');
+});
+
+test('behind one trusted proxy, each visitor gets their own limit from the right-most untrusted X-Forwarded-For entry',async t=>{
+  const env=await start(t,{uploadsPerHour:2,trustProxy:'1'});
+  const c=env.client();
+  const up=xff=>c.api('/api/uploads',{method:'POST',form:uploadForm(goodFields,PDF,'a.pdf'),headers:{'X-Forwarded-For':xff}});
+  assert.equal((await up('203.0.113.10')).status,200);
+  assert.equal((await up('203.0.113.10')).status,200);
+  assert.equal((await up('203.0.113.10')).status,429,'visitor A is limited');
+  assert.equal((await up('203.0.113.20')).status,200,'visitor B behind the same proxy is not');
+  assert.equal((await up('198.51.100.9, 203.0.113.10')).status,429,'a forged left-most entry is ignored');
+  const ips=env.p.readAudit().filter(e=>e.action==='upload.receive').map(e=>e.ip);
+  assert.ok(ips.includes('203.0.113.20'),'the audit log records the visitor’s IP');
+});
+
+test('client IP rules for off, hop counts and Cloudflare',()=>{
+  const req=(headers,remote='127.0.0.1')=>({headers,socket:{remoteAddress:remote}});
+  assert.equal(parseTrustProxy(''),null);assert.equal(parseTrustProxy('off'),null);
+  assert.equal(parseTrustProxy('2'),2);assert.equal(parseTrustProxy('Cloudflare'),'cloudflare');
+  assert.throws(()=>parseTrustProxy('yes'),/PORTAL_TRUST_PROXY/);
+  assert.throws(()=>createPortal({encKey:KEY,dataDir:join(tmpdir(),'summit-portal-not-created'),trustProxy:'all'}),/PORTAL_TRUST_PROXY/);
+  const xff={'x-forwarded-for':'198.51.100.1, 203.0.113.5, 10.0.0.2','cf-connecting-ip':'198.51.100.7'};
+  assert.equal(clientIp(req(xff),null),'127.0.0.1','off: socket only');
+  assert.equal(clientIp(req(xff),1),'10.0.0.2');
+  assert.equal(clientIp(req(xff),2),'203.0.113.5','two hops: skip our second proxy too');
+  assert.equal(clientIp(req({'x-forwarded-for':'203.0.113.5'}),3),'203.0.113.5','too few entries: the left-most');
+  assert.equal(clientIp(req({'x-forwarded-for':'not-an-ip'}),1),'127.0.0.1','garbage falls back to the socket');
+  assert.equal(clientIp(req({'x-forwarded-for':'203.0.113.5:4433'}),1),'203.0.113.5');
+  assert.equal(clientIp(req({'x-forwarded-for':'[2001:db8::1]:443'}),1),'2001:db8::1');
+  assert.equal(clientIp(req(xff),'cloudflare'),'198.51.100.7');
+  assert.equal(clientIp(req({}),'cloudflare'),'127.0.0.1','no CF header: socket');
 });
 
 test('sessions expire after 30 idle minutes and after 12 hours regardless',async t=>{
@@ -181,6 +273,106 @@ test('two-step sign-in is required at login once enabled',async t=>{
   assert.equal((await c.login('staff@example.com',PW_S,'000000')).status,401);
   assert.equal((await c.login('staff@example.com',PW_S,totp(base32Decode(secret),env.clock.t))).status,200);
   assert.equal((await c.api('/api/staff/uploads')).status,200);
+});
+
+async function agentWithMfa(env){
+  await env.p.createUser({email:'agent-a@example.com',name:'Agent A',password:PW_A,mustChange:false});
+  const c=env.client();
+  assert.equal((await c.login('agent-a@example.com',PW_A)).status,200);
+  const setup=await c.api('/api/totp/setup',{method:'POST',body:{}});
+  const secret=base32Decode(setup.data.secret);
+  assert.equal((await c.api('/api/totp/confirm',{method:'POST',body:{code:totp(secret,env.clock.t)}})).status,400,'turning it on needs the password');
+  assert.equal((await c.api('/api/totp/confirm',{method:'POST',body:{code:totp(secret,env.clock.t),current:PW_A}})).status,200);
+  await c.refresh();
+  return {c,secret};
+}
+
+test('a stolen session can’t replace two-step sign-in without the password and a current code',async t=>{
+  const env=await start(t);
+  const {c,secret}=await agentWithMfa(env);
+  env.clock.t+=60_000;
+  const setup=await c.api('/api/totp/setup',{method:'POST',body:{}});
+  const next=base32Decode(setup.data.secret);
+  const newCode=()=>totp(next,env.clock.t), oldCode=()=>totp(secret,env.clock.t);
+  assert.equal((await c.api('/api/totp/confirm',{method:'POST',body:{code:newCode()}})).status,400,'no password');
+  assert.equal((await c.api('/api/totp/confirm',{method:'POST',body:{code:newCode(),current:'wrong password here'}})).status,400,'wrong password');
+  const noCode=await c.api('/api/totp/confirm',{method:'POST',body:{code:newCode(),current:PW_A}});
+  assert.equal(noCode.status,400);assert.equal(noCode.data.needCode,true,'old code required');
+  assert.equal((await c.api('/api/totp/confirm',{method:'POST',body:{code:newCode(),current:PW_A,currentCode:'000000'}})).status,400,'wrong old code');
+  const oldCookie=c.cookie, oldCsrf=c.csrf;
+  const ok=await c.api('/api/totp/confirm',{method:'POST',body:{code:newCode(),current:PW_A,currentCode:oldCode()}});
+  assert.equal(ok.status,200);
+  assert.notEqual(c.cookie,oldCookie,'session id rotated');
+  const stale=env.client();stale.setCookie(oldCookie);
+  assert.equal((await stale.api('/api/session')).data.signedIn,false,'old session id no longer works');
+  assert.notEqual((await c.refresh()).data.csrf,oldCsrf,'CSRF token rotated');
+  assert.ok(env.p.readAudit().some(e=>e.action==='mfa.change'));
+  // The new authenticator is the one that works at sign-in now.
+  env.clock.t+=60_000;
+  const d=env.client();
+  assert.equal((await d.login('agent-a@example.com',PW_A,totp(secret,env.clock.t))).status,401,'old phone no longer works');
+  env.clock.t+=60_000;
+  assert.equal((await d.login('agent-a@example.com',PW_A,totp(next,env.clock.t))).status,200);
+});
+
+test('turning two-step sign-in off needs the password and a current code; staff can’t turn it off',async t=>{
+  const env=await start(t);
+  const {c,secret}=await agentWithMfa(env);
+  const other=env.client();
+  env.clock.t+=60_000;
+  assert.equal((await other.login('agent-a@example.com',PW_A,totp(secret,env.clock.t))).status,200);
+  assert.equal((await c.api('/api/totp/disable',{method:'POST',body:{current:PW_A}})).status,400,'no code');
+  assert.equal((await c.api('/api/totp/disable',{method:'POST',body:{currentCode:totp(secret,env.clock.t)}})).status,400,'no password');
+  env.clock.t+=60_000;
+  const oldCookie=c.cookie;
+  assert.equal((await c.api('/api/totp/disable',{method:'POST',body:{current:PW_A,currentCode:totp(secret,env.clock.t)}})).status,200);
+  assert.notEqual(c.cookie,oldCookie,'session id rotated');
+  const s=await c.refresh();
+  assert.equal(s.data.user.mfa,false);
+  assert.equal((await other.api('/api/session')).data.signedIn,false,'other sessions are signed out');
+  assert.ok(env.p.readAudit().some(e=>e.action==='mfa.disable'));
+  const {c:staff,secret:staffSecret}=await staffClient(env);
+  env.clock.t+=60_000;
+  assert.equal((await staff.api('/api/totp/disable',{method:'POST',body:{current:PW_S,currentCode:totp(base32Decode(staffSecret),env.clock.t)}})).status,403);
+});
+
+test('changing the password needs a current code when two-step is on, and rotates the session',async t=>{
+  const env=await start(t);
+  const {c,secret}=await agentWithMfa(env);
+  const next='violet fixture passphrase 0004';
+  env.clock.t+=60_000;
+  const noCode=await c.api('/api/password',{method:'POST',body:{current:PW_A,next}});
+  assert.equal(noCode.status,400);assert.equal(noCode.data.needCode,true);
+  assert.equal((await c.api('/api/password',{method:'POST',body:{current:'wrong password here',next,currentCode:totp(secret,env.clock.t)}})).status,400);
+  const oldCookie=c.cookie;
+  assert.equal((await c.api('/api/password',{method:'POST',body:{current:PW_A,next,currentCode:totp(secret,env.clock.t)}})).status,200);
+  assert.notEqual(c.cookie,oldCookie);
+  const stale=env.client();stale.setCookie(oldCookie);
+  assert.equal((await stale.api('/api/session')).data.signedIn,false);
+  assert.equal((await c.refresh()).data.signedIn,true);
+});
+
+test('five wrong re-entries of the password sign the session out',async t=>{
+  const env=await start(t);
+  await env.p.createUser({email:'agent-a@example.com',name:'Agent A',password:PW_A,mustChange:false});
+  const c=env.client();
+  await c.login('agent-a@example.com',PW_A);
+  for(let i=0;i<4;i++) assert.equal((await c.api('/api/password',{method:'POST',body:{current:'guess number '+i,next:'violet fixture passphrase 0004'}})).status,400);
+  assert.equal((await c.api('/api/password',{method:'POST',body:{current:'guess number 5',next:'violet fixture passphrase 0004'}})).status,401);
+  assert.equal((await c.api('/api/session')).data.signedIn,false);
+  assert.ok(env.p.readAudit().some(e=>e.action==='reauth.signout'));
+});
+
+test('signing in issues a new session id and ends the one the browser already had',async t=>{
+  const env=await start(t);
+  await env.p.createUser({email:'agent-a@example.com',name:'Agent A',password:PW_A,mustChange:false});
+  const c=env.client();
+  await c.login('agent-a@example.com',PW_A);
+  const first=c.cookie;
+  await c.login('agent-a@example.com',PW_A);
+  assert.notEqual(c.cookie,first);
+  const stale=env.client();stale.setCookie(first);
+  assert.equal((await stale.api('/api/session')).data.signedIn,false);
 });
 
 test('upload accepts real PDF/PNG/HEIC and rejects wrong types, disguised files, oversize and missing consent',async t=>{

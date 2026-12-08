@@ -16,3 +16,5 @@
 .summit-rate-assumptions-link a{font-weight:650;display:inline-flex;align-items:center;min-height:44px}
 body.summit-assumptions-standalone{margin:0;background:#fafaf9;font:1rem/1.5 system-ui,sans-serif}
 @media (max-width:680px){.assumptions-grid{grid-template-columns:1fr}}
+/* On the navy rates hero the blue link was 1.65:1. White, underlined, on dark. */
+.rates-hero .summit-rate-assumptions-link a{color:#fff;text-decoration:underline;text-decoration-thickness:1px}

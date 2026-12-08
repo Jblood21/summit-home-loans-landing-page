@@ -12,15 +12,15 @@ Start with what you could comfortably pay each month and how much cash you’ll 
 - Estimate my upfront costs
 - [Call Summit](tel:+18018558535)
 
-### A $450,000 example
+### What makes up your cash to close
 
-- Down payment at 5%
-- $22,500
+- Down payment
+- The part of the price you pay up front. How much depends on the loan and on what you choose.
 - Closing costs and prepaids
-- $9,500
-- Estimated cash to close
-- $32,000
-Example only. Add moving costs and any savings you want to keep after closing.
+- Lender, title and escrow charges, plus insurance and taxes paid ahead.
+- Credits
+- Seller, lender or assistance credits you’ve confirmed lower the total.
+Add moving costs and any savings you want to keep after closing.
 
 ### Work out what you’d bring to closing
 

@@ -51,3 +51,5 @@ Bring your latest mortgage statement, estimated home value, what you want to cha
 - [Prepare for a rate quote](/#rate-quote)
 Ask us to review your quote
 Download the refinance checklist (PDF)
+
+Under each PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent, optional newsletter box). The PDF link itself needs no email. Copy and consent wording live in dist/lead-capture.mjs and dist/lead-consent.mjs.

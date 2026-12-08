@@ -119,7 +119,7 @@ export function validateLead(body) {
     if (c.accepted !== true) continue;
     consents.push(c.key);
   }
-  for (const key of form.consents.required) if (!consents.includes(key)) errors['consent:' + key] = 'required';
+  for (const key of form.consents.required) if (!consents.includes(key)) errors['consent:' + key] ||= 'required';
   if (consents.some(k => k.startsWith('sms_')) && !values.phone) errors.phone = 'required_for_sms';
   if (Object.keys(errors).length) return {ok: false, status: 422, code: 'invalid', fields: errors};
 

@@ -91,3 +91,5 @@ Get clear on your price range and what to do next.
 
 - [Get ready to buy](/buyer-prep/)
 See what to gather before you start making offers.
+
+In the sample result, after the action buttons: "Email me this comparison" (optional form from /lead-capture.mjs). Intro: “We’ll email the details you entered and the loans you compared. The numbers are a sample, not live pricing, so the email won’t include rates. Call for an actual quote.”

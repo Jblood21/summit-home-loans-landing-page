@@ -2,6 +2,7 @@
 // Local only: binds to 127.0.0.1, encryption key from the environment, no real borrower data, nothing wired to
 // ARIVE, HighLevel or email. Off unless someone runs `npm run portal` with PORTAL_ENC_KEY set.
 import {createServer} from 'node:http';
+import {isIP} from 'node:net';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {readFileSync,writeFileSync,renameSync,mkdirSync,existsSync,readdirSync,unlinkSync,appendFileSync,statSync,chmodSync} from 'node:fs';
 import {dirname,join,resolve,extname,normalize,sep} from 'node:path';
@@ -89,6 +90,34 @@ function limiter(now,{max,windowMs}){
     return list.length<=max;
   };
 }
+// ---- Client IP behind a proxy ----
+// PORTAL_TRUST_PROXY: off (default) uses the connection's address and ignores every forwarding header.
+// "cloudflare" reads CF-Connecting-IP. A hop count N (1-9) takes the X-Forwarded-For entry just left of the
+// N entries our own proxies wrote. Turn it on only when every request really arrives through those proxies.
+export function parseTrustProxy(value){
+  const v=String(value??'').trim().toLowerCase();
+  if(!v||['off','false','no','0'].includes(v)) return null;
+  if(v==='cloudflare') return 'cloudflare';
+  if(/^[1-9]$/.test(v)) return Number(v);
+  throw new Error('PORTAL_TRUST_PROXY must be off, a proxy hop count from 1 to 9, or "cloudflare".');
+}
+function ipOnly(raw){
+  let v=String(raw||'').trim();
+  if(v.startsWith('[')) v=v.slice(1,v.indexOf(']')); // [v6]:port
+  else if(/^\d{1,3}(?:\.\d{1,3}){3}:\d{1,5}$/.test(v)) v=v.split(':')[0]; // v4:port
+  return isIP(v)?v.toLowerCase():'';
+}
+export function clientIp(req,trust=null){
+  const socket=req.socket?.remoteAddress||'';
+  if(!trust) return socket;
+  const header=name=>[].concat(req.headers[name]??[]).join(',');
+  if(trust==='cloudflare') return ipOnly(header('cf-connecting-ip').split(',')[0])||socket;
+  const chain=[...header('x-forwarded-for').split(',').map(x=>x.trim()).filter(Boolean),socket];
+  // The last `trust` addresses are our own proxies; the entry just before them is the client. Anything further
+  // left came from the client and can be forged. Too few entries: the left-most one, which a proxy wrote.
+  return ipOnly(chain[Math.max(0,chain.length-1-trust)])||socket;
+}
+
 const EMAIL=/^[^\s@<>"]{1,64}@[^\s@<>"]{1,180}\.[a-z]{2,24}$/i;
 const clean=(v,max)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max):'';
 
@@ -97,15 +126,22 @@ export function createPortal({
   dataDir=join(ROOT,'portal/var'), distDir=join(ROOT,'dist'),
   siteOrigin='http://127.0.0.1:4175', publicOrigin='', secureCookies=false,
   now=()=>new Date(), retentionDays=30, maxUploadBytes=15*1024*1024,
-  idleMs=30*MIN, absoluteMs=12*HOUR, lockAfter=5, lockMs=15*MIN,
+  idleMs=30*MIN, absoluteMs=12*HOUR,
+  // Wrong passwords slow an account down instead of locking it: after `freeTries` failures each try waits
+  // 1, 2, 4 … up to `maxDelayMs` seconds. Only `hardLockAfter` failures in a row pause the account.
+  freeTries=3, maxDelayMs=60_000, hardLockAfter=50, hardLockMs=HOUR, failResetMs=DAY,
+  loginsPerWindow=20, trustProxy=null,
   requireStaffMfa=true, scryptN, notify=null, uploadsPerHour=10,
 }={}){
+  if(typeof trustProxy==='string') trustProxy=parseTrustProxy(trustProxy);
   const ring=keyring(keyFromBase64(encKey),previousKeys.map((k,i)=>keyFromBase64(k,'PORTAL_ENC_KEY_PREVIOUS #'+(i+1))));
   const files={accounts:join(dataDir,'accounts.json'),audit:join(dataDir,'audit.log'),uploads:join(dataDir,'uploads'),packets:join(dataDir,'packets')};
   mkdirSync(dataDir,{recursive:true,mode:0o700});
   const cookieName=secureCookies?'__Host-summit_portal':'summit_portal';
   const sessions=new Map(); // sha256(token) -> session. In memory: a restart signs everyone out.
-  const loginLimit=limiter(now,{max:20,windowMs:15*MIN});
+  const loginLimit=limiter(now,{max:loginsPerWindow,windowMs:15*MIN});
+  // Per-account failure counts, kept in memory for known and unknown emails alike so the replies match.
+  const throttle=new Map(); // sha256(email) -> {failed,last,lockedUntil}
   const uploadLimit=limiter(now,{max:uploadsPerHour,windowMs:HOUR});
   const nowMs=()=>now().getTime();
   const iso=()=>now().toISOString();
@@ -156,12 +192,24 @@ export function createPortal({
   }
 
   // ---- Sessions ----
+  const setCookie=(res,t,s)=>res.setHeader('Set-Cookie',`${cookieName}=${t}; Path=/; HttpOnly; SameSite=Strict${secureCookies?'; Secure':''}; Max-Age=${Math.max(1,Math.floor((s.created+absoluteMs-nowMs())/1000))}`);
   function startSession(user,res){
     const t=token();
     const s={userId:user.id,role:user.role,csrf:token(),created:nowMs(),seen:nowMs(),
       stage:user.mustChange?'password':(user.role==='staff'&&requireStaffMfa&&!user.totp?.enabled)?'mfa':'full'};
     sessions.set(sha256(t).toString('hex'),s);
-    res.setHeader('Set-Cookie',`${cookieName}=${t}; Path=/; HttpOnly; SameSite=Strict${secureCookies?'; Secure':''}; Max-Age=${Math.floor(absoluteMs/1000)}`);
+    setCookie(res,t,s);
+    return s;
+  }
+  // New session token and CSRF token for the same sign-in (keeps its absolute expiry). The old token stops working.
+  function rotateSession(session,res,changes={}){
+    const old=sessions.get(session.key)||session;
+    sessions.delete(session.key);
+    const {pendingTotp,reauthFails,key,user,...keep}=old;
+    const s={...keep,...changes,csrf:token(),seen:nowMs()};
+    const t=token();
+    sessions.set(sha256(t).toString('hex'),s);
+    setCookie(res,t,s);
     return s;
   }
   const clearCookie=res=>res.setHeader('Set-Cookie',`${cookieName}=; Path=/; HttpOnly; SameSite=Strict${secureCookies?'; Secure':''}; Max-Age=0`);
@@ -232,6 +280,23 @@ export function createPortal({
   const packetSummary=p=>({id:p.id,title:p.title,role:p.snapshot.role,updatedAt:p.updatedAt});
   const packetTitle=s=>s.property.address||('Untitled '+(s.role==='buyer'?'buyer’s':'listing')+' packet');
 
+  // ---- Sign-in throttling ----
+  const throttleKey=email=>sha256('login:'+email).toString('hex');
+  const delayFor=failed=>failed<freeTries?0:Math.min(maxDelayMs,1000*2**(failed-freeTries));
+  function throttleGet(email){
+    const k=throttleKey(email), e=throttle.get(k), t=nowMs();
+    if(e&&t-e.last>failResetMs&&(e.lockedUntil||0)<=t){throttle.delete(k);return null;}
+    return e||null;
+  }
+  function throttleFail(email){
+    const t=nowMs(), e=throttleGet(email)||{failed:0,last:0,lockedUntil:0};
+    e.failed++;e.last=t;throttle.set(throttleKey(email),e);
+    if(throttle.size>10_000) for(const [x,v] of throttle) if(t-v.last>failResetMs&&(v.lockedUntil||0)<=t) throttle.delete(x);
+    return e;
+  }
+  const throttleClear=email=>throttle.delete(throttleKey(email));
+  const secretOf=u=>base32Decode(openJson(ring,u.totp.secret,'totp:'+u.id));
+
   // ---- HTTP ----
   const server=createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store');
@@ -245,7 +310,7 @@ export function createPortal({
     res.setHeader('X-Robots-Tag','noindex, nofollow');
     if(secureCookies) res.setHeader('Strict-Transport-Security','max-age=31536000');
     const send=(status,data,headers=JSON_TYPE)=>{if(res.headersSent)return;res.writeHead(status,headers);res.end(headers===JSON_TYPE?JSON.stringify(data):data);};
-    const ip=req.socket.remoteAddress||'';
+    const ip=clientIp(req,trustProxy);
     try{
       const host=req.headers.host||'';
       if(!publicOrigin&&!/^(?:127\.0\.0\.1|localhost)(?::\d{1,5})?$/.test(host)) throw new HttpError('Use the local portal address.',421);
@@ -257,6 +322,31 @@ export function createPortal({
         throw new HttpError('Open the portal in this same window to make changes.',403);
       const session=getSession(req);
       const needCsrf=()=>{if(!session||!safeEqual(req.headers['x-csrf-token'],session.csrf))throw new HttpError('Your session expired. Reload the page and sign in again.',403);};
+      // Changing the password or two-step sign-in needs the password, plus a current code when two-step is on,
+      // so a stolen session alone can't take the account over. Five wrong tries end the session.
+      const reauthFail=msg=>{
+        const live=sessions.get(session.key);
+        live.reauthFails=(live.reauthFails||0)+1;
+        audit({actor:session.user.email,action:'reauth.fail',target:session.userId,ip});
+        if(live.reauthFails>=5){
+          sessions.delete(session.key);clearCookie(res);
+          audit({actor:session.user.email,action:'reauth.signout',target:session.userId,detail:'5 wrong tries',ip});
+          throw new HttpError('Too many wrong tries. You’ve been signed out. Sign in again.',401);
+        }
+        throw new HttpError(msg,400);
+      };
+      const checkPassword=async b=>{
+        if(!await verifyPassword(typeof b?.current==='string'?b.current:'',session.user.hash)) reauthFail('Your current password isn’t right.');
+      };
+      const checkCurrentCode=b=>{
+        const u=session.user;
+        if(!u.totp?.enabled) return;
+        const code=String(b?.currentCode??'').replace(/\s/g,'');
+        if(!code) throw new HttpError('Enter the 6-digit code from your authenticator app.',400,{needCode:true});
+        const step=verifyTotp(secretOf(u),code,nowMs(),u.totp.lastStep??-1);
+        if(step<0) reauthFail('That authenticator code didn’t match. Try the next code.');
+        updateUser(u.id,x=>{x.totp.lastStep=step;});
+      };
       const need=(role)=>{
         if(!session) throw new HttpError('Sign in first.',401);
         if(session.stage!=='full') throw new HttpError(session.stage==='password'?'Choose a new password first.':'Set up two-step sign-in first.',403,{stage:session.stage});
@@ -304,24 +394,43 @@ export function createPortal({
         const b=await readJsonBody(req);
         const email=clean(b?.email,200).toLowerCase();
         const user=loadAccounts().users.find(u=>u.email===email);
+        // Throttle checks run before the password check and behave the same for unknown emails.
+        const t=nowMs(), th=throttleGet(email);
+        const lockedUntil=Math.max(th?.lockedUntil||0,user?.lockedUntil||0);
+        const wait=lockedUntil>t?lockedUntil-t:th?th.last+delayFor(th.failed)-t:0;
+        if(wait>0){
+          const secs=Math.ceil(wait/1000);
+          res.setHeader('Retry-After',String(secs));
+          audit({actor:email||'(blank)',action:'login.throttled',detail:(lockedUntil>t?'paused ':'delay ')+secs+'s',ip});
+          throw new HttpError(lockedUntil>t
+            ?'Sign-in for this account is paused after too many wrong tries. Try again in '+Math.ceil(secs/60)+' minutes, or call Summit at 801-855-8535.'
+            :'Too many wrong tries for this account. Wait '+secs+' second'+(secs===1?'':'s')+' and try again.',429,{retryAfter:secs});
+        }
         const ok=await verifyPassword(typeof b?.password==='string'?b.password:'',user?.hash);
         const fail=(why)=>{
-          if(user) updateUser(user.id,u=>{u.failed=(u.failed||0)+1;if(u.failed>=lockAfter){u.lockedUntil=nowMs()+lockMs;u.failed=0;audit({actor:u.email,action:'login.locked',target:u.id,ip});}});
+          const e=throttleFail(email);
+          if(e.failed>=hardLockAfter){
+            e.lockedUntil=nowMs()+hardLockMs;e.failed=0;
+            if(user) updateUser(user.id,u=>{u.lockedUntil=e.lockedUntil;});
+            // Staff notice: the staff page shows this audit entry and the account's "locked" state.
+            audit({actor:email||'(blank)',action:'login.locked',target:user?.id||'',ip,
+              detail:hardLockAfter+' wrong tries in a row; sign-in paused '+Math.round(hardLockMs/MIN)+' minutes. Staff: check the IPs, call the account holder, unlock when safe.'});
+          }
           audit({actor:email||'(blank)',action:'login.fail',detail:why,ip});
-          throw new HttpError('That email and password didn’t work. After '+lockAfter+' wrong tries an account is locked for '+lockMs/MIN+' minutes.',401);
+          throw new HttpError('That email and password didn’t work.',401);
         };
         if(!user) fail('unknown');
-        if((user.lockedUntil||0)>nowMs()){audit({actor:email,action:'login.fail',detail:'locked',ip});throw new HttpError('That email and password didn’t work. After '+lockAfter+' wrong tries an account is locked for '+lockMs/MIN+' minutes.',401);}
         if(user.disabled) fail('disabled');
         if(!ok) fail('password');
         if(user.totp?.enabled){
           if(!b.code) throw new HttpError('Enter the 6-digit code from your authenticator app.',401,{needCode:true});
-          const secret=base32Decode(openJson(ring,user.totp.secret,'totp:'+user.id));
-          const step=verifyTotp(secret,String(b.code).replace(/\s/g,''),nowMs(),user.totp.lastStep??-1);
+          const step=verifyTotp(secretOf(user),String(b.code).replace(/\s/g,''),nowMs(),user.totp.lastStep??-1);
           if(step<0) fail('code');
           updateUser(user.id,u=>{u.totp.lastStep=step;});
         }
+        throttleClear(email);
         const fresh=updateUser(user.id,u=>{u.failed=0;u.lockedUntil=0;u.lastLoginAt=iso();});
+        if(session) sessions.delete(session.key); // a new sign-in always gets a new token
         const s=startSession(fresh,res);
         audit({actor:email,action:'login.ok',target:user.id,ip});
         send(200,{ok:true,stage:s.stage,role:fresh.role});return;
@@ -334,10 +443,11 @@ export function createPortal({
         if(!session) throw new HttpError('Sign in first.',401);
         needCsrf();
         const b=await readJsonBody(req);
-        if(!await verifyPassword(String(b?.current??''),session.user.hash)) throw new HttpError('Your current password isn’t right.',400);
+        await checkPassword(b);
         const problem=passwordProblem(b?.next,session.user.email);
         if(problem) throw new HttpError(problem);
         if(b.next===b.current) throw new HttpError('Choose a password you haven’t just used.');
+        checkCurrentCode(b);
         const hash=await hashPassword(b.next,{N:scryptN});
         const u=updateUser(session.userId,x=>{x.hash=hash;x.mustChange=false;});
         sessions.delete(session.key);endUserSessions(u.id);
@@ -358,12 +468,29 @@ export function createPortal({
         const pending=sessions.get(session.key).pendingTotp;
         if(!pending) throw new HttpError('Start two-step setup again.');
         const b=await readJsonBody(req);
+        await checkPassword(b);
         const step=verifyTotp(base32Decode(pending),String(b?.code??'').replace(/\s/g,''),nowMs());
         if(step<0) throw new HttpError('That code didn’t match. Check the time on your phone and try the next code.');
+        const replacing=!!session.user.totp?.enabled;
+        checkCurrentCode(b); // the code from the old authenticator, when one is set
         updateUser(session.userId,u=>{u.totp={enabled:true,secret:sealJson(ring,pending,'totp:'+u.id),lastStep:step};});
-        const live=sessions.get(session.key);delete live.pendingTotp;live.stage='full';
-        audit({actor:session.user.email,action:'mfa.enable',target:session.userId,ip});
+        endUserSessions(session.userId,session.key);
+        rotateSession(session,res,{stage:'full'});
+        audit({actor:session.user.email,action:replacing?'mfa.change':'mfa.enable',target:session.userId,ip});
         send(200,{ok:true,stage:'full'});return;
+      }
+      if(req.method==='POST'&&path==='/api/totp/disable'){
+        const s=need();
+        if(!s.user.totp?.enabled) throw new HttpError('Two-step sign-in is already off.');
+        if(s.user.role==='staff'&&requireStaffMfa) throw new HttpError('Summit team accounts must keep two-step sign-in on. To move it to a new phone, set it up again.',403);
+        const b=await readJsonBody(req);
+        await checkPassword(b);
+        checkCurrentCode(b);
+        updateUser(s.userId,u=>{u.totp=null;});
+        endUserSessions(s.userId,s.key);
+        rotateSession(s,res);
+        audit({actor:s.user.email,action:'mfa.disable',target:s.userId,ip});
+        send(200,{ok:true});return;
       }
 
       // ---- Public secure upload ----
@@ -465,7 +592,7 @@ export function createPortal({
           if(id===s.userId) throw new HttpError('Ask another staff member to change your own account.');
           if(act==='reset-password'){
             const temp=tempPassword();const hash=await hashPassword(temp,{N:scryptN});
-            const u=updateUser(id,x=>{x.hash=hash;x.mustChange=true;x.failed=0;x.lockedUntil=0;});
+            const u=updateUser(id,x=>{x.hash=hash;x.mustChange=true;x.failed=0;x.lockedUntil=0;});throttleClear(u.email);
             endUserSessions(id);audit({actor,action:'account.reset-password',target:id,detail:u.email,ip});
             send(200,{ok:true,tempPassword:temp});return;
           }
@@ -475,7 +602,7 @@ export function createPortal({
             if(act==='disable') endUserSessions(id);
             audit({actor,action:'account.'+act,target:id,detail:u.email,ip});send(200,{ok:true});return;
           }
-          if(act==='unlock'){const u=updateUser(id,x=>{x.failed=0;x.lockedUntil=0;});audit({actor,action:'account.unlock',target:id,detail:u.email,ip});send(200,{ok:true});return;}
+          if(act==='unlock'){const u=updateUser(id,x=>{x.failed=0;x.lockedUntil=0;});throttleClear(u.email);audit({actor,action:'account.unlock',target:id,detail:u.email,ip});send(200,{ok:true});return;}
         }
         throw new HttpError('Not found.',404);
       }
@@ -499,9 +626,10 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     previousKeys:(process.env.PORTAL_ENC_KEY_PREVIOUS||'').split(',').map(s=>s.trim()).filter(Boolean),
     retentionDays:Number(process.env.PORTAL_RETENTION_DAYS||30),
     siteOrigin:process.env.PORTAL_SITE_ORIGIN||'http://127.0.0.1:4175',
+    trustProxy:process.env.PORTAL_TRUST_PROXY||'',
   };
   let portal;
-  try{portal=createPortal(opts);}catch(e){console.error(e.message+'\nCreate one with: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'base64\'))"\nThen set PORTAL_ENC_KEY in your shell (never in a file in this folder).');process.exit(1);}
+  try{portal=createPortal(opts);}catch(e){if(/TRUST_PROXY/.test(e.message)){console.error(e.message);process.exit(1);}console.error(e.message+'\nCreate one with: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'base64\'))"\nThen set PORTAL_ENC_KEY in your shell (never in a file in this folder).');process.exit(1);}
   if(cmd==='create-staff'||cmd==='create-agent'){
     const [email,...name]=args;
     portal.portal.createUser({email,name:name.join(' '),role:cmd==='create-staff'?'staff':'agent',by:'cli'})

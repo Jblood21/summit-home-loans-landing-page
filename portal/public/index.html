@@ -36,6 +36,7 @@
     <form id="password" class="stack" novalidate>
       <label>Temporary or current password <input name="current" type="password" autocomplete="current-password" required></label>
       <label>New password <small>At least 12 characters. A short phrase works well.</small><input name="next" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></label>
+      <label id="password-code-row" class="hidden">6-digit code from your authenticator app <input name="currentCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
       <button class="primary" type="submit">Save new password</button>
       <p id="password-status" class="status" role="status" aria-live="polite"></p>
     </form>
@@ -51,6 +52,7 @@
     </ol>
     <form id="mfa" class="stack" novalidate>
       <label>6-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <label>Your password <small>To confirm it’s you.</small><input name="current" type="password" autocomplete="current-password" required maxlength="200"></label>
       <button class="primary" type="submit">Turn on two-step sign-in</button>
       <p id="mfa-status" class="status" role="status" aria-live="polite"></p>
     </form>

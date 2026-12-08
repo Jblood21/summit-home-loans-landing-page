@@ -1,22 +1,57 @@
 @import url("/summit-textures.css");
-/* Summit — shared editorial type and materials. Load last, after page styles. */
+/* Summit — shared editorial type and materials. Load last, after page styles.
+   One type system sitewide: Oswald 500 headings, Work Sans body (approved pair, docs/handoff/visual-system.md).
+   Same family names and files as summit-reviewed-type.css, so pages that load both download each font once. */
 @font-face {
-  font-family:"Summit Manrope";
-  src:url("/fonts/manrope-latin.woff2") format("woff2");
+  font-family:"Summit Oswald";
+  src:url("/fonts/oswald-preview.woff") format("woff");
   font-style:normal;
-  font-weight:400 800;
+  font-weight:200 700;
   font-display:swap;
 }
 @font-face {
-  font-family:"Summit Inter";
-  src:url("/fonts/inter-latin.woff2") format("woff2");
+  font-family:"Summit Work Sans";
+  src:url("/fonts/worksans-preview.woff") format("woff");
   font-style:normal;
-  font-weight:400 800;
+  font-weight:100 900;
   font-display:swap;
+}
+/* Metric-matched fallbacks: while the web fonts load, local Arial/Roboto is scaled to the same
+   width and line box, so the swap doesn't reflow headings (measured CLS 0.15 on /client-help/ at 1280). */
+@font-face {
+  font-family:"Summit Oswald Fallback";
+  src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto");
+  size-adjust:86.8%;
+  ascent-override:137.4%;
+  descent-override:33.3%;
+  line-gap-override:0%;
+}
+@font-face {
+  font-family:"Summit Work Sans Fallback";
+  src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Roboto");
+  size-adjust:111.6%;
+  ascent-override:83.3%;
+  descent-override:21.8%;
+  line-gap-override:0%;
 }
 :root {
-  --summit-display:"Summit Manrope","Avenir Next",system-ui,sans-serif;
-  --summit-body:"Summit Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --summit-display:"Summit Oswald","Summit Oswald Fallback","Arial Narrow",sans-serif;
+  --summit-body:"Summit Work Sans","Summit Work Sans Fallback",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  /* Token set (docs/research/design-review.md section 4). Old names below map onto these. */
+  --summit-action:#195480;
+  --summit-ink-deep:#103c5d;
+  --summit-logo-blue:#286cb5;
+  --summit-lime:#d3e65d;
+  --summit-charcoal:#242320;
+  --summit-on-dark-link:#fff;
+  --summit-r-sm:4px;
+  --summit-r-md:8px;
+  --summit-r-lg:16px;
+  --summit-e-1:0 1px 2px rgba(24,49,70,.08),0 2px 8px rgba(24,49,70,.06);
+  --summit-e-2:0 8px 24px rgba(24,49,70,.14);
+  --summit-dur-fast:120ms;
+  --summit-dur-base:200ms;
+  --summit-ease:cubic-bezier(.2,.7,.2,1);
   --summit-white:#fff;
   --summit-paper:#fcfaf7;
   --summit-stone:#f4f2ee;
@@ -42,21 +77,21 @@ body.atlas {
 }
 body.atlas :is(h1,h2,h3,h4,.buyer-path strong,.proof-card strong) {
   font-family:var(--summit-display) !important;
-  letter-spacing:-.037em;
+  font-weight:500;
+  letter-spacing:-.012em;
+  text-transform:none;
 }
-body.atlas :is(h1,h2) {font-weight:650}
-body.atlas :is(h3,h4) {font-weight:700}
 body.atlas :is(button,input,select,textarea,.plan-button,.whole-action,.atlas-button,.budget-button) {
   font-family:var(--summit-body) !important;
 }
 body.atlas :is(input[type=number],output,.plan-totals dd,.budget-figures dd) {font-variant-numeric:tabular-nums}
-body.atlas .cc-stage h1 {font-weight:750;letter-spacing:-.05em}
+body.atlas .cc-stage h1 {font-weight:500;letter-spacing:-.012em}
 body.atlas .cc-stage h1 em,body.atlas.summit-quote-review h1 em {
   color:#f3e7d2;
   font-style:normal;
   font-weight:600;
 }
-body.atlas.summit-interior :is(.j-hero,.plan-hero) h1 {font-weight:700}
+body.atlas.summit-interior :is(.j-hero,.plan-hero) h1 {font-weight:500}
 body.atlas.summit-interior .plan-hero h1 {max-width:16ch}
 body.atlas .cc-stage>p {font-weight:480}
 body.atlas .summit-plan-feature h2 {max-width:19ch}
@@ -91,6 +126,32 @@ body.atlas .quote-row output {background-color:var(--summit-stone)}
 body.atlas .prep-jumps a:hover {color:var(--summit-ink)}
 @media (max-width:700px) {
   body.atlas .cc-stage h1 {font-size:clamp(1.9rem,8.4vw,4.15rem)}
+}
+/* Shared header, footer and focus. These used to live only in whole.css or summit-reviewed-type.css,
+   so pages that skip those sheets (Home Plan and others) got a broken phone header. */
+body.atlas :is(.masthead,.atlas-footer) {font-family:var(--summit-body)}
+body.atlas :is(h1,h2,h3) {text-wrap:balance}
+body.atlas :is(p,li,dd) {text-wrap:pretty}
+body.atlas .mast-utilities {display:flex;align-items:center;justify-content:flex-end;gap:1rem}
+body.atlas .mast-client {font-size:.875rem;font-weight:680;white-space:nowrap;text-underline-offset:3px}
+body.atlas .mast-call {display:inline-flex;align-items:center;min-height:44px}
+body.atlas :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible {outline:3px solid var(--summit-logo-blue);outline-offset:3px}
+body.atlas :is(.atlas-footer,.v6-hero,.cc-stage,.rates-hero,.atlas-intro) :is(a,button,summary):focus-visible {outline-color:#fff}
+@media (max-width:900px) {
+  body.atlas .mast-client {display:none}
+}
+@media (max-width:760px) {
+  /* 44px rows for the stacked footer links on phones (WCAG 2.2 target size, Fitts). */
+  body.atlas .footer-cols a:not(.summit-map-link) {display:flex;align-items:center;min-height:44px;margin-bottom:0}
+}
+@media (min-width:761px) and (max-width:1080px) {
+  body.atlas .masthead .layout {gap:clamp(.65rem,1.35vw,1.1rem);grid-template-columns:auto minmax(0,1fr) auto}
+  body.atlas .masthead .desktop-links {gap:clamp(.49rem,1.25vw,1rem);min-width:0;flex-wrap:nowrap}
+  body.atlas .masthead nav a {font-size:clamp(.76rem,1.18vw,.87rem)}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  body.atlas *,body.atlas *::before,body.atlas *::after {transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
 }
 @media print {
   body.atlas {background-color:#fff}

@@ -53,11 +53,19 @@
     <div id="mfa-setup" class="hidden">
       <p>In your authenticator app, add an account, choose to enter a setup key, and type: <span id="mfa-secret" class="secret"></span></p>
       <form id="mfa" class="stack" novalidate>
-        <label>6-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
-        <button class="primary" type="submit">Turn on two-step sign-in</button>
+        <label>6-digit code from the new setup <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+        <label>Your password <input name="current" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <label class="mfa-old hidden">6-digit code from your current authenticator <input name="currentCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+        <button class="primary" type="submit">Save two-step sign-in</button>
       </form>
     </div>
-    <button id="mfa-start" type="button" class="hidden">Set up two-step sign-in</button>
+    <p><button id="mfa-start" type="button">Set up two-step sign-in</button></p>
+    <form id="mfa-off" class="stack hidden" novalidate>
+      <h3>Turn off two-step sign-in</h3>
+      <label>Your password <input name="current" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <label>6-digit code from your authenticator <input name="currentCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+      <button class="danger" type="submit">Turn off two-step sign-in</button>
+    </form>
     <p class="help">You’ll be signed out after 30 minutes without activity, and after 12 hours in any case. Need a new password? Summit resets it, and you’ll choose your own the next time you sign in.</p>
     <p id="mfa-status" class="status" role="status" aria-live="polite"></p>
   </section>

@@ -1,0 +1,16 @@
+/* Summit /learn/ guides: byline, takeaways and tables. Adds to learn.css. */
+.learn-byline{font-size:.92rem;color:#48535C;margin-top:.8rem}
+.learn-byline a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.learn-takeaways{margin:0 0 2rem;padding:1rem 1.2rem;background:#f4f2ee;border-left:3px solid #866649}
+.learn-page .learn-article .learn-takeaways h2{margin:0 0 .5rem;font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.learn-takeaways ul{margin:0;padding-left:1.2rem}
+.learn-takeaways li{margin-bottom:.35rem}
+.learn-table{width:100%;max-width:46rem;border-collapse:collapse;margin:1rem 0;font-variant-numeric:tabular-nums;font-size:.95rem}
+.learn-table caption{text-align:left;font-weight:650;margin-bottom:.4rem}
+.learn-table th,.learn-table td{border-bottom:1px solid #dad4ca;padding:.55rem .5rem;text-align:left;vertical-align:top}
+.learn-table thead th{border-bottom:2px solid #866649}
+.learn-license{margin-top:2rem;font-size:.95rem;color:#48535C}
+.learn-group{margin-top:2.4rem}
+.learn-page .learn-index h3{margin:0 0 .35rem;font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:600;line-height:1.2}
+.learn-page .learn-index h3 a{color:#183146}
+@media(max-width:560px){.learn-table{display:block;overflow-x:auto}}

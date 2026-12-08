@@ -7,7 +7,7 @@ const say=(id,msg,kind='error')=>{const n=$(id);n.textContent=msg;n.className='s
 async function route(){
   const s=await session();
   if(!s.signedIn){show('step-sign-in');return;}
-  if(s.stage==='password'){show('step-password');return;}
+  if(s.stage==='password'){$('password-code-row').classList.toggle('hidden',!s.user.mfa);show('step-password');return;}
   if(s.stage==='mfa'){
     show('step-mfa');
     const {secret}=await api('/api/totp/setup',{method:'POST',body:{}});
@@ -34,12 +34,13 @@ $('sign-in').addEventListener('submit',async e=>{
 $('password').addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target;
-  try{await api('/api/password',{method:'POST',body:{current:f.current.value,next:f.next.value}});f.reset();await route();}
+  try{await api('/api/password',{method:'POST',body:{current:f.current.value,next:f.next.value,currentCode:f.currentCode.value.trim()||undefined}});f.reset();await route();}
   catch(err){say('password-status',err.message);}
 });
 $('mfa').addEventListener('submit',async e=>{
   e.preventDefault();
-  try{await api('/api/totp/confirm',{method:'POST',body:{code:e.target.code.value.trim()}});await route();}
+  const f=e.target;
+  try{await api('/api/totp/confirm',{method:'POST',body:{code:f.code.value.trim(),current:f.current.value}});f.reset();await route();}
   catch(err){say('mfa-status',err.message);}
 });
 for(const s of steps)$(s).querySelector('h1').tabIndex=-1;

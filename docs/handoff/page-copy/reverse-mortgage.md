@@ -86,3 +86,5 @@ Bring the approximate value, any mortgage balance and what you pay for taxes and
 - What to have ready
 Find a HUD-approved housing counselor
 Download the reverse mortgage checklist (PDF)
+
+Under each PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent, optional newsletter box). The PDF link itself needs no email. Copy and consent wording live in dist/lead-capture.mjs and dist/lead-consent.mjs.

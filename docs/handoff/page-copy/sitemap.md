@@ -55,7 +55,7 @@ See the steps from setting your budget through closing, with answers to common m
 
 ### Company information
 
-Privacy Policy · Terms and Conditions · Licensing and disclosures
+Privacy Policy · Terms and Conditions · Disclosures · Licensing and state notices · Document retention · Accessibility
 
 ### Loan options and local guides
 

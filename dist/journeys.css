@@ -4,7 +4,7 @@
 .j-page .j-lead{font-size:clamp(1.04rem,1.65vw,1.23rem);line-height:1.62;max-width:63ch;color:var(--letter)}
 .j-page .j-hero .j-lead{color:#e1eef8}
 .j-buttons{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
-.j-feature-card{background:var(--ivory);border:1px solid #c4d5df;border-top:4px solid var(--lime);box-shadow:9px 10px 0 #91b3c145;border-radius:4px;padding:clamp(1.12rem,2.2vw,1.85rem);color:var(--night)}
+.j-feature-card{background:var(--ivory);border:1px solid #c4d5df;border-top:4px solid var(--lime);box-shadow:0 8px 24px rgba(24,49,70,.14);border-radius:4px;padding:clamp(1.12rem,2.2vw,1.85rem);color:var(--night)}
 .j-page .j-feature h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 .8rem;line-height:1.05}
 .j-rows{margin:0 0 1rem}
 .j-rows>div{display:grid;grid-template-columns:1fr 2.2fr;gap:.85rem;padding:.87rem .25rem;border-bottom:1px solid var(--rule)}

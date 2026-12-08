@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## FHA home loans
 
-FHA is worth comparing if a bigger down payment is holding you back or your credit makes a conventional loan harder to qualify for. HUD says a qualifying borrower may be able to put as little as 3.5% down.
+FHA is worth comparing if a bigger down payment is holding you back or your credit makes a conventional loan harder to qualify for. FHA allows a smaller down payment than many buyers expect, and HUD sets the minimum based on your credit score.
 
 ### Who this loan may fit
 
@@ -26,8 +26,8 @@ An FHA-insured mortgage is for a home you’ll live in. You don’t have to be a
 
 ### Common questions
 
-- Is 3.5% all I’ll need at closing?
-No. That’s a possible down payment, not a total. Look at closing costs, prepaid items and any confirmed credits as well.
+- Is the down payment all I’ll need at closing?
+No. The down payment is only one part. Look at closing costs, prepaid items and any confirmed credits as well.
 - Is FHA mortgage insurance the same as conventional PMI?
 No. FHA uses its own premiums and duration rules. Don’t assume the conventional PMI cancellation rules apply. Ask how long monthly insurance would last in the FHA option you’re comparing.
 

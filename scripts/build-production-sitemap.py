@@ -7,7 +7,7 @@ ROUTES = ('/', '/buy/', '/first-time-buyers/', '/buy-before-you-sell/', '/refina
  '/quote-review/', '/compare-loan-estimates/', '/home-plan/', '/affordability/',
  '/buyer-prep/', '/buyer-resources/', '/home-buying-guide/', '/tools/', '/about/', '/about-us/team/',
  '/realtors/', '/reviews/', '/client-help/', '/privacy-policy/', '/terms-and-conditions/',
- '/licensing/', '/sitemap/')
+ '/licensing/', '/disclosures/', '/document-retention/', '/accessibility/', '/sitemap/')
 dist=Path('dist')
 urlset=ET.Element('urlset', {'xmlns':'http://www.sitemaps.org/schemas/sitemap/0.9'})
 new_routes=sorted('/'+str(p.parent.relative_to(dist)).replace('\\','/')+'/'

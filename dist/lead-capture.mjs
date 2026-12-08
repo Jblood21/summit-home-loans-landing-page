@@ -5,6 +5,7 @@
 //     <div data-consent="sms_question"></div>            a consent checkbox or notice, text from lead-consent.mjs
 //   <div data-lead-email-me="refinance-checklist"></div>  "Email it to me" form for a PDF (built here)
 //   <div data-lead-email-comparison></div>               "Email me this comparison" on /mortgage-rates/
+//   <form data-lead-form="home_plan" data-lead-manual>   skipped by init(); the page calls enhanceForm(form, {extra}) itself
 //
 // Forms stay hidden without JavaScript; the PDF links and phone number always work.
 // While LEADS_ENABLED is false (lead-config.mjs) a form checks its fields, then shows
@@ -316,7 +317,7 @@ export function mountComparisonEmail(slot, wizard = document.getElementById('sum
 
 export function init(root = document) {
   captureFirstTouch();
-  for (const form of root.querySelectorAll('form[data-lead-form]')) enhanceForm(form, {success: form.dataset.leadSuccess});
+  for (const form of root.querySelectorAll('form[data-lead-form]:not([data-lead-manual])')) enhanceForm(form, {success: form.dataset.leadSuccess});
   for (const slot of root.querySelectorAll('[data-lead-email-me]')) mountEmailMe(slot);
   for (const slot of root.querySelectorAll('[data-lead-email-comparison]')) mountComparisonEmail(slot);
 }

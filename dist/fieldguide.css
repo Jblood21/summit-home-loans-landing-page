@@ -39,7 +39,7 @@
 .fg-path-card:hover,.fg-path-line:hover{border-color:#507a93;box-shadow:0 0 0 1px #507a93}
 .fg-work{background:#ece8dc;border-block:1px solid #ddd5c2}
 .fg-work-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(1.25rem,6vw,5rem);align-items:center}
-.fg-sheet{margin:0;padding:clamp(1rem,3vw,1.8rem);background:#fff;border:1px solid #cec7b8;border-top:4px solid #254c67;box-shadow:5px 6px 0 #d8cfbd}
+.fg-sheet{margin:0;padding:clamp(1rem,3vw,1.8rem);background:#fff;border:1px solid #cec7b8;border-top:4px solid #254c67;box-shadow:0 8px 24px rgba(24,49,70,.14)}
 .fg-sheet figcaption{font:400 clamp(1.24rem,2.2vw,1.65rem)/1.22 var(--display);margin:0 0 1.05rem}
 .fg-sheet table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .fg-sheet th,.fg-sheet td{text-align:left;padding:.65rem 0;border-bottom:1px solid #dbdfde;font-size:.91rem;vertical-align:top}
@@ -55,7 +55,7 @@
 .atlas.j-page .j-hero,.atlas .atlas-intro{background:#eee8dc;color:var(--fg-ink);border-bottom:1px solid #d8d1c3}
 .atlas.j-page .j-hero .j-lead,.atlas .atlas-intro p,.atlas .atlas-intro .crumb{color:#364955}
 .atlas.j-page .j-hero .quiet,.atlas .atlas-intro .quiet{background:#faf9f4;border-color:#9babb3;color:var(--fg-ink)}
-.atlas .j-feature-card{background:#fff;border-top-color:#254c67;box-shadow:5px 6px 0 #d8cfbd}
+.atlas .j-feature-card{background:#fff;border-top-color:#254c67;box-shadow:0 8px 24px rgba(24,49,70,.14)}
 .atlas .j-rows,.atlas .j-comparison,.atlas output{font-variant-numeric:tabular-nums}
 .atlas .j-comparison h3,.atlas .quote-row strong{font-family:system-ui,sans-serif;letter-spacing:-.02em}
 .atlas .fg-tool-bento{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(10rem,auto)}

@@ -1,110 +1,156 @@
-# Policy pages: notes, open items and consent text
+# Policy pages: notes, status of review items and consent text
 
-**Draft for review by counsel.** Nothing here or on the policy pages is legal advice. Written December 7, 2026 for the private preview (v43). None of the features below is live yet: document upload, Realtor login, ARIVE links, LoanBaseCamp, HighLevel forms/newsletter/texts, AI chat, Google reviews widget, analytics.
+**Draft for review by counsel.** Nothing here or on the policy pages is legal advice. Written December 7, 2026 for the private preview (v43); review pass the same day, after Alan confirmed Summit Home Loans LLC (NMLS #1790749) is licensed in Utah, Idaho, California, Texas and Florida. None of these features is live yet: document upload, Realtor login, ARIVE links, LoanBaseCamp, HighLevel forms/newsletter/texts, AI chat, Google reviews widget, analytics.
 
 ## Pages
 
 | Route | Status | Copy |
 |---|---|---|
 | `/privacy-policy/` | Rewritten | `docs/handoff/page-copy/privacy-policy.md` |
-| `/terms-and-conditions/` | Rewritten | `docs/handoff/page-copy/terms-and-conditions.md` |
-| `/disclosures/` | New | `docs/handoff/page-copy/disclosures.md` |
+| `/terms-and-conditions/` | Rewritten; $100 liability cap removed | `docs/handoff/page-copy/terms-and-conditions.md` |
+| `/disclosures/` | New; state licenses, regulators and Texas notice added | `docs/handoff/page-copy/disclosures.md` |
 | `/document-retention/` | New | `docs/handoff/page-copy/document-retention.md` |
 | `/accessibility/` | New | `docs/handoff/page-copy/accessibility.md` |
-| `/licensing/` | Direct NMLS company link and links to the new pages | unchanged text |
+| `/licensing/` | State licenses, regulators and Texas notice added | `docs/handoff/page-copy/licensing.md` |
 
-- No separate cookie policy page: the site sets no cookies today and the planned set is small, so cookies are a section of the Privacy Policy. Add a page only if a consent banner with categories is adopted.
-- The site-wide footer still links only Privacy, Terms and Licensing. Someone who owns the shared footer should add Disclosures and Accessibility (and `sitemap.xml` / `/sitemap/` / `llms.txt` need the three new routes; `llms.txt` still has the old privacy description). The new pages are linked from each policy page's "Related policies" row.
-- Every statement that depends on a vendor, setting or decision not yet made has an HTML comment `<!-- confirm: ... -->` next to it. Find them with `grep -rn "confirm:" dist/privacy-policy dist/terms-and-conditions dist/disclosures dist/document-retention dist/accessibility`.
+- Site-wide footer "Company" column now lists Privacy policy, Terms, Disclosures, Licensing, Document retention, Accessibility and the direct NMLS Consumer Access company link; the footer's NMLS line reads "Company NMLS #1790749 · Equal Housing Opportunity" (129 pages). `/sitemap/`, `sitemap.xml` (and `scripts/build-production-sitemap.py`) and `llms.txt` include the three new routes; the privacy and licensing descriptions were updated through `content/meta-fixes.json` and the route manifest.
+- No separate cookie policy page: cookies are a section of the Privacy Policy. Add a page only if a consent banner with categories is adopted.
+- Page comments now come in two kinds:
+  - `<!-- confirm: ... -->` still needs someone: license numbers, the current Texas form, and the RESPA counsel item. `grep -rn "confirm:" dist`
+  - `<!-- launch-check: ... -->` is a fact Alan (or whoever sets up the vendor) checks on launch day; no lawyer needed. `grep -rn "launch-check:" dist`
 
-## Open "confirm" items
+## Status of review items
+
+**Totals: 13 RESOLVED, 37 RESOLVED-BUSINESS, 2 COUNSEL.**
+
+- **RESOLVED**: settled by a well-established rule, checked against the official source on December 7, 2026; the page or doc was fixed.
+- **RESOLVED-BUSINESS**: Summit's own choice, not a legal question. The conservative industry default was applied; Alan can change it. Rows marked *launch fact* are a setting or vendor detail Alan confirms on launch day (the page carries a `launch-check` comment).
+- **COUNSEL**: genuinely needs a lawyer; the question to ask is given.
 
 ### Privacy Policy
-1. Remove or reword the section for any feature that isn't live on the day the policy is published.
-2. GLBA consumer privacy notice: current text, whether Summit shares in any way that needs an opt-out, and whether to post it on the site.
-3. Agent sign-in: which vendor hosts it and how passwords are stored.
-4. No ad pixels or data sharing that a state law would treat as a "sale" or targeted advertising.
-5. HighLevel: account owned by Summit, data location, subprocessors.
-6. ARIVE: what the agent portal shows and how borrower consent to share loan status with the agent is captured.
-7. Upload vendor: encryption in transit and at rest, staff access roles.
-8. LoanBaseCamp: whether any borrower information enters it.
-9. Chat: vendor, AI model provider, contract term that conversations aren't used for training.
-10. Hosting and analytics tool (GA4 planned, launch decision D7).
-11. Google reviews widget: vendor and whether it sets cookies.
-12. Analytics cookie names, retention setting, and whether a consent banner is used.
-13. "No advertising or cross-site tracking cookies" still true after HighLevel, chat and reviews scripts are added.
-14. Global Privacy Control handling is built before analytics goes live.
-15. Written information security program exists; encryption and MFA claims match each vendor.
-16. Counsel confirms Summit is under the UCPA and CCPA thresholds in every licensed state.
+
+| # | Item | Status | What changed / decision | Source (checked 2026-12-07 unless noted) |
+|---|---|---|---|---|
+| 1 | Remove sections for features not live | RESOLVED-BUSINESS (launch fact) | Page already says unlaunched features collect nothing; remove or reword each section on publish day. | — |
+| 2 | GLBA consumer privacy notice | RESOLVED | Initial notice is due no later than when the customer relationship starts (loan origination); no rule requires posting it on the website, so it isn't. An opt-out is only needed for sharing outside the Reg P exceptions; Summit's default is no such sharing, so no opt-out. Page text unchanged; comment removed. Use the Reg P model form for the notice given at application. | [12 CFR 1016.4](https://www.consumerfinance.gov/rules-policy/regulations/1016/4/), [1016.14](https://www.consumerfinance.gov/rules-policy/regulations/1016/14/), [1016.15](https://www.consumerfinance.gov/rules-policy/regulations/1016/15/) |
+| 3 | Agent sign-in vendor, password storage | RESOLVED-BUSINESS (launch fact) | — | — |
+| 4 | No ad pixels or "sale"/targeted-ad sharing | RESOLVED-BUSINESS (launch fact) | Decision: no ad pixels, no visitor-identification tools, no data sales. Check scripts at launch. | — |
+| 5 | HighLevel owner, data location, subprocessors | RESOLVED-BUSINESS (launch fact) | Account must be Summit-owned (AGENTS.md rule 2). | — |
+| 6 | ARIVE agent portal: borrower consent to share status | RESOLVED | Showing a borrower's status to their agent is allowed with the borrower's consent or direction (Reg P exception); record the borrower's direction before the agent sees anything. Comment updated to say so. | [12 CFR 1016.15(a)(1)](https://www.consumerfinance.gov/rules-policy/regulations/1016/15/) |
+| 7 | Upload vendor encryption, access roles | RESOLVED-BUSINESS (launch fact) | — | — |
+| 8 | LoanBaseCamp: any borrower data | RESOLVED-BUSINESS (launch fact) | Default: no borrower data in agent tools. | — |
+| 9 | Chat vendor, model provider, no-training term | RESOLVED-BUSINESS (launch fact) | Recording/wiretap question split out as C2 below. | — |
+| 10 | Host and analytics tool | RESOLVED-BUSINESS (launch fact) | — | — |
+| 11 | Reviews widget vendor, cookies | RESOLVED-BUSINESS (launch fact) | — | — |
+| 12 | Analytics cookies, retention, consent banner | RESOLVED-BUSINESS (launch fact) | Default: no banner while analytics is aggregate-only and GPC is honored. | — |
+| 13 | "No advertising or cross-site tracking cookies" stays true | RESOLVED-BUSINESS (launch fact) | — | — |
+| 14 | Global Privacy Control built before analytics | RESOLVED-BUSINESS (launch fact) | Decision: honor GPC. | — |
+| 15 | Written information security program; encryption and MFA claims | RESOLVED | A written program is required of Summit (FTC Safeguards Rule); Alan confirms it exists and the vendor settings match before launch. | [16 CFR 314.4](https://www.law.cornell.edu/cfr/text/16/314.4) |
+| 16 | UCPA / CCPA thresholds | RESOLVED | UCPA doesn't apply to GLBA financial institutions. CCPA applies only at $26.625M+ revenue (2025 figure), or 100,000+ California consumers' data bought/sold/shared, or 50%+ revenue from selling data. Comment now asks Alan to confirm revenue and data volume. Texas and Florida laws: see Not verified. | [Utah Code 13-61-102](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S102_2026050620270101.html) (checked earlier today); [CPPA FAQ](https://cppa.ca.gov/faq.html) |
 
 ### Terms and Conditions
-17. Sample-pricing wording, once launch decision D2 (live vs sample pricing) is made.
-18. Who can get an agent account and how it's approved.
-19. ARIVE and LoanBaseCamp are the providers at launch.
-20. Liability cap ($100 placeholder) and wording.
-21. Venue in Davis County courts.
+
+| # | Item | Status | What changed / decision | Source |
+|---|---|---|---|---|
+| 17 | Sample-pricing wording after launch decision D2 | RESOLVED-BUSINESS (launch fact) | If live pricing is chosen, every rate shown must also state that it could change (Florida). | [Fla. Stat. 494.00165(1)(b)](https://www.flsenate.gov/Laws/Statutes/2026/494.00165) |
+| 18 | Who gets an agent account | RESOLVED-BUSINESS | Licensed agents and team members Summit approves after checking the agent's license; agent sign-up uses a clickwrap "I agree" box. Comment removed. | — |
+| 19 | ARIVE and LoanBaseCamp at launch | RESOLVED-BUSINESS (launch fact) | — | — |
+| 20 | Liability cap ($100) | RESOLVED-BUSINESS | $100 cap dropped. Now excludes indirect, incidental, special and consequential losses "to the extent the law allows" and preserves non-waivable rights and loan documents. | — |
+| 21 | Venue | RESOLVED-BUSINESS | Utah law; state or federal courts for Davis County, "unless the law says otherwise". Comment removed. | — |
 
 ### Disclosures
-22. License type and states (launch plan lists UT, ID, FL, TX, CA), state license numbers, and required state notices, including the Texas SML complaint notice.
-23. Third-party list matches what is actually linked at launch.
-24. RESPA Section 8 review of free agent tools and the agent portal.
-25. No affiliated business arrangement (if there is one, an AfBA disclosure is required).
-26. Chat hours and human handoff method.
-27. Text wording matches the registered 10DLC campaign.
-28. Regulator name and contact for each licensed state.
+
+| # | Item | Status | What changed / decision | Source |
+|---|---|---|---|---|
+| 22 | License type, states, numbers, state notices | RESOLVED (numbers pending) | State list with each licensing agency added to `/licensing/` and `/disclosures/`; Texas complaint and recovery fund notice added to both (`/licensing/` is linked from the home page footer, as Texas requires). Idaho requires the NMLS identifier on websites: shown in the footer of every page. License numbers **not found**: NMLS Consumer Access couldn't be opened (no browser tab available; automated fetch refused, 403). Pages say "see NMLS Consumer Access" with a `confirm` comment. California license type not stated for the same reason. | [7 TAC 56.200](https://www.law.cornell.edu/regulations/texas/7-Tex-Admin-Code-SS-56-200) (website notice, eff. 11/23/2024); notice text from [SML's official figure](https://www.sml.texas.gov/wp-content/uploads/2021/07/rmlo_80_200_b_recovery_fund_notice.pdf); [Idaho Code 26-31-320](https://legislature.idaho.gov/statutesrules/idstat/title26/t26ch31/sect26-31-320/); regulator sites below |
+| 23 | Third-party list matches launch | RESOLVED-BUSINESS (launch fact) | — | — |
+| 24 | RESPA Section 8: free agent tools and portal | **COUNSEL** | See C1. Page keeps its `confirm` comment. | — |
+| 25 | No affiliated business arrangement | RESOLVED-BUSINESS (launch fact) | Alan confirms Summit has no ownership tie to a brokerage, title company or other settlement provider; if it ever does, an AfBA disclosure is required. | 12 CFR 1024.15 (not re-read this session) |
+| 26 | Chat hours and handoff | RESOLVED-BUSINESS (launch fact) | — | — |
+| 27 | Text wording matches 10DLC campaign | RESOLVED-BUSINESS (launch fact) | — | — |
+| 28 | Regulator name and contact per state | RESOLVED | Added: Utah Division of Real Estate; Idaho Department of Finance; California DFPI or DRE (per NMLS); Texas Department of Savings and Mortgage Lending; Florida Office of Financial Regulation. "Questions or complaints" links to the list. | [commerce.utah.gov/realestate](https://commerce.utah.gov/realestate/), [finance.idaho.gov](https://www.finance.idaho.gov/), [dfpi.ca.gov](https://dfpi.ca.gov/file-a-complaint/), [sml.texas.gov](https://www.sml.texas.gov/consumers/complaints/), [flofr.gov](https://flofr.gov/) |
 
 ### Document retention
-29. 12 months for uploads that never become a loan file.
-30. Summit doesn't service loans; Utah's 4-year period is the longest that applies; lender-held records are the lender's.
-31. 2-year cleanup of contact records can be set up in HighLevel.
-32. Chat vendor supports 12-month deletion.
-33. 5 years for consent records.
-34. 90-day deletion after an agent account closes.
-35. GA4 data retention setting (2 or 14 months).
-36. Backup roll-off period for each vendor.
+
+| # | Item | Status | What changed / decision | Source |
+|---|---|---|---|---|
+| 29 | 12 months for uploads that never become a loan file | RESOLVED-BUSINESS | Kept: well inside the Safeguards Rule's 2-year disposal limit. | [16 CFR 314.4(c)(6)](https://www.law.cornell.edu/cfr/text/16/314.4) |
+| 30 | Loan files: 4 years is the longest period | RESOLVED | Utah 4 years is longer than Reg B's 25 months and Reg Z's 3 years for loan originator compensation records (2 years general). Page says "at least 4 years". Launch fact: Summit doesn't service loans, and no other state's rule for its license type is longer. | [Utah Code 61-2c-302](https://le.utah.gov/xcode/Title61/Chapter2C/C61-2c-S302_2018050820180508.html) (2018 version; current version not re-read); [12 CFR 1002.12](https://www.consumerfinance.gov/rules-policy/regulations/1002/12/); [12 CFR 1026.25](https://www.consumerfinance.gov/rules-policy/regulations/1026/25/) |
+| 31 | 2-year CRM cleanup in HighLevel | RESOLVED-BUSINESS (launch fact) | Matches the Safeguards 2-year disposal rule. | 16 CFR 314.4(c)(6) |
+| 32 | Chat vendor 12-month deletion | RESOLVED-BUSINESS (launch fact) | — | — |
+| 33 | 5 years for consent records | RESOLVED-BUSINESS | Kept: covers the 4-year federal limitation period for TCPA claims with a margin. Comment removed. | 28 U.S.C. 1658 (not re-read) |
+| 34 | 90-day deletion after an agent account closes | RESOLVED-BUSINESS (launch fact) | — | — |
+| 35 | GA4 retention | RESOLVED-BUSINESS (launch fact) | Set GA4 to 14 months to match the page. | — |
+| 36 | Backup roll-off per vendor | RESOLVED-BUSINESS (launch fact) | — | — |
 
 ### Accessibility
-37. Whether a WCAG audit has been done (page says "aim to" meet WCAG 2.2 AA).
-38. Check every calculator and image before publishing the "What we do" claims.
-39. Caption status of embedded videos and PDF tagging.
-40. 5-business-day response commitment.
+
+| # | Item | Status | What changed / decision | Source |
+|---|---|---|---|---|
+| 37 | WCAG audit | RESOLVED-BUSINESS | Keep "aim to meet WCAG 2.2 AA" until an audit is done. Comment removed. | — |
+| 38 | Check calculators and images before publishing claims | RESOLVED-BUSINESS (launch fact) | — | — |
+| 39 | Video captions, PDF tagging | RESOLVED-BUSINESS (launch fact) | — | — |
+| 40 | 5-business-day response | RESOLVED-BUSINESS | Kept; common and achievable. Comment removed. | — |
+
+### Items from the research docs
+
+| # | Item | Status | What changed / decision | Source |
+|---|---|---|---|---|
+| E1 | `/tools/` "$3,344 estimated monthly" example | RESOLVED | A payment amount is a Reg Z trigger term. Example numbers replaced with non-trigger text ("Enter your own numbers to see: Monthly cost… Cash to close…"). | [12 CFR 1026.24(d)](https://www.consumerfinance.gov/rules-policy/regulations/1026/24/); [comment 24(d)(1)](https://www.consumerfinance.gov/rules-policy/regulations/1026/interp-24/) |
+| E2 | `/first-time-buyers/` "Down payment at 5%" example | RESOLVED | Down payment percentage and amount are trigger terms ("Only 5% down" is the commentary's own example). The "$450,000 example" card is now "What makes up your cash to close" with no figures. | same |
+| E3 | `/mortgage-loans/fha-loans/` and `/loan-options/` "as little as 3.5% down" | RESOLVED | Reworded to "FHA allows a smaller down payment than many buyers expect, and HUD sets the minimum based on your credit score." FAQ is now "Is the down payment all I'll need at closing?" (page and FAQ schema). `content/loan-guides/home.json` and page-copy kept in step. | same |
+| E4 | Equal Housing Opportunity statement or logo | RESOLVED-BUSINESS | "Equal Housing Opportunity" added to the footer of every page and to `/licensing/`; `/disclosures/` already had it. Logo optional (needs a design asset). | — |
+| E5 | NMLS Consumer Access link | RESOLVED | Footer link now goes straight to Summit's NMLS record. NMLS ID on the website satisfies Idaho. | Idaho Code 26-31-320 |
+| E6 | CAN-SPAM | RESOLVED | `/disclosures/` now says every marketing email carries an unsubscribe link and Summit's mailing address; opt-outs honored within 10 business days. | [15 U.S.C. 7704(a)(4)-(5)](https://www.law.cornell.edu/uscode/text/15/7704); [16 CFR 316.5](https://www.law.cornell.edu/cfr/text/16/316.5) |
+| E7 | TCPA consent wording | RESOLVED | The consent texts below are separate, unchecked, not a condition of purchase, and name the seller and number, as "prior express written consent" requires. Conservative practice (business): treat any reasonable "stop" as stopping all texts, honor within 10 business days at most, text only 8 a.m.–8 p.m. recipient time, no more than 3 texts in 24 hours (Florida Telephone Solicitation Act, not re-read). | [47 CFR 64.1200(f)(9)](https://www.law.cornell.edu/cfr/text/47/64.1200) |
+| E8 | Utah AI disclosure for chat | RESOLVED-BUSINESS | The chat opening message below discloses AI at the start of every chat; keep it when chat launches. | Utah Code 13-77-103 (summary only; text not read) |
+| E9 | Chat recording and vendor access | **COUNSEL** | See C2. | — |
+| E10 | Browsewrap vs clickwrap | RESOLVED-BUSINESS | Site terms stay browsewrap; agent accounts use clickwrap (item 18). | — |
+| E11 | HMDA | RESOLVED-BUSINESS | Treated as the lender's report, since the lender makes the credit decision. Not re-read this session. | 12 CFR 1003 (not checked) |
+| E12 | Reviews (FTC) | RESOLVED-BUSINESS | Ask every closed client the same way, no incentive, no review gating (growth doc). | 16 CFR 465 (not checked) |
+
+## Still for counsel
+
+1. **C1. Free agent tools, agent portal and co-marketing (RESPA Section 8).** Ask: "Are LoanBaseCamp tools, saved scenarios and ARIVE portal access, given free to Realtors, a 'thing of value' for referrals under 12 U.S.C. 2607 and 12 CFR 1024.14? If so, what structure (agent pays fair market value, or access limited to shared transactions) makes them safe, and does the same apply to share links and co-branded pages?" Why a lawyer: this turns on facts and CFPB enforcement posture, not a bright-line rule.
+2. **C2. Chat recording and vendor access (before chat launches).** Ask: "Does recording chat sessions, and letting the chat vendor and its AI provider process them, need consent beyond our opening message under California's Invasion of Privacy Act and other two-party-consent wiretap laws, for visitors outside Utah?" Why a lawyer: active litigation area with unsettled case law.
 
 ## Rules cited
 
-Checked December 7, 2026 unless marked "not checked".
+Checked December 7, 2026 unless marked otherwise.
 
 | Rule | What it says (as used here) | Source |
 |---|---|---|
-| Utah Code 61-2c-302 | Utah mortgage licensees keep required records 4 years from the last of: final entry on the loan; payoff/end of servicing (if servicing); closing (if not servicing). | [le.utah.gov, version effective 5/8/2018](https://le.utah.gov/xcode/Title61/Chapter2C/C61-2c-S302_2018050820180508.html). Confirm no later version. |
-| Utah Admin. Code R162-2c-302 | Entity keeps records for the 61-2c-302 period; a 2023 change points disposal to R162-2f-302. | [Cornell LII](https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R162-2c-302). Summary from search results; text not read. |
-| FTC Safeguards Rule, 16 CFR 314.4(c)(6) | Secure disposal of customer information no later than 2 years after last use, unless needed for business, required by law, or not feasible. | [Cornell LII](https://www.law.cornell.edu/cfr/text/16/314.4) |
-| 16 CFR 314.4(j) | Notify the FTC within 30 days of discovering a notification event involving 500+ consumers. | same |
-| Regulation B, 12 CFR 1002.12(b) | Creditor keeps application records 25 months after notice of action taken. | [Cornell LII](https://www.law.cornell.edu/cfr/text/12/1002.12) |
-| Regulation Z, 12 CFR 1026.25(a), (c)(2) | Creditors: 2 years general. Loan originator organizations: compensation records and agreements 3 years after each receipt or payment. | [Cornell LII](https://www.law.cornell.edu/cfr/text/12/1026.25) |
-| Utah Consumer Privacy Act, Utah Code 13-61-102 | Applies only with $25M+ annual revenue **and** 100,000+ Utah consumers (or 25,000+ and 50%+ revenue from selling data). Doesn't apply to GLBA financial institutions or GLBA-covered data. Version effective 1/1/2027 (amended 2026). | [le.utah.gov](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S102_2026050620270101.html) |
-| Utah AI Policy Act, Utah Code 13-77-103 (SB 226, 2025; effective 5/7/2025; sunset extended to July 2027 by SB 332) | Licensed (regulated) occupations must prominently disclose generative AI in "high-risk" interactions (e.g. collecting sensitive personal or financial data, personalized advice relied on for significant decisions). Safe harbor if the AI discloses it's nonhuman at the start. | [SB 226 enrolled](https://le.utah.gov/Session/2025/bills/enrolled/SB0226.pdf); [Perkins Coie summary](https://perkinscoie.com/insights/update/new-utah-ai-laws-change-disclosure-requirements-and-identity-protections-target). Section text not read (PDF unreadable). |
-| TCPA, 47 U.S.C. 227; 47 CFR 64.1200 | Prior express written consent for automated marketing texts. FCC consent-revocation rules: "revoke all" delayed, then narrowed by an order adopted 9/30/2026, reported effective 11/25/2026. | [FCC DA 26-12](https://docs.fcc.gov/public/attachments/DA-26-12A1.pdf); [Troutman summary](https://www.troutman.com/insights/fcc-revises-tcpa-revocation-of-consent-rules-that-were-set-to-go-into-effect-in-january/). Effective date from secondary sources only. |
-| CAN-SPAM, 15 U.S.C. 7701; 16 CFR 316 | Unsubscribe in every commercial email, honored within 10 business days; physical address. | Not checked this session. |
-| GLBA privacy (Regulation P, 12 CFR 1016) | Initial and annual privacy notices to customers; opt-out before sharing NPI with nonaffiliated third parties outside exceptions. | Not checked this session. |
-| HMDA (Regulation C, 12 CFR 1003) | Brokers that don't make the credit decision generally don't report; the lender does. | Not checked this session; listed as N/A pending counsel. |
-| Utah Code 13-44 (Protection of Personal Information Act) | Breach notice and destruction of records with personal information. | Not checked this session. |
-| RESPA Section 8, 12 U.S.C. 2607; 12 CFR 1024.14 | No fee, kickback or thing of value for referrals of settlement business. | Not checked this session. |
+| Reg Z 12 CFR 1026.24(d) | In a closed-end credit ad, stating a down payment amount or percentage, the number of payments or repayment period, a payment amount or a finance charge requires the down payment, the repayment terms and the APR (plus that it may increase, if so). Commentary: "Only 5% down" triggers; "no downpayment" and "monthly payments to suit your needs" don't. | [regulation](https://www.consumerfinance.gov/rules-policy/regulations/1026/24/), [commentary](https://www.consumerfinance.gov/rules-policy/regulations/1026/interp-24/) |
+| Utah Code 61-2c-302 | Utah mortgage licensees keep records 4 years from the last of: final entry; payoff/end of servicing (if servicing); closing (if not). | [le.utah.gov, 2018 version](https://le.utah.gov/xcode/Title61/Chapter2C/C61-2c-S302_2018050820180508.html); current version not re-read |
+| Utah Admin. Code R162-2c-301a | Originators market only in the sponsoring entity's name; principal lending manager reviews advertising. No NMLS-in-ads clause found. | [Cornell LII](https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R162-2c-301a) |
+| 7 TAC 56.200 (Texas, eff. 11/23/2024; replaced 7 TAC 80.200) | Mortgage company posts SML's current complaint notice on each website (home page, or a page linked from it); NMLS ID and name on correspondence. | [Cornell LII](https://www.law.cornell.edu/regulations/texas/7-Tex-Admin-Code-SS-56-200); [SML form page](https://www.sml.texas.gov/download/mortgage-company-complaint-recovery-fund-notice) (form updated 12/6/2024, not downloadable here) |
+| Idaho Code 26-31-320 | NMLS unique identifier shown on applications, solicitations and ads, including websites. | [legislature.idaho.gov](https://legislature.idaho.gov/statutesrules/idstat/title26/t26ch31/sect26-31-320/) |
+| Fla. Stat. 494.00165 | No misleading ads; an advertised rate must say it could change; keep ad samples 2 years. | [flsenate.gov](https://www.flsenate.gov/Laws/Statutes/2026/494.00165) |
+| FTC Safeguards Rule, 16 CFR 314.4 | Written program; disposal no later than 2 years after last use unless needed or required; FTC notice for 500+ consumer events. | [Cornell LII](https://www.law.cornell.edu/cfr/text/16/314.4) |
+| Reg B 12 CFR 1002.12(b) | Creditors keep application records 25 months after notice of action. | [CFPB](https://www.consumerfinance.gov/rules-policy/regulations/1002/12/) |
+| Reg Z 12 CFR 1026.25 | 2 years general; loan originator compensation records 3 years. | [CFPB](https://www.consumerfinance.gov/rules-policy/regulations/1026/25/) |
+| Reg P 12 CFR 1016.4, .14, .15 | Initial notice by the time the customer relationship starts; no opt-out for processing/servicing or with the consumer's consent or direction. | [CFPB](https://www.consumerfinance.gov/rules-policy/regulations/1016/15/) |
+| Utah Consumer Privacy Act, 13-61-102 | $25M revenue **and** 100,000 Utah consumers (or 25,000 and 50% from data sales); excludes GLBA financial institutions. | [le.utah.gov](https://le.utah.gov/xcode/Title13/Chapter61/C13-61-S102_2026050620270101.html) |
+| CCPA | Business = $26.625M+ revenue (2025), or 100,000+ CA consumers' data bought/sold/shared, or 50%+ revenue from it. | [CPPA FAQ](https://cppa.ca.gov/faq.html) |
+| TCPA 47 CFR 64.1200(f)(9) | Prior express written consent: signed (e-sign OK) agreement naming the number, with a clear disclosure, not a condition of purchase. | [Cornell LII](https://www.law.cornell.edu/cfr/text/47/64.1200) |
+| CAN-SPAM 15 U.S.C. 7704 | Opt-out honored within 10 business days; ad identification, opt-out notice and physical postal address. | [Cornell LII](https://www.law.cornell.edu/uscode/text/15/7704) |
+| Utah AI Policy Act, 13-77-103 | Regulated occupations disclose generative AI at the start of "high-risk" interactions. | Summary only (earlier session); text not read |
+| RESPA Section 8 | No fee, kickback or thing of value for referrals. | Not checked this session |
 
-## What a lawyer should check
+## Not verified
 
-1. **Agent access to loan status (GLBA).** Showing a borrower's loan status to their Realtor through ARIVE is sharing nonpublic personal information with a nonaffiliated party. Needs documented borrower consent or a valid exception.
-2. **Free agent tools (RESPA Section 8).** LoanBaseCamp tools, saved scenarios and portal access given free to Realtors could be a "thing of value" tied to referrals. Review against CFPB guidance; decide whether agents pay or access is limited to shared transactions.
-3. **AI chat (Utah AIPA and UDAP).** Mortgage chat likely counts as "high-risk". The disclosure must show at the start of every chat, not only on this page. Check chat recording and vendor monitoring under wiretap laws for out-of-state visitors (e.g. California).
-4. **Retention periods.** Whether Summit is a Reg B "creditor" for record-keeping, the current 61-2c-302 / R162-2c-302 / R162-2f-302 text, and the proposed periods (12 months for stray uploads, 2 years CRM, 12 months chat, 5 years consent).
-5. **TCPA/text consent.** Wording below, current FCC revocation rules, Utah and other state telephone solicitation laws, quiet hours.
-6. **State licensing notices.** Each licensed state's required website disclosures (Texas SML notice, California license ID, Idaho, Florida).
-7. **UCPA/CCPA.** Confirm thresholds aren't met; decide whether the voluntary rights section stays.
-8. **Terms.** Liability cap, venue, enforceability of browsewrap acceptance; whether agent accounts need clickwrap.
-9. **Equal housing statement** and whether to add the EHO logo.
+- Summit's state license numbers and California license type: open https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/1790749 and copy them into `/licensing/` and `/disclosures/`.
+- Current Texas website notice wording under 7 TAC 56.200(c): download SML's form (updated 12/6/2024) and compare word for word; also confirm Summit's Texas license is a mortgage company license.
+- California advertising rule for Summit's license type (DRE license ID in ads, or the California Financing Law wording): check once the license type is known.
+- Texas and Florida consumer privacy laws exempt GLBA financial institutions or apply only above Summit's size: read Tex. Bus. & Com. Code ch. 541 and Fla. Stat. 501.701-.722.
+- Record periods for Idaho, California, Texas and Florida licensees are no longer than 4 years.
+- Utah Code 61-2c-302: confirm no version later than 2018.
+- `/first-time-buyers/` cash calculator loads with example values; confirm they don't display a down payment percentage as an ad would.
+- Homepage design options (`/homepage-options/bento/`, `/swiss/`) still show "$3,344"; not owned by this pass and not in the production sitemap.
 
 ## Consent text for forms
 
-Use these as written. Each checkbox starts unchecked and is separate from the submit button. Don't make text consent a condition of sending the form. Store the exact text shown, the date and time, the page, the phone or email, and the IP address with each consent.
+Use these as written. Each checkbox starts unchecked and is separate from the submit button. Don't make text consent a condition of sending the form or of any loan. Store the exact text shown, the date and time, the page, the phone or email, and the IP address with each consent; keep it 5 years after the last message sent under it.
 
 ### Contact form
 > By sending this form, you agree that Summit Home Loans LLC may contact you by phone or email about your question. See our [Privacy Policy](/privacy-policy/).

@@ -23,7 +23,7 @@ Set your budget, plan what you’ll save and see what to check before making an 
 #### Home Plan
 
 See what to save for your next home and what buying before you sell could cost.
-- [Monthly payment and cash to closeSet the home price, down payment and estimated expenses.Example for a $500,000 home$3,344 estimated monthly$60,000 estimated cash to closeOpen payment calculator](/#estimate)
+- [Monthly payment and cash to closeSet the home price, down payment and estimated expenses.Enter your own numbers to seeMonthly cost payment, taxes, insurance and any mortgage insuranceCash to close down payment and closing costs, less creditsOpen payment calculator](/#estimate)
 
 #### Monthly payment and cash to close
 

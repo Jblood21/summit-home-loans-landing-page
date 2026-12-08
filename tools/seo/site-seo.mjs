@@ -130,6 +130,18 @@ export function buildGraph({ route, facts, html, names, isHome, hadBusiness = fa
       areaServed: { '@type': 'State', name: 'Utah' }, description: facts.description || undefined });
     page.about = { '@id': url + '#loan' };
   }
+  // Learn articles with a visible byline get an Article node. Author, NMLS and dates come only from the visible byline.
+  const byline = /^\/learn\/[^/]+\/$/.test(route) && (html.match(/<p class="learn-byline">([\s\S]*?)<\/p>/) || [])[1];
+  if (byline) {
+    const who = byline.match(/<a[^>]*href="(\/team_member\/[^"]+)"[^>]*>([^<]+)<\/a>/);
+    const nmls = (byline.match(/NMLS #(\d{4,8})/) || [])[1];
+    graph.push({ '@type': 'Article', '@id': url + '#article', headline: facts.h1, description: facts.description || undefined, url,
+      mainEntityOfPage: { '@id': url + '#webpage' }, datePublished: facts.checked, dateModified: facts.checked, inLanguage: 'en-US',
+      image: ORIGIN + SHARE_IMAGE, publisher: { '@id': BUSINESS_ID },
+      author: who ? { '@type': 'Person', name: decode(who[2]), url: ORIGIN + who[1], worksFor: { '@id': BUSINESS_ID },
+        identifier: nmls ? { '@type': 'PropertyValue', propertyID: 'NMLS', value: nmls } : undefined } : { '@id': BUSINESS_ID } });
+    page.mainEntity = { '@id': url + '#article' };
+  }
   const faqs = visibleFaqs(html);
   if (faqs.length && !facts.types.has('FAQPage')) {
     graph.push({ '@type': 'FAQPage', '@id': url + '#faq', url, isPartOf: { '@id': url + '#webpage' },

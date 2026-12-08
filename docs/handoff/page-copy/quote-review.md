@@ -22,3 +22,12 @@ Rather go through it together? Call to find a time that works. Have your quote h
 Prefer to compare the numbers on your own?
 - [Compare Loan Estimates](/compare-loan-estimates/)
 Download the comparison worksheet (PDF)
+Email it to me instead (optional form, built by /lead-capture.mjs; the PDF link needs no email)
+
+### Ask us to look at your quote
+
+Tell us how to reach you and what you want checked. We’ll reply with a secure way to send the Loan Estimate. Please don’t type account numbers or your Social Security number here.
+
+Form (hidden without JavaScript; off until LEADS_ENABLED): First name · Last name (optional) · Email · Phone (optional) · What should we look at? (optional) · text-message consent checkbox · contact notice · [Send my request]
+Success: Thanks. We’ll reply with a secure way to send your quote.
+Consent wording: dist/lead-consent.mjs. Preview message while off: “This preview doesn’t send anything yet. Call 801-855-8535.”

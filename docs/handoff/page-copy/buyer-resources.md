@@ -77,3 +77,5 @@ Watch more mortgage videos
 
 #### Common mortgage questions
 
+
+Under each PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent, optional newsletter box). The PDF link itself needs no email. Copy and consent wording live in dist/lead-capture.mjs and dist/lead-consent.mjs.

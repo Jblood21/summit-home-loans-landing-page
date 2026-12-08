@@ -71,7 +71,7 @@ We work to keep the site accurate and available, but we provide it “as is.” 
 
 ### Limitation of liability
 
-To the extent the law allows, Summit Home Loans LLC and its team aren’t liable for indirect or consequential losses from using the site, its tools or chat, or from relying on an estimate. If we are liable for anything else related to the site, our total liability is limited to $100. This doesn’t limit any right you have that the law doesn’t allow us to limit, or anything in your loan documents.
+To the extent the law allows, Summit Home Loans LLC and its team aren’t liable for indirect, incidental, special or consequential losses from using the site, its tools or chat, or from relying on an estimate. This doesn’t limit any right you have that the law doesn’t allow us to limit, or anything in your loan documents.
 
 ### Governing law
 

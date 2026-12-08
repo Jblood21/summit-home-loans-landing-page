@@ -18,6 +18,22 @@ Summit Home Loans LLC is a licensed mortgage broker, NMLS #1790749, at 375 N Mai
 
 Check our licenses in NMLS Consumer Access, or see licensing and how to verify an advisor.
 
+### State licenses
+
+Summit Home Loans LLC is licensed in Utah, Idaho, California, Texas and Florida. License numbers, license types and status for each state are in NMLS Consumer Access. The agency that licenses us in each state:
+
+- Utah: Utah Division of Real Estate, 160 East 300 South, Salt Lake City, UT 84111, 801-530-6747, commerce.utah.gov/realestate
+- Idaho: Idaho Department of Finance, 11341 W. Chinden Blvd., Building 4, Floor 3, Boise, ID 83714, 208-332-8000, finance.idaho.gov
+- California: the license type and the agency that issued it are listed in NMLS Consumer Access. California mortgage licenses come from the Department of Financial Protection and Innovation (1-866-275-2677) or the Department of Real Estate.
+- Texas: Texas Department of Savings and Mortgage Lending, 2601 N. Lamar, Suite 201, Austin, TX 78705, 1-877-276-5550, sml.texas.gov. See the Texas notice below.
+- Florida: Office of Financial Regulation, 200 E. Gaines Street, Tallahassee, FL 32399, 850-487-9687, flofr.gov
+
+#### Texas consumer complaint and recovery fund notice
+
+CONSUMERS WISHING TO FILE A COMPLAINT AGAINST A COMPANY OR A RESIDENTIAL MORTGAGE LOAN ORIGINATOR SHOULD COMPLETE AND SEND A COMPLAINT FORM TO THE TEXAS DEPARTMENT OF SAVINGS AND MORTGAGE LENDING, 2601 NORTH LAMAR, SUITE 201, AUSTIN, TEXAS 78705. COMPLAINT FORMS AND INSTRUCTIONS MAY BE OBTAINED FROM THE DEPARTMENT’S WEBSITE AT WWW.SML.TEXAS.GOV. A TOLL-FREE CONSUMER HOTLINE IS AVAILABLE AT 1-877-276-5550.
+
+THE DEPARTMENT MAINTAINS A RECOVERY FUND TO MAKE PAYMENTS OF CERTAIN ACTUAL OUT OF POCKET DAMAGES SUSTAINED BY BORROWERS CAUSED BY ACTS OF LICENSED RESIDENTIAL MORTGAGE LOAN ORIGINATORS. A WRITTEN APPLICATION FOR REIMBURSEMENT FROM THE RECOVERY FUND MUST BE FILED WITH AND INVESTIGATED BY THE DEPARTMENT PRIOR TO THE PAYMENT OF A CLAIM. FOR MORE INFORMATION ABOUT THE RECOVERY FUND, PLEASE CONSULT THE DEPARTMENT’S WEBSITE AT WWW.SML.TEXAS.GOV.
+
 ### Equal Housing Opportunity
 
 We do business in line with the Fair Housing Act and the Equal Credit Opportunity Act. We don’t discriminate on the basis of race, color, religion, national origin, sex, disability, familial status, marital status or age, because income comes from public assistance, or because you’ve used your rights under consumer credit laws. Learn more or report discrimination at HUD’s fair housing site.
@@ -58,9 +74,9 @@ When you check the box to get texts on one of our forms, you agree that Summit H
 
 ### Email
 
-If you sign up for our newsletter, we’ll email you mortgage news and rate updates. Every email has an unsubscribe link, and we honor it within 10 business days.
+If you sign up for our newsletter, we’ll email you mortgage news and rate updates. Every marketing email has an unsubscribe link and our mailing address, and we honor an unsubscribe within 10 business days.
 
 ### Questions or complaints
 
-Call us first at 801-855-8535 or email the Summit team. You can also contact the state agency that licenses us, or the Consumer Financial Protection Bureau.
+Call us first at 801-855-8535 or email the Summit team. You can also contact the state agency that licenses us in your state, or the Consumer Financial Protection Bureau.
 

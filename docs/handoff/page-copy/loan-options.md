@@ -17,7 +17,7 @@ Compare the loan options Summit can help you explore. See who each may fit, what
 
 #### Conventional home loans
 
-- FHA home loansFHA is worth comparing if a bigger down payment is holding you back or your credit makes a conventional loan harder to qualify for. HUD says a qualifying borrower may be able to put as little as 3.5% down.
+- FHA home loansFHA is worth comparing if a bigger down payment is holding you back or your credit makes a conventional loan harder to qualify for. FHA allows a smaller down payment than many buyers expect, and HUD sets the minimum based on your credit score.
 
 #### FHA home loans
 

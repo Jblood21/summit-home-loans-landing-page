@@ -1,4 +1,4 @@
-import {$,el,api,guard,when} from './portal.mjs';
+import {$,el,api,guard,session,when} from './portal.mjs';
 
 const s=await guard('agent');
 if(s){
@@ -21,18 +21,38 @@ if(s){
   }
   drawPackets().catch(e=>say('packets-status',e.message));
 
-  const mfaOn=s.user.mfa;
-  $('mfa-state').textContent=mfaOn?'Two-step sign-in is on. You’ll enter a code from your authenticator app each time you sign in.':'Two-step sign-in is off. Turning it on protects your account if your password is ever exposed.';
-  $('mfa-start').classList.toggle('hidden',mfaOn);
+  // Changing or removing two-step sign-in needs the password and, when it's on, a current code.
+  // The server issues a new session after each change, so the CSRF token is re-read with session().
+  let mfaOn=s.user.mfa;
+  const drawMfa=()=>{
+    $('mfa-state').textContent=mfaOn?'Two-step sign-in is on. You’ll enter a code from your authenticator app each time you sign in.':'Two-step sign-in is off. Turning it on protects your account if your password is ever exposed.';
+    $('mfa-start').textContent=mfaOn?'Move two-step sign-in to a new phone':'Set up two-step sign-in';
+    $('mfa-start').classList.remove('hidden');
+    $('mfa-setup').classList.add('hidden');
+    $('mfa-off').classList.toggle('hidden',!mfaOn);
+    for(const n of document.querySelectorAll('.mfa-old'))n.classList.toggle('hidden',!mfaOn);
+  };
+  drawMfa();
   $('mfa-start').addEventListener('click',async()=>{
     try{const {secret}=await api('/api/totp/setup',{method:'POST',body:{}});
       $('mfa-secret').textContent=secret.match(/.{1,4}/g).join(' ');$('mfa-setup').classList.remove('hidden');$('mfa-start').classList.add('hidden');}
     catch(e){say('mfa-status',e.message);}
   });
+  const afterChange=async(f,msg)=>{f.reset();const fresh=await session();mfaOn=fresh.user.mfa;drawMfa();say('mfa-status',msg,'ok');};
+  const onFail=err=>{if(err.status===401){location.replace('/');return;}say('mfa-status',err.message);};
   $('mfa').addEventListener('submit',async e=>{
     e.preventDefault();
-    try{await api('/api/totp/confirm',{method:'POST',body:{code:e.target.code.value.trim()}});
-      $('mfa-setup').classList.add('hidden');$('mfa-state').textContent='Two-step sign-in is on.';say('mfa-status','Two-step sign-in is on.','ok');}
-    catch(err){say('mfa-status',err.message);}
+    const f=e.target;
+    try{await api('/api/totp/confirm',{method:'POST',body:{code:f.code.value.trim(),current:f.current.value,currentCode:f.currentCode.value.trim()||undefined}});
+      await afterChange(f,'Two-step sign-in is on.');}
+    catch(err){onFail(err);}
+  });
+  $('mfa-off').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const f=e.target;
+    if(!confirm('Turn off two-step sign-in? Anyone with your password could then sign in.'))return;
+    try{await api('/api/totp/disable',{method:'POST',body:{current:f.current.value,currentCode:f.currentCode.value.trim()}});
+      await afterChange(f,'Two-step sign-in is off.');}
+    catch(err){onFail(err);}
   });
 }

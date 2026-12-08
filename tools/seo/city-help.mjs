@@ -9,6 +9,7 @@ const root = path.resolve(process.argv[2] || 'dist');
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../../content/' + f, import.meta.url), 'utf8'));
 const programs = read('city-programs.json');
 const fin = read('city-financing.json');
+const photos = read('city-photos.json');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -117,6 +118,18 @@ function describe(html, place, county) {
   return html.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(d) + '">');
 }
 
+// Hero photo from content/city-photos.json. Licenses that require credit (CC BY, CC BY-SA) get a short visible credit.
+const FREE = /^(CC0|Public domain|PD)/i;
+function heroPhoto(html, slug) {
+  html = html.replace(/<div class="layout city-hero-grid"><div class="city-hero-text">([\s\S]*?)<\/div><figure class="city-photo">[\s\S]*?<\/figure>/, '<div class="layout">$1');
+  const p = photos[slug];
+  if (!p) return html;
+  const credit = FREE.test(p.license) ? '' :
+    `<figcaption>Photo: <a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">${esc(String(p.author).replace(/^User:/, ''))}</a>, <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.license)}</a></figcaption>`;
+  const fig = `<figure class="city-photo"><img src="${esc(p.file)}" width="${p.width}" height="${p.height}" alt="${esc(p.alt)}" fetchpriority="high" decoding="async">${credit}</figure>`;
+  return html.replace(/(<section class="resource-hero city-hero"><div class="layout)(">[\s\S]*?)(<\/div><\/section>)/, (m, a, b, c) => a + ' city-hero-grid' + b.replace(/^">/, '"><div class="city-hero-text">') + '</div>' + fig + c);
+}
+
 function upsert(html, block, insertBefore) {
   html = html.replace(new RegExp(START + '[\\s\\S]*?' + END), '');
   if (!html.includes(CSS)) html = html.replace('</head>', CSS + '</head>');
@@ -138,7 +151,7 @@ for (const [slug, county] of countyOf) {
   const before = fs.readFileSync(file, 'utf8'), place = names.get(slug);
   const local = localFor(slug, county), usdaStatus = fin.usda.areas[programs.usdaName?.[slug] ?? place];
   const block = helpSection(place, county, local, usdaStatus, 'city-help-title') + faq(place, county, local, usdaStatus) + nearby(slug, county, names);
-  const after = describe(upsert(before, block, (h) => h.indexOf('<section class="resource-sources">')), place, county);
+  const after = heroPhoto(describe(upsert(before, block, (h) => h.indexOf('<section class="resource-sources">')), place, county), slug);
   if (after !== before) { fs.writeFileSync(file, after); changed++; }
 }
 for (const [slug, county] of Object.entries(programs.countyPages)) {
@@ -148,10 +161,10 @@ for (const [slug, county] of Object.entries(programs.countyPages)) {
   const block = helpSection(county, county, local, null, 'city-help-title').replace(
     /<div><dt>USDA guaranteed loan<\/dt><dd><p>[\s\S]*?<\/p>/,
     `<div><dt>USDA guaranteed loan</dt><dd><p>USDA eligibility depends on the exact address. Each city guide in ${esc(county)} says whether USDA’s map shows that city as eligible.</p>`);
-  const after = upsert(before, block, (h) => {
+  const after = heroPhoto(upsert(before, block, (h) => {
     const list = h.indexOf('<section class="resource-list">');
     return list < 0 ? -1 : h.indexOf('</section>', list) + '</section>'.length;
-  });
+  }), slug);
   if (after !== before) { fs.writeFileSync(file, after); changed++; }
 }
 console.log('city help sections updated on', changed, 'pages');
