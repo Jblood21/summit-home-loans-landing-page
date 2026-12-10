@@ -1,0 +1,28 @@
+{
+  "slug": "david-luna",
+  "name": "David Luna",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "187667",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": null,
+  "photoAlt": "",
+  "initials": "DL",
+  "phone": "",
+  "email": "",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet David Luna",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

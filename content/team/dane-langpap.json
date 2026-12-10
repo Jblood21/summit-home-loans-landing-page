@@ -1,0 +1,28 @@
+{
+  "slug": "dane-langpap",
+  "name": "Dane Langpap",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "2504806",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team/dane-langpap.webp",
+  "photoAlt": "",
+  "initials": "DL",
+  "phone": "",
+  "email": "",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Dane",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

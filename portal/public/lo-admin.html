@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LO admin | Summit Home Loans portal</title>
+<link rel="stylesheet" href="/portal-assets/portal.css">
+<link rel="stylesheet" href="/portal-assets/lo.css">
+<script type="module" src="/portal-assets/lo-admin.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
+  <div class="acct"><span>Signed in as <strong id="who">…</strong></span><button class="link" id="sign-out" type="button">Sign out</button></div>
+</div></header>
+<main class="wrap" id="main">
+  <p class="note"><strong>Prototype.</strong> Approving a profile rewrites that person’s page in this folder. Nothing goes live until the site is committed and deployed.</p>
+  <h1>Loan officer admin</h1>
+  <nav class="tabs" aria-label="Sections"><a href="#approvals">Approvals</a><a href="#accounts">Accounts</a><a href="#locked">NMLS and booking</a><a href="#library">Content library</a><a href="#archive">Export archive</a><a href="#switches">What’s switched off</a></nav>
+
+  <section class="panel" id="approvals" aria-labelledby="h-approvals">
+    <h2 id="h-approvals">Profile changes waiting for approval</h2>
+    <p class="help">Changed fields are highlighted. Approving updates the person’s page and the team directory right away in this folder.</p>
+    <div id="drafts"><p>Loading…</p></div>
+    <p id="approvals-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="accounts" aria-labelledby="h-accounts">
+    <h2 id="h-accounts">Loan officer accounts</h2>
+    <p class="help">Each account is linked to one team page. You’ll see a temporary password once: give it by phone or in person. They set up two-step sign-in the first time.</p>
+    <form id="new-lo" class="grid" novalidate>
+      <label>Name <input name="name" required maxlength="100" autocomplete="off"></label>
+      <label>Email <input name="email" type="email" required maxlength="200" autocomplete="off"></label>
+      <label>Team page <select name="slug" id="slug-select"></select></label>
+      <button class="primary" type="submit">Add account</button>
+    </form>
+    <p id="lo-temp" class="hidden" role="alert">Temporary password for <strong id="lo-temp-who"></strong>: <span id="lo-temp-pass" class="secret"></span> It won’t be shown again.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Team page</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col"><span class="hidden">Actions</span></th></tr></thead>
+      <tbody id="lo-rows"></tbody>
+    </table></div>
+    <p id="accounts-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="locked" aria-labelledby="h-locked">
+    <h2 id="h-locked">NMLS number and booking path</h2>
+    <p class="help">Only admins can change these. Check the NMLS number on NMLS Consumer Access before saving. People without a booking path (James) get a contact link instead in captions.</p>
+    <form id="locked-form" class="grid" novalidate>
+      <label>Team page <select name="slug" id="locked-slug"></select></label>
+      <label>Personal NMLS <input name="nmls" inputmode="numeric" maxlength="10"></label>
+      <label class="check"><input type="checkbox" name="licensed"> Licensed loan originator</label>
+      <label class="check"><input type="checkbox" name="bookingAllowed"> Can be booked</label>
+      <button class="primary" type="submit">Save and rebuild the page</button>
+    </form>
+    <p id="locked-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="library" aria-labelledby="h-library">
+    <h2 id="h-library">Content library</h2>
+    <p class="help">Add Alan’s posts here. Loan officers pick from this list. For a video, upload its thumbnail.</p>
+    <form id="post-form" class="profile-form" novalidate>
+      <div class="grid">
+        <label>Short title <input name="title" maxlength="90" required></label>
+        <label>Platform <select name="platform"><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>LinkedIn</option><option>Other</option></select></label>
+        <label>Type <select name="mediaType"><option value="image">Image</option><option value="video">Video</option><option value="carousel">Carousel</option></select></label>
+      </div>
+      <label>Link to the original post <input name="link" type="url" maxlength="300" placeholder="https://"></label>
+      <label>Caption <textarea name="caption" rows="6" maxlength="2200" required></textarea></label>
+      <label>Image or thumbnail <small>JPG, PNG or WebP. It’s resized and saved without camera or location details.</small><input name="thumb" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button class="primary" type="submit">Add to library</button>
+      <p id="post-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <h3>Import from Alan’s accounts</h3>
+    <p class="help">Switched off until the account tokens are set. “Preview” shows what would be added and saves nothing.</p>
+    <div id="import-rows"></div>
+    <p id="import-status" class="status" role="status" aria-live="polite"></p>
+    <h3>In the library</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Post</th><th scope="col">Platform</th><th scope="col">Added</th><th scope="col"><span class="hidden">Actions</span></th></tr></thead>
+      <tbody id="library-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" id="archive" aria-labelledby="h-archive">
+    <h2 id="h-archive">Export archive</h2>
+    <p class="help">Every image a loan officer downloaded, with the final caption and a fingerprint (SHA-256) of each image, for advertising supervision. Kept at least <span id="retention-years">2</span> years; nothing here is deleted automatically.</p>
+    <p id="archive-chain" class="status"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Post</th><th scope="col">Caption and checks</th><th scope="col">Images</th><th scope="col">Review</th></tr></thead>
+      <tbody id="archive-rows"><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table></div>
+    <p id="archive-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="switches" aria-labelledby="h-switches">
+    <h2 id="h-switches">What’s switched off</h2>
+    <ul id="switch-list" class="plain"></ul>
+  </section>
+  <p class="foot">Summit Home Loans LLC · NMLS #1790749 · Equal Housing Opportunity</p>
+</main>
+</body>
+</html>

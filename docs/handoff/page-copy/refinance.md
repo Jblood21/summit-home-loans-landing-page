@@ -1,4 +1,4 @@
-# Refinance your mortgage | Summit Home Loans
+# Refinance your Utah mortgage | Summit Home Loans
 
 Route: `/refinance/`
 Filed under: Main site. In proposed production sitemap: yes.
@@ -11,9 +11,9 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 Start with what you want to change: your monthly payment, how soon you’ll be done paying, or how much equity you need to use. Then compare the new loan with keeping the one you have.
 
-### Who this loan may fit
+### Is a refinance worth it for you?
 
-Consider a refinance if the new loan would solve a specific problem at a cost you’re willing to pay. A smaller monthly payment isn’t proof that you’ll spend less overall, especially if you’re starting a longer term again.
+Consider a refinance if the new loan would solve a specific problem at a cost you’re willing to pay. Refinancing to drop mortgage insurance? See [when PMI or FHA insurance comes off](/learn/how-to-remove-pmi-or-fha-mip/).
 
 ### What to compare
 
@@ -27,11 +27,11 @@ Consider a refinance if the new loan would solve a specific problem at a cost yo
 ### Common questions
 
 - Can I refinance without starting over on a 30-year loan?
-Ask about a term closer to the years you have left. Compare the payment, total interest, and what you’d still owe when you expect to sell or refinance again.
+Ask about a term closer to the years you have left, then compare total interest as well as the payment.
 - How does cash-out refinancing work?
 You replace the current mortgage with a new one and take some equity in cash. Compare the new rate on the full balance and the cost of closing with any options that would let you keep your current first loan.
 - Does a lower payment mean I’ll pay less interest?
-Not necessarily. A longer term can lower your monthly payment even if you’ll spend more in interest. Compare payments and balances over the time you expect to keep the loan.
+Not necessarily. A longer term can lower your monthly payment even if you’ll spend more in interest.
 
 ### Sources
 
@@ -40,16 +40,16 @@ Last checked December 7, 2026.
 - CFPB: How to read a Loan Estimate
 - CFPB: How to compare loan offers
 
-### How Summit can help
+### What we’ll show you
 
-We’ll put your current loan next to the refinance and show the new balance, costs, payment and estimated break-even. If you want to use equity, we’ll talk through the cost of replacing your first mortgage versus keeping it and looking at a separate equity option.
+We’ll put your current loan next to the refinance and show the new balance, costs, payment and estimated break-even.
 
 #### What to have ready
 
-Bring your latest mortgage statement, estimated home value, what you want to change and how long you expect to keep this mortgage. If you need cash, bring the amount and ask what it would cost to replace your whole loan.
-- [Talk to a Summit advisor](tel:+18018558535)
-- [Prepare for a rate quote](/#rate-quote)
-Ask us to review your quote
+Bring your latest mortgage statement, estimated home value, what you want to change, how long you expect to keep this mortgage and, if you need cash, the amount.
+- [Call Summit](tel:+18018558535)
+- [Get my numbers](/mortgage-rates/?purpose=refinance#summit-quote-wizard)
+Go over my quote
 Download the refinance checklist (PDF)
 
-Under each PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent, optional newsletter box). The PDF link itself needs no email. Copy and consent wording live in dist/lead-capture.mjs and dist/lead-consent.mjs.
+Under each PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent). The PDF link itself needs no email. Copy and consent wording live in dist/lead-capture.mjs and dist/lead-consent.mjs.

@@ -6,6 +6,7 @@ import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
 import {quote} from '../rate-service/src/quote.mjs';
+import {listSheets} from '../rate-service/src/sheet-admin.mjs';
 
 const ROOT=fileURLToPath(new URL('..',import.meta.url));
 const PUBLIC=fileURLToPath(new URL('./public/',import.meta.url));
@@ -54,7 +55,8 @@ function pages(root){
 function checklist(root,stateFile){
   const plan=readJson(join(root,'admin/launch-checklist.json'),{sections:[]});
   const state=readJson(stateFile,{items:{}});
-  return plan.sections.map(s=>({...s,items:s.items.map(i=>({...i,...(state.items[i.id]??{done:false})}))}));
+  // An item already decided in the plan file starts ticked; a change saved here wins.
+  return plan.sections.map(s=>({...s,items:s.items.map(i=>({done:false,...i,...(state.items[i.id]??{})}))}));
 }
 function pricingSummary(file){
   const s=readJson(file,null);
@@ -62,9 +64,17 @@ function pricingSummary(file){
   const sheet=x=>x?{id:x.id,mode:x.mode,effectiveAt:x.effectiveAt,expiresAt:x.expiresAt,rows:x.records?.length??0,lockDays:x.lockDays}:null;
   return {store:true,paused:!!s.paused,active:sheet(s.active),draft:sheet(s.draft),published:(s.history??[]).filter(h=>h.event==='published').length};
 }
+/** Lender sheet status for the overview: states and what's missing, never prices. */
+function lenderSheets(where){
+  try{
+    const s=listSheets(where);
+    return {paused:s.paused,missing:s.missing,lenders:s.lenders.map(l=>({name:l.name,suspended:l.suspended,drafts:l.states.filter(x=>x.draft).map(x=>x.state),ready:l.states.filter(x=>x.status==='usable').map(x=>x.state)}))};
+  }catch{return {error:true};}
+}
 const PREVIEW_KEYS=['countyFips','price','fico','firstTimeBuyer','annualTax','annualInsurance','monthlyHoa'];
 
 export function createAdmin({password='',root=ROOT,pricingStore=join(ROOT,'rate-service/var/pricing.json'),
+  sheetStore=join(ROOT,'rate-service/var/lender-sheets.json'),lenderFacts=join(ROOT,'rate-service/var/lender-facts.json'),
   stateFile=join(ROOT,'admin/var/checklist.json'),now=()=>new Date(),checkCommand=[process.execPath,['tools/run-checks.mjs']]}={}){
   if(typeof password!=='string'||password.length<24) throw new Error('Set SUMMIT_ADMIN_PASSWORD to at least 24 characters.');
   const expected=hash('summit:'+password);
@@ -94,7 +104,7 @@ export function createAdmin({password='',root=ROOT,pricingStore=join(ROOT,'rate-
       if(req.method==='GET'&&path==='/api/overview'){
         const list=checklist(root,stateFile).flatMap(s=>s.items);
         const start=readFileSync(join(root,'START-HERE.md'),'utf8').match(/\*\*Snapshot:\*\*\s*([^\n]+)/)?.[1]??'';
-        send(200,{snapshot:start.replace(/`/g,''),pricing:pricingSummary(pricingStore),
+        send(200,{snapshot:start.replace(/`/g,''),pricing:pricingSummary(pricingStore),lenderSheets:lenderSheets({storeFile:sheetStore,factsFile:lenderFacts,liveEnabled:false,now:now()}),
           checklist:{done:list.filter(i=>i.done).length,total:list.length,openDecisions:list.filter(i=>i.owner==='Alan'&&!i.done).map(i=>({id:i.id,text:i.text}))},
           pages:pages(root).length,lastCheck:checkRun&&{at:checkRun.at,running:checkRun.running,ok:checkRun.ok}});
         return;

@@ -37,6 +37,9 @@
     <h2 id="pricing-title">Pricing preview</h2>
     <p class="help">Run a scenario against the rate sheet saved in the pricing admin (<code>npm run rates</code>, then /admin on port 4178). Previews never publish anything and use the sheet as of its effective time.</p>
     <p id="pricing-state" role="status"></p>
+    <h3>Lender sheets</h3>
+    <p class="help">Compare, publish and pause Provident and AmWest sheets in the pricing admin: <a href="http://127.0.0.1:4178/admin/sheets">lender sheets screen</a> (start it with <code>npm run rates</code>).</p>
+    <ul id="lender-sheets"></ul>
     <form id="preview" class="grid">
       <label>Rate sheet<select name="sheet"><option value="draft">Saved draft</option><option value="active">Published sheet</option></select></label>
       <label>County<select name="countyFips"><option value="49011">Davis County</option><option value="49057">Weber County</option></select></label>

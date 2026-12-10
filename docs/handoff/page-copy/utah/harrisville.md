@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Harrisville, Utah
 
-Harrisville is just north of Ogden. Its municipal history traces the community back to early Weber County settlements.
+Harrisville is just north of Ogden. Bona Vista Water Improvement District handles its drinking water and utility billing.
 
 ### Setting up utilities in Harrisville
 

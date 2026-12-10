@@ -18,3 +18,5 @@
 .roster-contact{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 @media(max-width:970px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:590px){.roster-grid{grid-template-columns:1fr;gap:.7rem}.roster-profile-grid{grid-template-columns:1fr}.roster-profile-grid>.roster-photo{width:min(46%,190px)}}
+.roster-group+.roster-group{margin-top:clamp(1.8rem,4vw,3rem)}
+.roster-group-title{font:500 clamp(1.5rem,2.6vw,2.1rem)/1.1 var(--display,Georgia,serif);color:#183146;margin:0 0 1rem}

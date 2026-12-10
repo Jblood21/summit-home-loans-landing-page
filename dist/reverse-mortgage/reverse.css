@@ -10,6 +10,7 @@
 .hecm-tool .plan-totals dt small{display:block;font-weight:500;color:var(--muted);font-size:.84rem;line-height:1.35;margin-top:.15rem}
 .hecm-tool .plan-totals dd{text-align:right;overflow-wrap:anywhere}
 .hecm-tool .plan-error{color:#8a261f;font-weight:700;margin:.8rem 0 0}
+.hecm-tool .plan-fields>#hecm-error{grid-column:1/-1;margin:0}
 .hecm-tool .plan-text-note{font-size:.91rem;margin:.6rem 0;color:var(--muted)}
 .hecm-tool .plan-output-section{border-top:2px solid var(--sage);margin-top:1.3rem;padding-top:.95rem}
 .hecm-tool .plan-output-section h3{margin:0 0 .3rem;font-size:1.25rem}
@@ -23,3 +24,6 @@
   .hecm-tool .plan-totals dd{text-align:left}
   .hecm-notes .program-list div{grid-template-columns:1fr;gap:.3rem}
 }
+.reverse-request{padding-block:clamp(1.8rem,4.75vw,4rem);background:#fff;border-top:1px solid #d8dee3}
+.reverse-request h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.07;margin:0 0 .4em;max-width:24ch}
+.reverse-request .layout>p{max-width:56ch;margin:0}

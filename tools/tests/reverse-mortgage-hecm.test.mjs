@@ -140,3 +140,24 @@ test('page wires the estimator without inline script or style and stays noindex'
   assert.doesNotMatch(html, /<script>(?!\s*$)/);
   for (const id of ['hecm-form', 'hecm-results', 'fixed-cash', 'arm-cash', 'arm-tenure', 'arm-term', 'hecm-notes-title']) assert.match(html, new RegExp(`id="${id}"`));
 });
+
+test('a shortfall or an out-of-table age leaves no monthly payment or line growth to show', () => {
+  const input = { homeValue: 300_000, otherCosts: 4_000, noteIndex: 4, margin: 2, tenYearCmt: 4.25, termYears: 10 };
+  const short = estimateHecm({ ...input, age: 72, payoff: 290_000 }).adjustable;
+  assert.ok(short.shortfall > 0); assert.equal(short.tenure, undefined); assert.equal(short.lineAfter12Months, undefined);
+  const old = estimateHecm({ ...input, age: 100 }).adjustable;
+  assert.equal(old.available, false); assert.equal(old.lineAfter12Months, undefined);
+  // The page hides the whole sentence, not just the number.
+  const html = fs.readFileSync('dist/reverse-mortgage/index.html', 'utf8');
+  assert.match(html, /<span id="arm-tenure-note"> Figured over <span id="arm-tenure-months"><\/span> months\.<\/span>/);
+});
+
+test('page explains who qualifies and offers a call before the calculator', () => {
+  const html = fs.readFileSync('dist/reverse-mortgage/index.html', 'utf8');
+  const at = s => { const i = html.indexOf(s); assert.ok(i > 0, s); return i; };
+  const main = at('<main'), call = html.indexOf('href="tel:+18018558535">Call Summit</a>', main);
+  assert.ok(call > main && call < at('Can you get a reverse mortgage?'));
+  assert.ok(at('Can you get a reverse mortgage?') < at('id="hecm-form"'));
+  assert.equal(html.split('Can you get a reverse mortgage?').length, 2);
+  at('id="reverse-request"');
+});

@@ -1,4 +1,4 @@
-# Compare your mortgage quote | Summit Home Loans
+# Compare Loan Estimates | Summit Home Loans
 
 Route: `/compare-loan-estimates/`
 Filed under: Main site. In proposed production sitemap: yes.
@@ -7,7 +7,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 - [Summit Home Loans](/)
 
-## Compare your mortgage quote
+## Compare Loan Estimates
 
 Two quotes at the same rate can cost different amounts. Compare the payment, lender fees and cash to close before you choose.
 

@@ -1,15 +1,15 @@
-# Morgan County homebuyer guides | Summit Home Loans
+# Buying a home in Morgan County, Utah | Summit Home Loans
 
 Route: `/utah/morgan-county/`
 Filed under: Local guides. In proposed production sitemap: yes.
 
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling.
 
-- [Northern Utah city guides](/utah/)
+- [Northern Utah homebuying guides](/utah/)
 
-## Morgan County homebuyer guides
+## Buying a home in Morgan County, Utah
 
-Morgan and the community along the Weber River. Find the city you’re considering for local utility contacts, schools, and places to visit.
+Our Morgan County guides cover Morgan City along the Weber River and Mountain Green near the mouth of Weber Canyon. Both list utility contacts, schools and places to visit.
 
 ### Explore the cities
 
@@ -17,7 +17,7 @@ Morgan and the community along the Weber River. Find the city you’re consideri
 
 #### Morgan City
 
-- Mountain GreenMountain Green is an unincorporated Morgan County community near the mouth of Weber Canyon. Trapper’s Loop still carries the name of the fur-trade routes that crossed this part of the Wasatch; the Utah Historical Society dates a well-documented meeting between competing parties here to 1825.
+- Mountain GreenMountain Green is an unincorporated Morgan County community near the mouth of Weber Canyon.
 
 #### Mountain Green
 

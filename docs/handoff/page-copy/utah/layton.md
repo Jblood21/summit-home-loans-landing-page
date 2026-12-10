@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Layton, Utah
 
-Layton incorporated in 1937. The city has its own FrontRunner station and public parks including Ellison Park on the west side.
+Layton has its own FrontRunner station, and Ellison Park sits on the west side.
 
 ### Setting up utilities in Layton
 
@@ -23,7 +23,7 @@ Layton incorporated in 1937. The city has its own FrontRunner station and public
 - If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.
 - Check electric and gas service by address
 For electricity, start with your current bill or the Utah electric utility directory. A municipal system or cooperative may serve the address instead of Rocky Mountain Power.
-If the address is served by Rocky Mountain Power, residential service is 888-221-7070. For a property served by Enbridge Gas, call 800-323-5517 to check service. Not every home has a gas connection.
+If the address is served by Rocky Mountain Power, residential service is 888-221-7070. Not every home has a gas connection.
 
 ### Schools and attendance boundaries
 

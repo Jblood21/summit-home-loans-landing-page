@@ -4,10 +4,11 @@ export function cashFlow(rent, housing, allowance) {
 }
 const f=typeof document==='undefined'?null:document.querySelector('#rental-cash');
 if(f){
- const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0});
+ const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2,trailingZeroDisplay:'stripIfInteger'});
+ const read=e=>e.value.trim()===''?NaN:Number(e.value);
  const o=f.querySelector('output');
  const update=()=>{
-  const val=f.checkValidity()?cashFlow(...['rent','housing','allowance'].map(k=>f.elements[k].valueAsNumber)):null;
+  const val=f.checkValidity()?cashFlow(...['rent','housing','allowance'].map(k=>read(f.elements[k]))):null;
   o.value=val===null?'Enter three valid amounts':money.format(val)+' per month';
  };
  f.addEventListener('input',update);

@@ -1,0 +1,33 @@
+{
+  "slug": "levi-oconnor",
+  "name": "Levi O’Connor",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "1838682",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": null,
+  "photoAlt": "",
+  "initials": "LO",
+  "phone": "",
+  "email": "",
+  "social": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/levioconnor"
+    }
+  ],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Levi",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

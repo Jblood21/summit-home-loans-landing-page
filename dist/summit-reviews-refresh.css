@@ -15,17 +15,7 @@
   padding-block:clamp(3rem,7vw,6rem);
 }
 
-.summit-hybrid .summit-reviews::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0 0 0 auto;
-  width:clamp(4rem,18vw,16rem);
-  background:
-    linear-gradient(90deg,var(--review-carbon) 0%,#242320de 23%,#24232036 77%,#2423204f 100%),
-    repeating-linear-gradient(90deg,
-      #201a16 0 6px,#503623 6px 8px,#926b48 8px 15px,#a17a53 15px 22px,#715037 22px 24px);
-}
+/* The vertical wood-slat strip that sat here was removed (Alan, Dec 8 2026; design review 2026-12-08 V-02). */
 
 .summit-hybrid .summit-reviews-layout{
   grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
@@ -154,7 +144,6 @@
 }
 
 @media(max-width:740px){
-  .summit-hybrid .summit-reviews::before{width:3.4rem;opacity:.52}
   .summit-hybrid .summit-reviews-layout{grid-template-columns:minmax(0,1fr);gap:1.4rem}
   .summit-hybrid .summit-reviews-copy h2{max-width:18ch}
 }

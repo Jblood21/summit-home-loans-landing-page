@@ -22,12 +22,17 @@ function mockFetch(overrides = {}) {
   const calls = [];
   const fn = async (url, init = {}) => {
     const u = String(url);
-    calls.push({url: u, init, body: init.body instanceof URLSearchParams ? Object.fromEntries(init.body) : init.body ? JSON.parse(init.body) : null});
-    for (const [part, reply] of Object.entries(overrides)) if (u.includes(part)) return reply();
+    calls.push({url: u, method: init.method || 'GET', init, body: init.body instanceof URLSearchParams ? Object.fromEntries(init.body) : init.body ? JSON.parse(init.body) : null});
+    // Override keys are part of the URL, optionally after a method: 'DELETE /tags'.
+    for (const [key, reply] of Object.entries(overrides)) {
+      const [, method, part] = key.match(/^(?:(GET|PUT|DELETE|POST) )?(.*)$/);
+      if (u.includes(part) && (!method || method === init.method)) return reply();
+    }
     if (u.includes('/contacts/upsert')) return Response.json({new: true, contact: {id: 'c-123'}}, {status: 201});
     if (u.endsWith('/tags')) return Response.json({tags: [], tagsAdded: []}, {status: 201});
     if (u.includes('/opportunities/')) return Response.json({opportunity: {id: 'o-1'}}, {status: 201});
     if (u.endsWith('/notes')) return Response.json({note: {id: 'n-1'}}, {status: 201});
+    if (u.endsWith('/contacts/c-123')) return Response.json({succeeded: true, contact: {id: 'c-123', tags: []}});
     if (u.includes('turnstile')) return Response.json({success: true});
     return new Response('not found', {status: 404});
   };
@@ -93,7 +98,7 @@ test('download request: upsert, tags, note; no opportunity; correct headers', as
   assert.equal(cf.sh_loan_purpose, 'Refinance');
   assert.equal(cf.sh_consent_email, 'Yes');
   assert.equal(cf.sh_consent_email_at, '2026-12-07T17:00:00.000Z');
-  assert.equal(cf.sh_consent_text_version, 'download-email-2026-12-v1');
+  assert.equal(cf.sh_consent_text_version, 'download-email-2026-12-v2');
   assert.equal(cf.sh_consent_page, '/refinance/');
   assert.equal(cf.sh_consent_ip, '203.0.113.9');
   assert.equal(cf.sh_utm_source, 'google');
@@ -106,9 +111,12 @@ test('download request: upsert, tags, note; no opportunity; correct headers', as
   assert.ok(note.includes(consentText('download_email', {item: 'the refinance checklist'})));
 });
 
-test('newsletter box on a download adds sh_newsletter', async () => {
-  const {fetch} = await run(downloadBody({consents: [consent('download_email'), consent('newsletter')]}));
-  assert.ok(fetch.calls[1].body.tags.includes('sh_newsletter'));
+test('email-me forms show one checkbox (Alan, 2026-12-09)', () => {
+  const src = fs.readFileSync('dist/lead-capture.mjs', 'utf8');
+  for (const fn of ['mountEmailMe', 'mountComparisonEmail']) {
+    const body = src.slice(src.indexOf('export function ' + fn)).split('\n}\n')[0];
+    assert.equal((body.match(/'data-consent':/g) || []).length, 1, fn);
+  }
 });
 
 test('rate comparison: opportunity in the borrower pipeline, sample note, mapped values', async () => {
@@ -128,7 +136,7 @@ test('rate comparison: opportunity in the borrower pipeline, sample note, mapped
   assert.deepEqual(cf.sh_loans_compared, ['FHA', 'Conventional 5% minimum']);
   const tags = fetch.calls.find(c => c.url.endsWith('/tags')).body.tags;
   for (const t of ['sh_email_rate_comparison', 'web-quote-wizard', 'purchase', 'first-time-buyer']) assert.ok(tags.includes(t), t);
-  assert.match(fetch.calls.at(-1).body.body, /hypothetical sample/);
+  assert.match(fetch.calls.find(c => c.url.endsWith('/notes')).body.body, /hypothetical sample/);
 });
 
 test('realtor signup goes to the realtor pipeline; duplicate opportunity is not an error', async () => {
@@ -144,16 +152,127 @@ test('realtor signup goes to the realtor pipeline; duplicate opportunity is not 
   assert.ok(logs.some(l => l.event === 'hl_opportunity_exists'));
 });
 
-test('phone without SMS consent blocks texts; with consent records it', async () => {
-  const base = {formId: 'quote_review', page: '/quote-review/', fields: {firstName: 'Test', email: EMAIL, phone: '(801) 555-0142'}, timing: {elapsedMs: 9000}, website: ''};
-  const a = await run({...base, consents: [consent('contact_notice')]});
-  assert.deepEqual(a.fetch.calls[0].body.dndSettings, {sms: {status: 'active'}});
+test('reverse mortgage request: borrower pipeline, Reverse purpose, home value and balance', async () => {
+  const body = {
+    formId: 'reverse_mortgage', page: '/reverse-mortgage/',
+    fields: {firstName: 'Test', email: EMAIL, zip: '84037', askingFor: 'A parent or family member', price: '520000', mortgageBalance: '85000', timeline: '3–6 months'},
+    consents: [consent('contact_notice')], timing: {elapsedMs: 20000}, website: '',
+  };
+  const {res, fetch} = await run(body);
+  assert.equal(res.status, 200);
+  assert.equal(fetch.calls.find(c => c.url.endsWith('/opportunities/')).body.pipelineId, 'pipe-b');
+  const cf = Object.fromEntries(fetch.calls[0].body.customFields.map(f => [f.key, f.fieldValue]));
+  assert.equal(cf.sh_loan_purpose, 'Reverse');
+  assert.equal(cf.sh_asking_for, 'A parent or family member');
+  assert.equal(cf.sh_price_or_value, '520000');
+  assert.equal(cf.sh_mortgage_balance, '85000');
+  const tags = fetch.calls.find(c => c.url.endsWith('/tags')).body.tags;
+  for (const t of ['web-lead', 'web-reverse-mortgage', 'reverse']) assert.ok(tags.includes(t), t);
+});
+
+// ---------- text consent ----------
+const textBody = (...boxes) => ({
+  formId: 'quote_review', page: '/quote-review/', fields: {firstName: 'Test', email: EMAIL, phone: '(801) 555-0142'},
+  consents: ['contact_notice', ...boxes].map(consent), timing: {elapsedMs: 9000}, website: '',
+});
+// A contact HighLevel already has, with this SMS status and these tags.
+const existing = (contact, more = {}) => mockFetch({
+  '/contacts/upsert': () => Response.json({new: false, contact: {id: 'c-123'}}),
+  'GET /contacts/c-123': () => Response.json({contact: {id: 'c-123', ...contact}}),
+  ...more,
+});
+const changes = fetch => fetch.calls.filter(c => ['PUT', 'DELETE'].includes(c.method));
+const fieldsOf = call => Object.fromEntries(call.body.customFields.map(f => [f.key, f.fieldValue]));
+const addedTags = fetch => fetch.calls.find(c => c.method === 'POST' && c.url.endsWith('/tags')).body.tags;
+
+test('new contact: phone without a text box blocks texts after the lead is saved; with a box nothing is blocked', async () => {
+  const a = await run(textBody());
+  assert.equal(a.fetch.calls[0].body.dndSettings, undefined, 'never in the upsert: HighLevel refuses it after a STOP');
   assert.equal(a.fetch.calls[0].body.phone, '+18015550142');
-  const b = await run({...base, consents: [consent('contact_notice'), consent('sms_question')]});
-  assert.equal(b.fetch.calls[0].body.dndSettings, undefined);
-  const cf = Object.fromEntries(b.fetch.calls[0].body.customFields.map(f => [f.key, f.fieldValue]));
-  assert.equal(cf.sh_consent_sms, 'Yes');
-  assert.ok(b.fetch.calls[1].body.tags.includes('consent-sms'));
+  assert.deepEqual(changes(a.fetch).map(c => [c.method, c.body]), [['PUT', {dndSettings: {sms: {status: 'active'}}}]]);
+  assert.equal(a.fetch.calls.at(-1).method, 'PUT');
+  const b = await run(textBody('sms_question'));
+  assert.equal(changes(b.fetch).length, 0);
+  const noPhone = await run({...textBody(), fields: {firstName: 'Test', email: EMAIL}});
+  assert.equal(changes(noPhone.fetch).length, 0);
+});
+
+test('each text box has its own tag and fields', async () => {
+  const cases = [
+    [['sms_question'], ['consent-sms'], ['sh_consent_sms']],
+    [['sms_loan_updates'], ['consent-sms-loan'], ['sh_consent_sms_loan']],
+    [['sms_question', 'sms_loan_updates'], ['consent-sms', 'consent-sms-loan'], ['sh_consent_sms', 'sh_consent_sms_loan']],
+  ];
+  for (const [boxes, tags, fields] of cases) {
+    const {fetch} = await run(textBody(...boxes));
+    assert.deepEqual(addedTags(fetch).filter(t => t.startsWith('consent-sms')).sort(), tags);
+    const cf = fieldsOf(fetch.calls[0]);
+    assert.deepEqual(Object.keys(cf).filter(k => /^sh_consent_sms(_loan|_event)?$/.test(k)).sort(), fields);
+    for (const f of fields) { assert.equal(cf[f], 'Yes'); assert.equal(cf[f + '_at'], '2026-12-07T17:00:00.000Z'); }
+  }
+});
+
+test('texted STOP before (permanent): the request is saved and nothing about texts changes', async () => {
+  for (const boxes of [[], ['sms_question']]) {
+    const {res, fetch, logs} = await run(textBody(...boxes), {fetch: existing({tags: ['consent-sms-loan'], dndSettings: {sms: {status: 'permanent'}}})});
+    assert.equal(res.status, 200);
+    assert.equal(changes(fetch).length, 0);
+    assert.ok(fetch.calls.some(c => c.url.endsWith('/opportunities/')));
+    assert.ok(logs.some(l => l.event === 'hl_text_consent_ok' && l.result === 'opted_out'));
+  }
+});
+
+test('texts blocked, box ticked now: only that consent comes back, and texts are unblocked last', async () => {
+  const {fetch} = await run(textBody('sms_question'), {fetch: existing({tags: ['consent-sms', 'consent-sms-loan'], dndSettings: {sms: {status: 'active'}}})});
+  const [del, put, ...rest] = changes(fetch);
+  assert.equal(rest.length, 0);
+  assert.equal(del.method, 'DELETE');
+  assert.deepEqual(del.body.tags, ['consent-sms-loan', 'consent-sms-event-reminders']);
+  assert.deepEqual(fieldsOf(put), {sh_consent_sms_loan: 'No', sh_consent_sms_event: 'No'});
+  assert.deepEqual(put.body.dndSettings, {sms: {status: 'inactive'}});
+  // If the old tags can't be removed, texts stay blocked and the lead still succeeds.
+  const f = existing({dndSettings: {sms: {status: 'active'}}}, {'DELETE /tags': () => new Response('{}', {status: 500})});
+  const bad = await run(textBody('sms_question'), {fetch: f});
+  assert.equal(bad.res.status, 200);
+  assert.ok(!changes(f).some(c => c.method === 'PUT'));
+  assert.ok(bad.logs.some(l => l.event === 'hl_text_consent_failed' && l.step === 'end_tags'));
+});
+
+test('everything blocked by the global switch: the switch is left alone', async () => {
+  const {fetch} = await run(textBody('sms_loan_updates'), {fetch: existing({dnd: true, tags: ['consent-sms']})});
+  const put = changes(fetch).find(c => c.method === 'PUT').body;
+  assert.equal(put.dnd, undefined);
+  assert.equal(put.dndSettings, undefined);
+  const none = await run(textBody(), {fetch: existing({dnd: true})});
+  assert.equal(changes(none.fetch).length, 0);
+});
+
+test('existing contact, no box ticked: earlier consent is kept; without one, texts are blocked', async () => {
+  for (const tag of ['consent-sms', 'consent-sms-loan', 'consent-sms-event-reminders']) {
+    const kept = await run(textBody(), {fetch: existing({tags: [tag]})});
+    assert.equal(changes(kept.fetch).length, 0, tag);
+  }
+  const blocked = await run(textBody(), {fetch: existing({tags: ['web-lead']})});
+  assert.deepEqual(changes(blocked.fetch).map(c => c.body), [{dndSettings: {sms: {status: 'active'}}}]);
+  const already = await run(textBody(), {fetch: existing({dndSettings: {sms: {status: 'active'}}})});
+  assert.equal(changes(already.fetch).length, 0);
+});
+
+test('text consent step failing never fails the lead', async () => {
+  for (const reply of [() => new Response('{}', {status: 401}), () => { throw new TypeError('network'); }, () => Response.json({})]) {
+    const {res, fetch, logs} = await run(textBody('sms_question'), {fetch: existing({}, {'GET /contacts/c-123': reply})});
+    assert.equal(res.status, 200);
+    assert.equal(changes(fetch).length, 0);
+    assert.ok(logs.some(l => l.event === 'hl_text_consent_failed'));
+    for (const secret of [EMAIL, '555', 'test-token']) assert.ok(!JSON.stringify(logs.map(({requestId, ...l}) => l)).includes(secret));
+  }
+});
+
+test('sh_new_request goes on every form with an opportunity, and only those', () => {
+  for (const [id, form] of Object.entries(FORMS)) {
+    const tags = buildTags({formId: id, form, values: {}, consents: []});
+    assert.equal(tags.includes('sh_new_request'), Boolean(form.opportunity), id);
+  }
 });
 
 test('validation: required fields, unknown fields, stale consent, sms without phone', () => {
@@ -267,7 +386,7 @@ test('consent wording matches docs/compliance/policy-notes.md', () => {
 
 test('form pages load the module, keep downloads open and still block network calls', () => {
   const pages = {
-    'buyer-resources': 5, refinance: 1, 'reverse-mortgage': 1, 'quote-review': 1, 'mortgage-rates': 0,
+    'buyer-resources': 5, refinance: 1, 'reverse-mortgage': 1, 'quote-review': 1, 'mortgage-rates': 0, 'get-started': 0,
   };
   for (const [route, slots] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join('dist', route, 'index.html'), 'utf8');
@@ -284,6 +403,17 @@ test('form pages load the module, keep downloads open and still block network ca
   assert.ok(fs.readFileSync('dist/mortgage-rates/index.html', 'utf8').includes('data-lead-email-comparison'));
 });
 
+test('get-started has the contact form with both text boxes, optional, and keeps the phone and email links', () => {
+  const html = fs.readFileSync('dist/get-started/index.html', 'utf8');
+  const card = html.slice(html.indexOf('<section id="question"'), html.indexOf('<section id="advisor"'));
+  assert.match(card, /<form [^>]*data-lead-form="contact"[^>]*hidden>/);
+  for (const k of ['sms_question', 'sms_loan_updates', 'contact_notice']) assert.ok(card.includes(`<div data-consent="${k}"></div>`), k);
+  assert.ok(card.includes('href="tel:+18018558535"') && card.includes('href="mailto:'));
+  const form = FORMS.contact;
+  for (const [, name] of card.matchAll(/ name="([^"]+)"/g)) assert.ok([...form.required, ...form.optional].includes(name), name);
+  for (const [, v] of card.matchAll(/<option value="([^"]+)"/g)) assert.ok(FIELDS.loanPurpose.options.includes(v), v);
+});
+
 test('no secrets in the repo files for leads', () => {
   const ex = fs.readFileSync('.env.example', 'utf8');
   assert.match(ex, /^LEADS_ENABLED=false$/m);
@@ -295,8 +425,42 @@ test('no secrets in the repo files for leads', () => {
   assert.ok(!/leadconnectorhq|HIGHLEVEL_TOKEN|Bearer/.test(client), 'no HighLevel endpoint or token in browser code');
 });
 
+test('a $0 mortgage balance is accepted; a $0 home value is not (N19)', () => {
+  const send = fields => validateLead({formId: 'reverse_mortgage', fields: {firstName: 'Test', email: EMAIL, ...fields}, consents: [consent('contact_notice')]});
+  const ok = send({mortgageBalance: '0'});
+  assert.equal(ok.ok, true, JSON.stringify(ok));
+  assert.equal(ok.lead.values.mortgageBalance, 0);
+  assert.equal(send({mortgageBalance: '-1'}).fields.mortgageBalance, 'invalid');
+  assert.equal(send({price: '0'}).fields.price, 'invalid');
+});
+
 test('note and tags helpers are stable for the newsletter form', () => {
   const lead = validateLead({formId: 'newsletter', fields: {email: EMAIL}, consents: [consent('newsletter')]}).lead;
   assert.deepEqual(buildTags(lead).sort(), ['consent-email-only', 'sh_newsletter']);
-  assert.match(buildNote(lead, {consentAt: 't', requestId: 'r'}), /newsletter-2026-12-v1/);
+  assert.match(buildNote(lead, {consentAt: 't', requestId: 'r'}), /newsletter-2026-12-v2/);
+});
+
+test('first-touch attribution keeps ad click ids and drops email-like values', async () => {
+  const {data, fetch} = await run(downloadBody({attribution: {
+    landingPage: '/refinance/', utm_source: 'google', utm_campaign: 'name@example.com',
+    gbraid: 'g-123', wbraid: 'w-456', msclkid: 'm-789', fbclid: 'not-kept',
+  }}));
+  assert.equal(data.ok, true);
+  const cf = Object.fromEntries(fetch.calls[0].body.customFields.map(f => [f.key, f.fieldValue]));
+  assert.equal(cf.sh_gbraid, 'g-123');
+  assert.equal(cf.sh_wbraid, 'w-456');
+  assert.equal(cf.sh_msclkid, 'm-789');
+  assert.equal(cf.sh_utm_campaign, undefined, 'email-like UTM value must be dropped');
+  assert.equal(cf.sh_fbclid, undefined, 'keys outside the allowlist are ignored');
+});
+
+test('homepage newsletter signup uses the HighLevel lead path, not the old preview stub', () => {
+  const html = fs.readFileSync('dist/index.html', 'utf8');
+  assert.ok(html.includes('<script type="module" src="/lead-capture.mjs"></script>'));
+  assert.ok(!html.includes('/summit-newsletter.mjs'));
+  assert.match(html, /<form data-lead-form="newsletter"[^>]*hidden>/);
+  assert.match(html, /name="email"/);
+  assert.ok(html.includes('data-consent="newsletter"'));
+  const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.ok(!/connect-src [^;]*'self'/.test(csp), 'connect-src stays closed while leads are off');
 });

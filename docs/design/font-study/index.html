@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Summit font study, December 2026 (internal)</title>
+<!-- Study only. Google Fonts is loaded here for comparison; the live site must self-host woff2 files. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Work+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400..600&family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#183146; --navy:#10253A; --muted:#48535C; --charcoal:#242320;
+  --paper:#FCFAF7; --stone:#F4F2EE; --rule:#DAD4CA; --hover:#EEEAE3;
+  --oak:#C4A17B; --brass:#DFB985; --clay:#864E40; --cta:#195480; --cta-hover:#103C5D;
+  --cream:#F3E3C8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.study-head{max-width:1360px;margin:0 auto;padding:32px 24px 8px}
+.study-head h1{font:600 28px/1.2 system-ui,"Segoe UI",Arial,sans-serif;margin:0 0 6px}
+.study-head p{margin:0 0 6px;color:var(--muted);max-width:90ch;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.legend b{display:inline-block;min-width:1.6em;text-align:center;background:var(--ink);color:#fff;border-radius:4px;margin-right:4px}
+.metrics{max-width:1360px;margin:0 auto;padding:8px 24px 0;overflow-x:auto}
+.metrics table{border-collapse:collapse;font-size:13.5px;min-width:720px;width:100%}
+.metrics th,.metrics td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.metrics td.n{font-variant-numeric:tabular-nums;text-align:right}
+.metrics caption{text-align:left;font-weight:600;padding:8px 0}
+
+.row{max-width:1360px;margin:0 auto;padding:28px 24px 8px}
+.row>h2{font:600 13px/1.2 system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;border-top:2px solid var(--ink);padding-top:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.row{padding:22px 12px 6px}.study-head,.metrics{padding-left:12px;padding-right:12px}}
+
+/* ---------- One panel = one pairing. Each panel is a container so the scale responds to its own width. ---------- */
+.p{container-type:inline-size;position:relative;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff;
+   font-family:var(--body);font-size:var(--body-size);line-height:var(--body-lh);font-weight:400;color:var(--ink)}
+.p .tag{position:absolute;top:8px;right:8px;z-index:3;font:600 12px/1 system-ui,"Segoe UI",Arial,sans-serif;background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.p :where(h1,h2,h3,.h1){font-family:var(--head);font-weight:var(--head-w);letter-spacing:var(--head-track);margin:0;text-wrap:balance;font-optical-sizing:auto}
+.p h1,.p .h1{font-size:var(--fs-h1);line-height:var(--h1-lh)}
+.p h2{font-size:var(--fs-h2);line-height:var(--h2-lh)}
+.p h3{font-size:var(--fs-h3);line-height:1.15}
+.p h4{font-family:var(--h4-font);font-weight:var(--h4-w);font-size:var(--fs-h4);line-height:1.3;margin:0;letter-spacing:0}
+.p p{margin:0 0 .8em}
+.p small,.p .small{font-size:var(--fs-small);line-height:1.45}
+
+/* Pairing A: current, Oswald 500 + Work Sans */
+.pA{--head:"Oswald","Arial Narrow",sans-serif;--head-w:500;--head-track:-.012em;--h1-lh:1.03;--h2-lh:1.08;
+    --body:"Work Sans",Arial,sans-serif;--body-size:16px;--body-lh:1.6;--h4-font:var(--body);--h4-w:600;--strong:600;
+    --fs-h1:clamp(2.6rem,1.9rem + 5.6cqi,5rem);--fs-h2:clamp(1.9rem,1.5rem + 2.6cqi,3rem);--fs-h3:clamp(1.25rem,1.1rem + 1cqi,1.6rem);--fs-h4:1.125rem;--fs-small:.875rem}
+/* Pairing B: skill pair, Source Serif 4 600 + Source Sans 3 */
+.pB{--head:"Source Serif 4",Georgia,serif;--head-w:600;--head-track:-.01em;--h1-lh:1.04;--h2-lh:1.1;
+    --body:"Source Sans 3",Arial,sans-serif;--body-size:17px;--body-lh:1.55;--h4-font:var(--body);--h4-w:600;--strong:600;
+    --fs-h1:clamp(2.4rem,1.7rem + 5cqi,4.5rem);--fs-h2:clamp(1.75rem,1.4rem + 2.3cqi,2.75rem);--fs-h3:clamp(1.25rem,1.1rem + 1cqi,1.55rem);--fs-h4:1.125rem;--fs-small:.9375rem}
+/* Pairing C: inspired by what Alan likes on the reference site: tall condensed signage headline, roomy body, one superfamily */
+.pC{--head:"Barlow Condensed","Arial Narrow",sans-serif;--head-w:600;--head-track:-.005em;--h1-lh:1.0;--h2-lh:1.05;
+    --body:"Barlow",Arial,sans-serif;--body-size:17px;--body-lh:1.55;--h4-font:var(--body);--h4-w:600;--strong:600;
+    --fs-h1:clamp(2.8rem,2rem + 6cqi,5.4rem);--fs-h2:clamp(2rem,1.6rem + 2.8cqi,3.2rem);--fs-h3:clamp(1.35rem,1.15rem + 1.1cqi,1.75rem);--fs-h4:1.125rem;--fs-small:.9375rem}
+/* Pairing D: recommended, Oswald 500 + Source Sans 3 */
+.pD{--head:"Oswald","Arial Narrow",sans-serif;--head-w:500;--head-track:-.012em;--h1-lh:1.03;--h2-lh:1.08;
+    --body:"Source Sans 3",Arial,sans-serif;--body-size:17px;--body-lh:1.55;--h4-font:var(--body);--h4-w:600;--strong:600;
+    --fs-h1:clamp(2.6rem,1.9rem + 5.6cqi,5rem);--fs-h2:clamp(1.9rem,1.5rem + 2.6cqi,3rem);--fs-h3:clamp(1.25rem,1.1rem + 1cqi,1.6rem);--fs-h4:1.1875rem;--fs-small:.9375rem}
+/* D only: Source Sans 3 reads a touch light on the dark photo and charcoal, so text on dark surfaces runs at 450 */
+.pD :is(.hero p,.act small,.foot){font-weight:450}
+@container (min-width:600px){
+  .pB,.pC,.pD{--body-size:18px}
+  .pA{--body-size:17px}
+}
+
+/* Hero */
+.hero{min-height:440px;color:#fff;padding:64px 28px 28px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(90deg,rgba(16,37,58,.94) 0%,rgba(16,37,58,.82) 48%,rgba(16,37,58,.25) 100%),url("../../../dist/images/city-tour.webp") right center/cover,#10253A}
+.hero h1{color:#fff;max-width:13ch}
+.hero h1 span{display:block;color:var(--cream)}
+.hero p{max-width:40ch;margin:16px 0 18px;line-height:1.5}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@container (max-width:560px){.actions{grid-template-columns:1fr}.hero{padding:56px 18px 20px}}
+.act{display:block;text-decoration:none;color:#fff;background:var(--cta);border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:10px 12px;min-height:44px}
+.act b{display:block;font-weight:600;font-size:1.0625em;line-height:1.25}
+.act small{display:block;font-weight:400;color:#E6EEF4;margin-top:2px}
+
+/* Section heading + paragraph on brick */
+.brick{padding:28px;background:url("../../../dist/images/summit-brick.webp") center/cover,#864E40}
+.brick .panel{background:#fff;border-radius:6px;padding:24px 24px 14px;max-width:640px}
+.brick h2{margin-bottom:.35em}
+.brick p{max-width:62ch;color:var(--ink)}
+@container (max-width:560px){.brick{padding:18px 12px}.brick .panel{padding:20px 16px 8px}}
+
+/* Quote table */
+.quote{padding:24px;background:var(--stone)}
+.quote h3{margin-bottom:4px}
+.flag{display:inline-block;font-size:var(--fs-small);font-weight:600;color:var(--clay);border:1px solid var(--clay);border-radius:4px;padding:1px 8px;margin:0 0 10px}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;font-variant-numeric:tabular-nums lining-nums}
+.tbl caption{text-align:left;font-size:var(--fs-small);color:var(--muted);padding:0 0 6px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}
+.tbl thead th{font-weight:600;font-size:var(--fs-small);color:var(--muted);background:var(--paper)}
+.tbl tbody td:first-child{font-weight:600}
+.tbl tr.total td{font-weight:600;border-top:2px solid var(--oak);background:var(--paper)}
+.quote .note{margin:8px 0 0;color:var(--muted)}
+/* Phone: the option name gets its own line, the four figures sit in a grid under it */
+@container (max-width:560px){.quote{padding:18px 10px}
+  .tbl,.tbl thead,.tbl tbody{display:block}.tbl caption{display:block}
+  .tbl tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+  .tbl th,.tbl td{padding:6px 8px;border:0}
+  .tbl thead th{white-space:normal;line-height:1.2}
+  .tbl thead th:first-child{display:none}
+  .tbl td:first-child{grid-column:1/-1;padding-bottom:0}
+  .tbl tr.total td:empty{visibility:hidden}}
+
+/* Buttons */
+.btns{padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--paper)}
+.btn{font:inherit;font-weight:600;font-size:1rem;line-height:1.2;border-radius:6px;padding:12px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn-primary{background:var(--cta);color:#fff;border:1px solid var(--cta)}
+.btn-secondary{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn-dark{background:var(--charcoal);color:#fff;border:1px solid var(--charcoal)}
+.btn-link{color:var(--cta);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.field{flex:1 1 100%;display:grid;gap:4px;max-width:420px}
+.field label{font-weight:600}
+.field input{font:inherit;font-size:max(16px,1em);padding:10px 12px;border:1px solid #8C969E;border-radius:6px;min-height:44px;font-variant-numeric:tabular-nums}
+.field small{color:var(--muted)}
+
+/* City guide */
+.city{padding:24px;background:#fff}
+.city .kicker{font-size:var(--fs-small);color:var(--muted);margin:0 0 4px}
+.city h2{font-size:var(--fs-h2-read,clamp(1.6rem,1.3rem + 1.6cqi,2.25rem));margin-bottom:.4em}
+.city p{max-width:68ch}
+.city dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0 0;max-width:68ch}
+.city dt{font-weight:600}
+.city dd{margin:0;font-variant-numeric:tabular-nums}
+@container (max-width:560px){.city{padding:20px 16px}.city dl{grid-template-columns:1fr;gap:0}.city dd{margin-bottom:8px}}
+
+/* Footer */
+.foot{background:var(--charcoal);color:#E9E4DC;padding:24px;font-size:var(--fs-small)}
+.foot .brand{font-family:var(--head);font-weight:var(--head-w);font-size:1.6rem;line-height:1.1;color:#fff;margin:0 0 6px;letter-spacing:var(--head-track)}
+.foot .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0}
+.foot h4{color:#fff;margin-bottom:4px;font-size:1rem}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin:0 0 4px}
+.foot a{color:#E9E4DC;text-underline-offset:3px}
+.foot .legal{border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin:0;color:#CFC8BD}
+@container (max-width:560px){.foot .cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="study-head">
+  <h1>Summit font study: four pairings, same content</h1>
+  <p>Internal design study, December 8, 2026. Not a site page. Every panel uses the same colors, spacing and copy; only the fonts and their sizes change. Prices in the table are made-up examples, not offers.</p>
+  <p>Fonts load from Google Fonts for this study only. The live site self-hosts woff2 files. Panels set their type from their own width, so the 390px screenshot shows the phone sizes and the 1440px one shows roughly tablet sizes in each half.</p>
+  <ul class="legend">
+    <li><b>A</b>Current: Oswald 500 + Work Sans</li>
+    <li><b>B</b>Style-skill pair: Source Serif 4 + Source Sans 3</li>
+    <li><b>C</b>Reference-site inspired: Barlow Condensed + Barlow</li>
+    <li><b>D</b>Recommended: Oswald 500 + Source Sans 3</li>
+  </ul>
+</header>
+
+<section class="metrics" aria-label="Measured body-font numbers">
+  <table id="m">
+    <caption>Measured in this browser after the fonts loaded (body face at the panel's phone size)</caption>
+    <thead><tr><th>Pairing</th><th>Body font</th><th class="n">Body px (phone)</th><th class="n">x-height, % of size</th><th class="n">Characters per line, 354px column</th><th>Tabular figures</th><th>Default figures</th></tr></thead>
+    <tbody><tr><td colspan="7">Measuring…</td></tr></tbody>
+  </table>
+</section>
+
+<!-- ============ 1. Homepage hero ============ -->
+<section class="row"><h2>1. Homepage hero</h2><div class="grid" data-block="hero"></div></section>
+<!-- ============ 2. Section heading + paragraph ============ -->
+<section class="row"><h2>2. Section heading and paragraph (on the office brick)</h2><div class="grid" data-block="brick"></div></section>
+<!-- ============ 3. Quote result table ============ -->
+<section class="row"><h2>3. Quote result table with numbers</h2><div class="grid" data-block="quote"></div></section>
+<!-- ============ 4. Buttons and a field ============ -->
+<section class="row"><h2>4. Buttons and a form field</h2><div class="grid" data-block="btns"></div></section>
+<!-- ============ 5. City guide ============ -->
+<section class="row"><h2>5. City guide paragraph</h2><div class="grid" data-block="city"></div></section>
+<!-- ============ 6. Footer ============ -->
+<section class="row"><h2>6. Footer</h2><div class="grid" data-block="foot"></div></section>
+
+<template id="t-hero">
+  <div class="hero">
+    <h1>Hometown service. <span>Wholesale pricing.</span></h1>
+    <p>There’s a lot to think about when you’re buying a home. We’ll help you compare what you’d pay each month and how much you’d need at closing.</p>
+    <div class="actions">
+      <a class="act" href="#"><b>Apply Here</b><small>Call us for a secure application link.</small></a>
+      <a class="act" href="#"><b>Ask a Question</b><small>Call or email our local team.</small></a>
+      <a class="act" href="#"><b>Meet with an Advisor</b><small>Try the sample calendar. Nothing gets booked.</small></a>
+    </div>
+  </div>
+</template>
+
+<template id="t-brick">
+  <div class="brick"><div class="panel">
+    <h2>Want a second opinion on your quote?</h2>
+    <p>Send us the Loan Estimate you already have. We’ll go through the rate, the fees and the cash to close line by line, and tell you plainly whether we can do better. If we can’t, we’ll say so.</p>
+  </div></div>
+</template>
+
+<template id="t-quote">
+  <div class="quote">
+    <h3>Your comparison</h3>
+    <p class="flag">Example only</p>
+    <table class="tbl">
+      <caption>$400,000 purchase, 10% down, Davis County. Hypothetical figures.</caption>
+      <thead><tr><th scope="col">Option</th><th scope="col">Rate</th><th scope="col">APR</th><th scope="col">Monthly</th><th scope="col">Cash to close</th></tr></thead>
+      <tbody>
+        <tr><td>30-year fixed</td><td>6.375%</td><td>6.512%</td><td>$2,245.93</td><td>$48,110</td></tr>
+        <tr><td>FHA 30-year</td><td>5.990%</td><td>6.871%</td><td>$2,156.08</td><td>$31,744</td></tr>
+        <tr><td>15-year fixed</td><td>5.750%</td><td>5.938%</td><td>$2,989.41</td><td>$47,019</td></tr>
+        <tr class="total"><td>Difference, 30-year vs FHA</td><td></td><td></td><td>$89.85</td><td>$16,366</td></tr>
+      </tbody>
+    </table>
+    <p class="note small">Rate and APR carry equal weight. 1 l I 0 O 8 B 5 S: check these at arm’s length on a phone.</p>
+  </div>
+</template>
+
+<template id="t-btns">
+  <div class="btns">
+    <a class="btn btn-primary" href="#">See my numbers</a>
+    <a class="btn btn-secondary" href="#">Call Summit</a>
+    <a class="btn btn-dark" href="#">Send my quote</a>
+    <a class="btn-link" href="#">See rate assumptions</a>
+    <div class="field">
+      <label for="x">Monthly take-home pay</label>
+      <input id="x" value="$6,850">
+      <small>What actually lands in your account after taxes and deductions.</small>
+    </div>
+  </div>
+</template>
+
+<template id="t-city">
+  <div class="city">
+    <p class="kicker">Utah city guides</p>
+    <h2>Buying a home in Kaysville</h2>
+    <p>Kaysville sits between Layton and Farmington along I-15, with older streets near Main Street and newer subdivisions toward the east bench. Many buyers here are moving up from a first home, so timing a sale and a purchase together comes up often. We can walk you through what that looks like before you list.</p>
+    <dl>
+      <dt>Our office</dt><dd>Kaysville, Utah</dd>
+      <dt>Nearby guides</dt><dd>Layton, Farmington, Fruit Heights, Centerville</dd>
+      <dt>Common loans</dt><dd>Conventional, FHA, VA (Hill AFB is about 15 minutes north)</dd>
+    </dl>
+  </div>
+</template>
+
+<template id="t-foot">
+  <div class="foot">
+    <p class="brand">Summit Home Loans</p>
+    <div class="cols">
+      <div><h4>Buy</h4><ul><li><a href="#">First-time buyers</a></li><li><a href="#">Buy before you sell</a></li><li><a href="#">VA home loans</a></li></ul></div>
+      <div><h4>Tools</h4><ul><li><a href="#">Home Plan</a></li><li><a href="#">Compare Loan Estimates</a></li><li><a href="#">Mortgage rates</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Kaysville, Utah</li><li><a href="#">801-555-0123</a></li><li><a href="#">Client help</a></li></ul></div>
+    </div>
+    <p class="legal">NMLS #000000. Equal Housing Opportunity. Rates and terms are examples and are not an offer to lend.</p>
+  </div>
+</template>
+
+<script>
+const pairs=[["A","pA"],["B","pB"],["C","pC"],["D","pD"]];
+document.querySelectorAll(".grid[data-block]").forEach(g=>{
+  const t=document.getElementById("t-"+g.dataset.block);
+  pairs.forEach(([k,c])=>{const d=document.createElement("div");d.className="p "+c;d.innerHTML='<span class="tag">'+k+'</span>';d.appendChild(t.content.cloneNode(true));g.appendChild(d);});
+});
+const info={A:["Work Sans",16],B:["Source Sans 3",17],C:["Barlow",17],D:["Source Sans 3",17]};
+document.fonts.ready.then(()=>{
+  const c=document.createElement("canvas").getContext("2d");
+  const sample="Buying a home is one of the biggest decisions you will make, and we will walk you through each number before you sign anything at all. ";
+  const span=document.createElement("span");span.style.cssText="position:absolute;visibility:hidden;white-space:nowrap";document.body.appendChild(span);
+  const w=(fam,px,txt,feat)=>{span.style.font=`400 ${px}px "${fam}"`;span.style.fontVariantNumeric=feat;span.textContent=txt;return span.getBoundingClientRect().width};
+  const rows=pairs.map(([k])=>{
+    const [fam,px]=info[k];
+    c.font=`400 1000px "${fam}"`;const xh=c.measureText("x").actualBoundingBoxAscent/10;
+    const per=w(fam,px,sample.repeat(3),"normal")/(sample.length*3);const cpl=Math.round(354/per);
+    const t1=w(fam,px,"1111111111","tabular-nums"),t0=w(fam,px,"0000000000","tabular-nums"),t8=w(fam,px,"8888888888","tabular-nums");
+    const tab=Math.abs(t1-t0)<0.5&&Math.abs(t8-t0)<0.5;
+    const p1=w(fam,px,"1111111111","normal"),p0=w(fam,px,"0000000000","normal");
+    const def=Math.abs(p1-p0)<0.5?"tabular by default":"proportional by default";
+    return `<tr><td>${k}</td><td>${fam}</td><td class="n">${px}</td><td class="n">${xh.toFixed(1)}</td><td class="n">${cpl}</td><td>${tab?"Yes (tnum works)":"No"}</td><td>${def}</td></tr>`;
+  });
+  document.querySelector("#m tbody").innerHTML=rows.join("");
+  document.documentElement.dataset.ready="1";
+});
+</script>
+</body>
+</html>

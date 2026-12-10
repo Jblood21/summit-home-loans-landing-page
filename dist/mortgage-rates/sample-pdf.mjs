@@ -1,4 +1,4 @@
-import {quoteReport,money,titleNote} from './quote-report.mjs';
+import {quoteReport,money} from './quote-report.mjs';
 import {logo} from './report-logo.mjs';
 import {reportFonts} from './report-type.mjs';
 const ENCODER=new TextEncoder();
@@ -10,6 +10,15 @@ function literal(value){
   return String(value??'').replace(/[\r\n\t]+/g,' ').replace(/[‘’]/g,"'").replace(/[“”]/g,'"')
     .replace(/[–—]/g,'-').replace(/[^\x20-\x7e•·]/g,'').replace(/[\\()]/g,'\\$&')
     .replace(/•/g,'\\225').replace(/·/g,'\\267');
+}
+const textWidth=(s,size,font=0)=>[...literal(s).replace(/\\([\\()])/g,'$1')].reduce((sum,c)=>sum+(reportFonts[font].widths[c.charCodeAt(0)-32]??540),0)*size/1000;
+function wrap(text,size,max,font=0){
+  const lines=[''];
+  for(const word of text.split(' ')){
+    const i=lines.length-1, next=[lines[i],word].filter(Boolean).join(' ');
+    if(lines[i]&&textWidth(next,size,font)>max)lines.push(word);else lines[i]=next;
+  }
+  return lines;
 }
 function addPdf(content){
   const font=(id,descriptor)=>'<< /Type /Font /Subtype /TrueType /BaseFont /'+reportFonts[id].name+' /FirstChar 32 /LastChar 255 /Widths ['+reportFonts[id].widths.join(' ')+'] /Encoding /WinAnsiEncoding /FontDescriptor '+descriptor+' 0 R >>';
@@ -60,10 +69,16 @@ export function buildSamplePdf(quote){
   put(left+10,661,'SAMPLE ONLY • NOT A LIVE QUOTE',9.4,true,blue);
   put(left,636,'LOAN ASSUMPTIONS',12,'heading');
   rect(left,590,width,37,cloud);
+  // Five assumptions, or six with the loan program: each column is as wide as its text needs, and the rest is shared out.
+  const needs=report.summary.map(([k,v])=>Math.max(textWidth(k.toUpperCase(),7.2,1),textWidth(v,10.2,1)));
+  const spare=(width-needs.reduce((a,b)=>a+b,0))/needs.length;
+  let x=left;
   report.summary.forEach(([k,v],i)=>{
-    const x=left+i*(width/5);if(i)line(x,596,x,621);
-    put(x+9,613,k.toUpperCase(),7.5,true,gray);
-    put(x+9,599,truncate(v,20),10.2,true);
+    const at=Number((x+Math.min(9,spare/2)).toFixed(2));
+    if(i)line(Number(x.toFixed(2)),596,Number(x.toFixed(2)),621);
+    put(at,613,k.toUpperCase(),7.2,true,gray);
+    put(at,599,v,10.2,true);
+    x+=needs[i]+spare;
   });
   function table(title,top,rows,details){
     put(left,top,title,13,'heading');top-=8;
@@ -73,36 +88,38 @@ export function buildSamplePdf(quote){
       put(at(i),top-11,'Loan '+(i+1),9.9,true,white);
       put(at(i),top-22,truncate(report.labels[i],options.length===3?26:41),7.8,false,white);
     });
-    // Tighten rows when itemized fees make the report longer, so it stays on one page.
-    const count=report.payment.length+report.closing.length;
-    const rowH=count>24?12.9:count>19?14.2:15.4;
+    let y=top-28;
     rows.forEach(({title,values,style},j)=>{
-      const y=Number((top-28-(j+1)*rowH).toFixed(2));
+      // A title too long for its column takes a second line.
+      const titleLines=wrap(title,8.9,label-16,style?1:0), rowH=16+(titleLines.length-1)*10;
+      y=Number((y-rowH).toFixed(2));
       if(style==='total'||style==='rate')rect(left,y,width,rowH,style==='total'?pale:cloud);
       else if(j%2===0)rect(left,y,width,rowH,'0.976 0.982 0.988');
       line(left,y,right,y);
-      put(left+9,y+4.8,title,8.9,!!style);
-      values.forEach((v,i)=>put(at(i),y+4.8,truncate(v,options.length===3?25:38),style==='total'?10.5:9.1,!!style));
+      titleLines.forEach((text,i)=>put(left+9,Number((y+4.8+(titleLines.length-1-i)*10).toFixed(2)),text,8.9,!!style));
+      values.forEach((v,i)=>put(at(i),Number((y+4.8+(titleLines.length-1)*5).toFixed(2)),truncate(v,options.length===3?25:38),style==='total'?10.5:9.1,!!style));
     });
-    const bottom=Number((top-28-rows.length*rowH).toFixed(2));
+    const bottom=y;
     for(let i=0;i<options.length;i++){const x=at(i)-11;line(x,bottom,x,top-28);}
     return bottom;
   }
-  const afterPayment=table('MONTHLY PAYMENT COMPARISON',568,report.payment,'Loan details');
-  const afterClosing=table('ESTIMATED CASH TO CLOSE',afterPayment-24,report.closing,'Closing cost details');
-  rect(left,afterClosing-56,width,40,cloud);
-  rect(left,afterClosing-56,3,40,blue);
-  put(left+11,afterClosing-30,'WHAT STANDS OUT',9.1,true,blue);
-  const lines=[''];
-  for(const word of report.takeaway.split(' ')){
-    const i=lines.length-1, next=[lines[i],word].filter(Boolean).join(' ');
-    const textWidth=[...next].reduce((sum,c)=>sum+(reportFonts[0].widths[c.charCodeAt(0)-32]??540),0)*.0091;
-    if(lines[i]&&textWidth>width-24)lines.push(word);else lines[i]=next;
+  const afterTable=table('MONTHLY PAYMENT COMPARISON',568,report.payment,'Loan details');
+  // Credit band, rate date and the rate-change line sit directly under the options, as on screen.
+  // The line about what the payment leaves out is as prominent as the table.
+  let link=afterTable-14;
+  for(const text of report.rateNotes){
+    const main=text===report.paymentNote, size=main?9.1:8.6;
+    for(const part of wrap(text,size,width,main?1:0)){put(left,Number(link.toFixed(2)),part,size,main,main?navy:gray);link-=main?12:11.5;}
+    if(main)link-=2;
   }
-  lines.forEach((line,i)=>put(left+11,afterClosing-43-i*10,line,9.1));
-  if(report.partial)put(left,afterClosing-72,'* Monthly payment excludes taxes, insurance or HOA dues not entered.',8.3,false,gray);
-  put(left,afterClosing-(report.partial?85:72),'Cash to close excludes unlisted prepaids and initial escrow. Sample only; not an offer, approval or rate lock.',8.1,false,gray);
-  put(left,afterClosing-(report.partial?97:84),titleNote,8.1,false,gray);
+  link=Number(link.toFixed(2));
+  put(left,link,'See rate assumptions: summithomeloans.com/rate-assumptions/',8.6,true,blue);
+  const box=link-14;
+  rect(left,box-40,width,40,cloud);
+  rect(left,box-40,3,40,blue);
+  put(left+11,box-14,'WHAT STANDS OUT',9.1,true,blue);
+  wrap(report.takeaway,9.1,width-24).forEach((text,i)=>put(left+11,box-27-i*10,text,9.1));
+  put(left,box-56,'Sample only; not an offer, approval or rate lock.',8.1,false,gray);
   line(left,54,right,54,navy);
   put(left,37,'Summit Home Loans',10,true);
   put(176,37,'801-855-8535  |  summithomeloans.com',9,false,gray);

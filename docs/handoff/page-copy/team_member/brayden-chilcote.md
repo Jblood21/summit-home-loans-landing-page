@@ -19,7 +19,7 @@ NMLS #1814121
 
 ### Ask a question
 
-Email Brayden with your mortgage question.
+Send your question straight to Brayden.
 - [Email Brayden](mailto:brayden@summithomeloans.com?subject=Mortgage%20question%20for%20Brayden%20Chilcote)
 
 ### Meet with Brayden

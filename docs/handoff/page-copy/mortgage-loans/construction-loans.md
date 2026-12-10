@@ -11,9 +11,9 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 If you’re buying a lot and hiring a builder, work out how the build gets paid for and what the mortgage looks like when you move in. The two stages have different costs and deadlines.
 
-### Who this loan may fit
+### Are you building a home?
 
-You own or are considering a lot and plan to hire a builder, or you’re comparing financing for a custom build with buying a finished home from a builder.
+Start here if you own a lot or have one in mind and plan to hire a builder. It also helps if you’re weighing a custom build against a finished home from a builder.
 
 ### What to compare
 
@@ -38,12 +38,11 @@ Last checked December 7, 2026.
 - Fannie Mae: construction-to-permanent financing and one or two closings
 - Fannie Mae: single-closing construction loan rules
 
-### How Summit can help
+### Where to start with us
 
 Tell us where you are with the lot and builder. We can discuss which financing structures to compare and what needs to be confirmed before you commit to land or sign a build contract.
 
 #### What to have ready
 
 Bring the lot address, price or payoff if you own it, your builder’s preliminary bid, and a rough schedule. Ask for a side-by-side estimate of cash at the start, payments during the build, and the mortgage after completion.
-- [Talk to a Summit advisor](tel:+18018558535)
-- [Prepare a rate quote](/#rate-quote)
+- [Call Summit](tel:+18018558535)

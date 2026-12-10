@@ -42,6 +42,7 @@
 .j-end-grid{display:grid;grid-template-columns:1fr auto;gap:1.35rem;align-items:center}
 .j-number{display:block;width:fit-content;margin:.65rem auto 0}
 @media(max-width:760px){.j-hero-grid,.j-tool-grid,.j-end-grid,.j-comparison{grid-template-columns:1fr}.j-page .j-hero h1{max-width:17ch;font-size:clamp(2.7rem,10.5vw,4rem);text-wrap:initial}.j-feature{max-width:32rem}.j-comparison h3{min-height:0}.j-number{margin-inline:0}.j-facts li{padding-left:2.7rem}}
+@media(max-width:600px){.j-hero .j-buttons{flex-direction:column;align-items:stretch}}
 @media(max-width:400px){.j-rows>div{grid-template-columns:1fr;gap:.2rem}}
 .rental-tool{margin:1.5rem 0 2.25rem;max-width:64rem}
 .rental-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}

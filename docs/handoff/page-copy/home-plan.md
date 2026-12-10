@@ -17,6 +17,8 @@ No account or email. Your numbers stay in this browser unless you print them or 
 - Start with my monthly budget
 - Skip to cash and timing
 
+Photo: “Free creative commons suburban middle class neighborhood in Layton, Utah” by D Sharon Pruitt, CC BY 2.0, resized and cropped
+
 ### Your Home Plan
 
 0 of 3 steps complete
@@ -35,12 +37,12 @@ Status messages: “You have a plan saved on this device from [date]. Choose Res
 
 ### What would your monthly budget look like after you buy?
 
-Start with your take-home pay and what you actually spend. Then swap your current housing costs for the new ones, see the difference, and check how much cash you could have by the month you want to buy.
+Start with your take-home pay and what you spend. Then swap your current housing costs for the new ones, see the difference, and check how much cash you could have by the month you want to buy.
 
 #### Your numbers
 
 Use monthly amounts. Blank expense fields count as $0.
-- Fill a fictional example
+- Try an example
 These are fictional numbers you can replace. They don’t represent Summit clients or local averages.
 - Today’s income and housing
 - Monthly take-home pay ($)What actually lands in your account after taxes and payroll deductions
@@ -55,7 +57,7 @@ Use a few recent statements and average expenses that don’t show up every mont
 - Child or family care ($)
 - Other essential costs ($)
 - Flexible spending
-Start with what you actually spend, not what you hope to spend after moving.
+Use what you spend now, not what you hope to spend after moving.
 - Restaurants and takeout ($)
 - Apps and subscriptions ($)
 - Entertainment and hobbies ($)
@@ -80,7 +82,7 @@ Enter principal and interest only on the first line. If your estimate includes e
 Choosing a property type can fill an editable example, not an estimate for a particular home.
 Estimate a payment in the affordability tool. Read Fannie Mae’s tips for planning repairs.
 - Add planned changes to take-home pay
-Enter only increases that aren’t already in the take-home pay above. Use the amount that actually reaches your account each month.
+Enter only increases that aren’t already in the take-home pay above. Use the amount that reaches your account each month.
 - Add an income change
 - Income change
 - Additional take-home per month ($)
@@ -89,7 +91,7 @@ Enter only increases that aren’t already in the take-home pay above. Use the a
 - Remove
 - Compare my budget
 - Clear numbers
-Your numbers stay in this browser. After you compare, you can carry them into the cash plan below.
+After you compare, you can carry your numbers into the cash plan below.
 
 #### Your budget comparison
 
@@ -103,13 +105,13 @@ Enter your numbers or load the fictional example.
 
 #### What you could adjust
 
-Costs start in the purchase month. If you might pay for both homes for a while, use the buying and selling plan to check the overlap. This is a budget, not a lending decision.
+Costs start in the purchase month. If you might pay for both homes for a while, use the buying and selling plan to check the overlap.
 - Use these numbers in my cash plan
-- Print or save my budget
+- Print my budget
 
 ### Cash to close and when to buy
 
-No email or account needed. If you save your plan, the numbers stay on this device.
+Fill in what you know and change anything that doesn’t fit.
 - What are you planning?
 - Buying a home
 - Buying and selling
@@ -125,7 +127,7 @@ The starting numbers are examples, not minimums. Replace them when you have an e
 - Estimated seller credit ($) In many transactions, a seller may agree to cover some of the buyer’s closing costs. Enter the agreed or proposed credit here. What it can cover depends on your loan.
 - Moving costs and cash cushion ($)
 - Try an interest rate or add an estimated payment
-Leave the rate blank to make a cash-only plan. See how rate quotes work.
+Leave the rate blank to make a cash-only plan. Need a rate to try? Get my numbers.
 - Interest rate to test (%)
 - Loan term30 years20 years15 years
 - Other monthly housing costs ($) Taxes, insurance, mortgage insurance and any HOA dues
@@ -138,7 +140,7 @@ Work out a comfortable monthly budget.
 - See my plan
 - Try an example
 
-### Your home plan
+### Your cash goal and timing
 
 See what you’d need for the homes in your range, what you’re on track to save and which number to check next.
 - Estimated cash at closing
@@ -160,7 +162,7 @@ See what you’d need for the homes in your range, what you’re on track to sav
 
 - Use this cash target in my budget
 - Use the payment in my budget
-- Print or save as PDF
+- Print my plan
 - [Talk to Summit](tel:+18018558535)
 Planning estimates, not a loan quote or approval.
 
@@ -171,11 +173,9 @@ Check the savings date in your cash plan against the month you want to buy. If y
 Finish the cash plan first. If you’re selling a home too, choose “Buying and selling” so you can compare the options. (Shown until the timing check is available.)
 - Back to my progress
 
-### Ready to talk it through?
+### Want us to look at your plan?
 
-Your plan isn’t sent to Summit automatically. When you want a second set of eyes, bring it to us one of these ways:
+When you want a second set of eyes, bring your plan to us one of these ways:
 1. **Print it or save it as a PDF.** Print my plan
 2. **Call us.** Have the plan open and we’ll go over the budget, cash and timing with you. [801-855-8535](tel:+18018558535)
 3. **Ask what a preapproval would confirm.** We’ll tell you which numbers we’d verify and what we’d need from you. [Ask a question](/get-started/#question)
-
-The Home Plan is a planning estimate, not a loan quote, approval or rate lock.

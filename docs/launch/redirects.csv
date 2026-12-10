@@ -1,0 +1,124 @@
+old_path,action,new_path,status,match_basis,note
+/,keep,,,"same address, new home page",
+/about-us/,redirect,/about/,301,launch map: /about-us/ → /about/,Check office and phone details match before launch (launch map: after parity)
+/about-us/team/,keep,,,same address exists on the new site,
+/about-us/team/page/2/,redirect,/about-us/team/,301,old team directory pagination; the new directory is one page,
+/about-us/team/page/3/,redirect,/about-us/team/,301,old team directory pagination; the new directory is one page,
+/about-us/team/page/4/,redirect,/about-us/team/,301,old team directory pagination; the new directory is one page,
+/about-us/team/page/5/,redirect,/about-us/team/,301,old team directory pagination; the new directory is one page,
+/blog/,redirect,/learn/,301,old blog index → new articles hub /learn/,Old blog has only WordPress sample posts
+/blog/2022/01/13/hello-world/,drop,,,"WordPress theme sample post (hello-world etc.), not Summit content",settled 2026-12-09: gone (404 page)
+/blog/2022/01/14/blockquote-post/,drop,,,"WordPress theme sample post (hello-world etc.), not Summit content",settled 2026-12-09: gone (404 page)
+/blog/2022/01/14/headers-post/,drop,,,"WordPress theme sample post (hello-world etc.), not Summit content",settled 2026-12-09: gone (404 page)
+/blog/2022/01/14/image-post/,drop,,,"WordPress theme sample post (hello-world etc.), not Summit content",settled 2026-12-09: gone (404 page)
+/blog/2022/01/14/links-post/,drop,,,"WordPress theme sample post (hello-world etc.), not Summit content",settled 2026-12-09: gone (404 page)
+/blog/2022/01/14/multiple-paragraph-post/,drop,,,"WordPress theme sample post (hello-world etc.), not Summit content",settled 2026-12-09: gone (404 page)
+/blog/2022/01/14/ul-and-ol-post/,drop,,,"WordPress theme sample post (hello-world etc.), not Summit content",settled 2026-12-09: gone (404 page)
+/blog/author/oi_admin/,drop,,,WordPress archive page listing only sample posts,settled 2026-12-09: gone (404 page)
+/blog/author/oi_admin/page/1/,drop,,,WordPress archive page listing only sample posts,settled 2026-12-09: gone (404 page)
+/blog/author/oi_admin/page/2/,drop,,,WordPress archive page listing only sample posts,settled 2026-12-09: gone (404 page)
+/blog/category/uncategorized/,drop,,,WordPress archive page listing only sample posts,settled 2026-12-09: gone (404 page)
+/blog/category/uncategorized/page/1/,drop,,,WordPress archive page listing only sample posts,settled 2026-12-09: gone (404 page)
+/blog/category/uncategorized/page/2/,drop,,,WordPress archive page listing only sample posts,settled 2026-12-09: gone (404 page)
+/blog/page/1/,redirect,/learn/,301,old site already sent this to /blog/; now one hop to /learn/,
+/blog/page/2/,drop,,,WordPress archive page listing only sample posts,settled 2026-12-09: gone (404 page)
+/contact-us/,redirect,/about/,301,launch map: /contact-us/ → /about/; /about/ shows the office address and phone,Check office and phone details match before launch (launch map: after parity)
+/mortgage-loans/,redirect,/loan-options/,301,launch map: /mortgage-loans/ → /loan-options/,old page already broken (HTTP 500)
+/mortgage-loans/commercial-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/construction-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/conventional-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/doctor-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/fha-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/high-balance-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/jumbo-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/more/,keep,,,same address exists on the new site,
+/mortgage-loans/refinance-loans/,redirect,/refinance/,301,launch map: one-to-one program page,
+/mortgage-loans/reverse-mortgage-loans/,redirect,/reverse-mortgage/,301,launch map: one-to-one program page,
+/mortgage-loans/usda-loans/,keep,,,same address exists on the new site,
+/mortgage-loans/va-loans/,redirect,/va-home-loans/,301,launch map: one-to-one program page,
+/privacy-policy/,keep,,,same address exists on the new site,
+/privacypolicy/,redirect,/privacy-policy/,301,old site already redirected here (two hops); now one hop,
+/sitemap/,keep,,,same address exists on the new site,
+/team_member/brayden-chilcote/,keep,,,same address exists on the new site,
+/team_member/brian-d-wilkes/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/dane-langpap/,keep,,,same address exists on the new site,
+/team_member/daniel-bui/,keep,,,same address exists on the new site,
+/team_member/dillan-lewis/,keep,,,same address exists on the new site,
+/team_member/emilie-anderton/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/hunter-roybal/,keep,,,same address exists on the new site,
+/team_member/jill-hardman/,keep,,,same address exists on the new site,
+/team_member/justin-riley/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/kate-harrison/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/kierra-allen/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/ladd-van-brocklin/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/matt-krantz/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/mckenzie-fredrickson/,keep,,,same address exists on the new site,
+/team_member/mitch-wilkes/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/ridge-lewis/,keep,,,same address exists on the new site,
+/team_member/rj-colosimo/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. No longer with Summit; never listed."
+/team_member/sage-potter/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/scott-charlseon/,redirect,/about-us/team/,301,team bio with no page on the new site,"settled 2026-12-09: team directory. Anyone still at Summit gets a bio page here and the row becomes keep."
+/team_member/tonya-allen/,keep,,,same address exists on the new site,
+/terms-and-conditions/,keep,,,same address exists on the new site,
+/ut/alpine/mortgage-loans/,redirect,/utah/,301,no new page for alpine (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/alpine/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (alpine); the new construction loan page is statewide
+/ut/american-fork/mortgage-loans/,redirect,/utah/,301,no new page for american-fork (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/american-fork/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (american-fork); the new construction loan page is statewide
+/ut/bountiful/mortgage-loans/,redirect,/utah/bountiful/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/bountiful/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (bountiful); the new construction loan page is statewide
+/ut/cedar-city/mortgage-loans/,redirect,/utah/,301,no new page for cedar-city (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/cedar-city/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (cedar-city); the new construction loan page is statewide
+/ut/cedar-valley/mortgage-loans/,redirect,/utah/,301,no new page for cedar-valley (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/cedar-valley/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (cedar-valley); the new construction loan page is statewide
+/ut/centerville/mortgage-loans/,redirect,/utah/centerville/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/centerville/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (centerville); the new construction loan page is statewide
+/ut/clearfield/mortgage-loans/,redirect,/utah/clearfield/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/clearfield/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (clearfield); the new construction loan page is statewide
+/ut/eagle-mountain/mortgage-loans/,redirect,/utah/,301,no new page for eagle-mountain (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/eagle-mountain/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (eagle-mountain); the new construction loan page is statewide
+/ut/eden/mortgage-loans/,redirect,/utah/ogden-valley/,301,Eden is in Ogden Valley; the new Ogden Valley page covers it,old page already broken (HTTP 500)
+/ut/eden/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (eden); the new construction loan page is statewide
+/ut/farmington/mortgage-loans/,redirect,/utah/farmington/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/farmington/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (farmington); the new construction loan page is statewide
+/ut/fruitland/mortgage-loans/,redirect,/utah/,301,no new page for fruitland (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/fruitland/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (fruitland); the new construction loan page is statewide
+/ut/grantsville/mortgage-loans/,redirect,/utah/,301,no new page for grantsville (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/grantsville/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (grantsville); the new construction loan page is statewide
+/ut/herriman/mortgage-loans/,redirect,/utah/,301,no new page for herriman (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/herriman/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (herriman); the new construction loan page is statewide
+/ut/hooper/mortgage-loans/,redirect,/utah/hooper/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/hooper/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (hooper); the new construction loan page is statewide
+/ut/huntsville/mortgage-loans/,redirect,/utah/huntsville/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/huntsville/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (huntsville); the new construction loan page is statewide
+/ut/kaysville/mortgage-loans/,redirect,/utah/kaysville/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/kaysville/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (kaysville); the new construction loan page is statewide
+/ut/layton/mortgage-loans/,redirect,/utah/layton/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/layton/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (layton); the new construction loan page is statewide
+/ut/lehi/mortgage-loans/,redirect,/utah/,301,no new page for lehi (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/lehi/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (lehi); the new construction loan page is statewide
+/ut/lindon/mortgage-loans/,redirect,/utah/,301,no new page for lindon (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/lindon/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (lindon); the new construction loan page is statewide
+/ut/magna/mortgage-loans/,redirect,/utah/,301,no new page for magna (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/magna/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (magna); the new construction loan page is statewide
+/ut/mapleton/mortgage-loans/,redirect,/utah/,301,no new page for mapleton (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/mapleton/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (mapleton); the new construction loan page is statewide
+/ut/midvale/mortgage-loans/,redirect,/utah/,301,no new page for midvale (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/midvale/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (midvale); the new construction loan page is statewide
+/ut/ogden/mortgage-loans/,redirect,/utah/ogden/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/ogden/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (ogden); the new construction loan page is statewide
+/ut/orem/mortgage-loans/,redirect,/utah/,301,no new page for orem (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/orem/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (orem); the new construction loan page is statewide
+/ut/payson/mortgage-loans/,redirect,/utah/,301,no new page for payson (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/payson/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (payson); the new construction loan page is statewide
+/ut/pleasant-grove/mortgage-loans/,redirect,/utah/,301,no new page for pleasant-grove (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/pleasant-grove/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (pleasant-grove); the new construction loan page is statewide
+/ut/provo/mortgage-loans/,redirect,/utah/,301,no new page for provo (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/provo/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (provo); the new construction loan page is statewide
+/ut/riverton/mortgage-loans/,redirect,/utah/,301,no new page for riverton (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/riverton/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (riverton); the new construction loan page is statewide
+/ut/roy/mortgage-loans/,redirect,/utah/roy/,301,same city page on the new site,old page already broken (HTTP 500)
+/ut/roy/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (roy); the new construction loan page is statewide
+/ut/salem/mortgage-loans/,redirect,/utah/,301,no new page for salem (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/salem/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (salem); the new construction loan page is statewide
+/ut/salt-lake-city/mortgage-loans/,redirect,/utah/,301,no new page for salt-lake-city (outside the northern Utah city pages),settled 2026-12-09: Utah guides. Old page already broken (HTTP 500)
+/ut/salt-lake-city/mortgage-loans/construction-loans/,redirect,/mortgage-loans/construction-loans/,301,same topic: construction loans,Old city-named construction page (salt-lake-city); the new construction loan page is statewide

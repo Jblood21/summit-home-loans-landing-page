@@ -13,8 +13,11 @@
 .summit-start-grid a{max-width:100%;white-space:normal}
 .summit-start-grid .whole-action{background:#195480;color:#fff;border-color:#195480}
 .summit-start-grid .whole-action:hover{background:#103c5d;border-color:#103c5d}
-.summit-start-link{display:block;margin-top:.65rem;color:#195480;font-weight:650}
+.summit-start-link{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:.65rem;color:#195480;font-weight:650}
 @media(max-width:700px){
  .summit-start-actions,.summit-start-grid{grid-template-columns:1fr}
  .summit-start-choice{min-height:0;padding:.72rem .88rem}
 }
+/* Main hero action (Alan, 2026-12-08): lime, ink text; one per screen. */
+.summit-start-choice.is-main{background:#d3e65d;border-color:#d3e65d;color:#16263a}
+.summit-start-choice.is-main:hover{background:#e1f17d;border-color:#e1f17d;color:#16263a}

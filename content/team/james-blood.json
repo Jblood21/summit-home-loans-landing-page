@@ -1,0 +1,28 @@
+{
+  "slug": "james-blood",
+  "name": "James Blood",
+  "title": "Loan Officer Assistant",
+  "highlights": [],
+  "nmls": null,
+  "licensed": false,
+  "bookingAllowed": false,
+  "photo": null,
+  "photoAlt": "",
+  "initials": "JB",
+  "phone": "",
+  "email": "",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet James",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"mailto:myloanteam@summithomeloans.com?subject=Message%20for%20James%20Blood\">Email Summit</a><a href=\"tel:+18018558535\">Call Summit</a></div>"
+  }
+}

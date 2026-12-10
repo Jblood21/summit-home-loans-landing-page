@@ -1,3 +1,4 @@
+import { track } from '../track.mjs';
 const left = (goal, funds) => Math.max(0, goal - funds);
 const term = n => `${n} month${n === 1 ? '' : 's'}`;
 
@@ -174,6 +175,7 @@ if (typeof document !== 'undefined') {
     $('result-data').dataset.planHighCashGoal = high.goal.toFixed(2);
     $('result-data').hidden = false;
     if(!form.dataset.planRestoring) $('result-title').focus();
+    if(!form.dataset.planRestoring) track('home_plan_calculate', {plan_section: 'plan'}); // dist/track.mjs: that it ran, no values
   });
 
   $('example').addEventListener('click', () => {

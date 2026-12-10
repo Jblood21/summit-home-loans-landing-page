@@ -18,7 +18,7 @@ NMLS #1838682
 
 ### Ask a question
 
-Email the Summit team with your question for Levi.
+Email your question for Levi to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Levi%20O%E2%80%99Connor)
 
 ### Meet with Levi

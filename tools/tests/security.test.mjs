@@ -3,10 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {CRAWLERS, AI_TRAINING, FRAME_HOSTS, TURNSTILE_ORIGIN, ORIGIN, robotsTxt, aiTxt, hostConfigFiles, HOST_DIR, securityTxt}
+import {CRAWLERS, AI_TRAINING, FRAME_HOSTS, TURNSTILE_ORIGIN, ORIGIN, HSTS, robotsTxt, aiTxt, headersFile, hostConfigFiles, HOST_DIR, securityTxt}
   from '../security/site-policy.mjs';
 import {checkRequest, checkBotSignals, verifyTurnstile, validPhone, validName, HONEYPOT_FIELD, STARTED_FIELD}
   from '../security/form-guard.mjs';
@@ -20,7 +19,9 @@ const walk = (dir, keep, out = []) => {
   return out;
 };
 const rel = (f) => '/' + path.relative(dist, f).split(path.sep).join('/');
-const pages = walk(dist, (p) => p.endsWith('.html')).map((f) => ({f, route: rel(f), html: fs.readFileSync(f, 'utf8')}));
+// Google Search Console verification files are plain text, exactly as Google issues them.
+const isGoogleVerify = (p) => /^\/google[0-9a-f]+\.html$/.test(p.route) && p.html.trim() === 'google-site-verification: ' + p.route.slice(1);
+const pages = walk(dist, (p) => p.endsWith('.html')).map((f) => ({f, route: rel(f), html: fs.readFileSync(f, 'utf8')})).filter((p) => !isGoogleVerify(p));
 const scripts = walk(dist, (p) => /\.(m?js)$/.test(p));
 
 // Pages whose owner has the CSP fix in docs/security/security-review.md. The production _headers CSP still
@@ -110,10 +111,12 @@ test('local servers listen on 127.0.0.1 only and check the Host header', () => {
 });
 
 // ---- Production build ----
-const out = fs.mkdtempSync(path.join(os.tmpdir(), 'summit-prod-'));
+// The build only writes inside the project, so the test copy goes in the git-ignored build/ folder.
+fs.mkdirSync('build', {recursive: true});
+const out = fs.mkdtempSync(path.join('build', 'test-prod-'));
 let built = false;
 const build = () => {
-  if (!built) { execFileSync(process.execPath, ['tools/build-production.mjs', out], {encoding: 'utf8'}); built = true; }
+  if (!built) { execFileSync(process.execPath, ['tools/build-production.mjs', out, '--test-copy'], {encoding: 'utf8'}); built = true; }
   return (f) => fs.readFileSync(path.join(out, f), 'utf8');
 };
 test.after(() => fs.rmSync(out, {recursive: true, force: true}));
@@ -133,7 +136,10 @@ test('production _headers carry the security headers', () => {
   assert.ok('upgrade-insecure-requests' in csp);
   assert.ok(!/unsafe-/.test(h['Content-Security-Policy']));
   assert.ok(!h['Content-Security-Policy'].includes(TURNSTILE_ORIGIN), 'Turnstile must stay off until Alan approves it');
-  assert.match(h['Strict-Transport-Security'], /^max-age=\d+; includeSubDomains$/, 'no preload without approval');
+  assert.ok(!('Strict-Transport-Security' in h), 'HSTS is off until HTTPS is confirmed on every subdomain (--hsts=launch)');
+  assert.equal(headerBlock(headersFile({hsts: 'launch'}), '/*')['Strict-Transport-Security'], HSTS.launch);
+  assert.match(HSTS.launch, /^max-age=86400; includeSubDomains$/, 'no preload without approval');
+  assert.throws(() => headersFile({hsts: 'nope'}), /hsts must be/);
   assert.equal(h['X-Content-Type-Options'], 'nosniff');
   assert.equal(h['Referrer-Policy'], 'strict-origin-when-cross-origin');
   assert.equal(h['X-Frame-Options'], 'DENY');
@@ -142,6 +148,21 @@ test('production _headers carry the security headers', () => {
   assert.ok(!('Cross-Origin-Embedder-Policy' in h), 'COEP would break the YouTube embed');
   for (const f of ['camera', 'microphone', 'geolocation', 'payment', 'browsing-topics']) assert.match(h['Permissions-Policy'], new RegExp(f + '=\\(\\)'));
   assert.ok(!/interest-cohort/.test(h['Permissions-Policy']));
+});
+
+test('_headers: scripts and styles are rechecked every visit, and the file fits Cloudflare limits', () => {
+  const text = build()('_headers');
+  for (const p of ['/*.css', '/*.mjs', '/*.js']) assert.equal(headerBlock(text, p)['Cache-Control'], 'public, max-age=0, must-revalidate', p);
+  // Cloudflare joins a header set by two matching rules, which would garble Cache-Control.
+  const rules = text.split('\n').filter((l) => l.startsWith('/') && headerBlock(text, l)['Cache-Control']);
+  const hit = (rule, p) => new RegExp('^' + rule.split('*').map((s) => s.replace(/[.]/g, '\\.')).join('.*') + '$').test(p);
+  for (const f of walk(out, () => true)) {
+    const p = '/' + path.relative(out, f).split(path.sep).join('/');
+    assert.ok(rules.filter((r) => hit(r, p)).length <= 1, p + ' matches two Cache-Control rules');
+  }
+  // 2,000 characters a line, with every tool and Turnstile on too.
+  const all = headersFile({hsts: 'preload', turnstile: true, analytics: {ga4: true, ads: true, meta: true, gtm: true, clarity: true, linkedin: true, uet: true, callTracking: 'https://calls.example.com/dni.js'}});
+  for (const line of (text + all).split('\n')) assert.ok(line.length <= 2000, line.length + ' characters: ' + line.slice(0, 60));
 });
 
 // Minimal RFC 9309 matcher: pick the group naming the agent (else *), longest matching rule wins, Allow on ties.
@@ -210,7 +231,7 @@ test('security.txt is valid and current', () => {
 
 test('production build drops design-history pages and has no off-site redirects', () => {
   const read = build();
-  for (const d of ['homepage-options', 'city-creek-examples', 'rocket-examples']) assert.ok(!fs.existsSync(path.join(out, d, 'index.html')), d);
+  for (const d of ['homepage-options', 'city-creek-examples', 'rocket-examples', 'booking-preview']) assert.ok(!fs.existsSync(path.join(out, d, 'index.html')), d);
   for (const line of read('_redirects').split('\n').filter((l) => l.trim() && !l.startsWith('#'))) assert.match(line.trim().split(/\s+/)[1], /^\/(?!\/)/);
 });
 

@@ -1,4 +1,4 @@
-# Terms and Conditions | Summit Home Loans
+# Terms and conditions | Summit Home Loans
 
 Route: `/terms-and-conditions/`
 Filed under: Policies and disclosures. In proposed production sitemap: yes.
@@ -6,9 +6,9 @@ Filed under: Policies and disclosures. In proposed production sitemap: yes.
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling. Items marked for confirmation are HTML comments in the page and are listed in `docs/compliance/policy-notes.md`.
 
 
-## Terms and Conditions
+## Terms and conditions
 
-Effective December 7, 2026
+Effective December 9, 2026
 
 These terms apply when you use summithomeloans.com and its tools, run by Summit Home Loans LLC (NMLS #1790749). By using the site, you agree to them. If you don’t agree, please don’t use the site.
 
@@ -23,7 +23,7 @@ Nothing on this site is an offer to lend, a loan approval, a commitment to lend 
 ### Uploading documents
 
 - Upload only documents that are yours or that you have the right to share, such as another lender’s quote or your own loan paperwork.
-- Black out Social Security numbers and full account numbers unless your advisor asks for them through a secure application link.
+- Black out Social Security numbers and full account numbers. Give us those only in our secure online loan application or through a secure link your advisor sends you.
 - Uploading a document doesn’t start a loan application or lock a rate.
 - We keep and delete uploads as described in our document retention summary.
 

@@ -17,7 +17,7 @@ NMLS #1998082
 
 ### Ask a question
 
-Email Jill with your mortgage question.
+Send your question straight to Jill.
 - [Email Jill](mailto:jill@summithomeloans.com?subject=Mortgage%20question%20for%20Jill%20Hardman)
 
 ### Meet with Jill

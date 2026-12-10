@@ -26,20 +26,20 @@ These block everything after them. Recommended option first.
 - [ ] Review privacy policy and terms against the real data flows chosen in D3–D7.
 - [ ] Confirm rights/credits for every photo, video and font in `dist/` (`docs/handoff/asset-manifest.csv`).
 - [ ] Re-verify team roster: who is licensed, who can take bookings (James Blood: contact only), current photos and bios.
-- [ ] Re-verify the Google review count, or remove the number.
+- [x] Google review count: removed. Alan decided on Dec 8, 2026 that the count is not shown anywhere on the site.
 - [ ] Remove or hide the design-history routes (`/homepage-options/`, `/city-creek-examples/`, `/rocket-examples/`, `/booking-preview/` if booking is live) from the production build.
 - [ ] Rate tool copy: the heading says "Customize your live rate quote" while showing sample numbers. Match it to D2 (e.g. "Compare sample loan options" until pricing is live).
 - [ ] Read every page once on a phone. Fix copy issues with the copy editor agent.
 
 ## 3. Technical cutover prep
 
-- [ ] Crawl the current summithomeloans.com and export Search Console pages/links. Save a copy of the old site.
-- [ ] Build the redirect map one-to-one from `whole-site-launch-map.md`. No chains, no "send everything to home". Keep team bios, `/team_member/<name>/`, and program pages that still have no replacement.
+- [ ] Crawl the current summithomeloans.com and export Search Console pages/links. Save a copy of the old site. Crawl done 2026-12-09 (`node tools/launch/crawl-old-site.mjs`); Search Console export still needs access (decision list: Hosting #4).
+- [ ] Build the redirect map one-to-one from `whole-site-launch-map.md`. No chains, no "send everything to home". Keep team bios, `/team_member/<name>/`, and program pages that still have no replacement. Prepared 2026-12-09: `docs/launch/old-site-crawl.csv`, `docs/launch/redirects.csv` (the 45 unclear ones were settled 2026-12-09).
 - [ ] Make privacy, terms and logo assets live on the new host before anything links to them.
-- [ ] Production build: remove `noindex` only from approved public URLs, add self-canonicals, generate the production sitemap (`scripts/build-production-sitemap.py`), write robots.txt.
-- [ ] Host headers: CSP (narrow, keep video embeds working), HSTS after HTTPS is confirmed on all hostnames, `nosniff`, referrer policy, `frame-ancestors`.
+- [ ] Production build: remove `noindex` only from approved public URLs, add self-canonicals, generate the production sitemap, write robots.txt (`node tools/build-production.mjs`; Node only, it replaced `scripts/build-production-sitemap.py`). Prepared 2026-12-09: see `docs/launch/README.md`.
+- [ ] Host headers: CSP (narrow, keep video embeds working), HSTS after HTTPS is confirmed on all hostnames, `nosniff`, referrer policy, `frame-ancestors`. Prepared: `docs/launch/host-headers.md`.
 - [ ] Full test pass on the staging URL: `npm test`, 320/390px and desktop, keyboard only, every call/booking/apply link, PDF downloads, Home Plan save/resume/delete.
-- [ ] Rollback plan: old site kept deployable; DNS TTL lowered 48 hours before.
+- [ ] Rollback plan: old site kept deployable; DNS TTL lowered 48 hours before. Prepared: `docs/launch/rollback.md`.
 
 ## 4. Rate tool path to live pricing (phase 2)
 
@@ -52,6 +52,8 @@ Today: sample numbers on the site; a separate loopback-only pricing service with
 5. Production hosting for the pricing service with real staff sign-in (not a shared password), audit log, backups. It must never run behind a public proxy as-is.
 6. Connect the website quote form to the service in staging; unmatched scenarios fall back to "call Summit", never to a guessed price.
 7. **Alan decides** go-live for pricing.
+
+Built 2026-12-09, local only and off: sheet readers for Provident and AmWest, the sheet screen at `/admin/sheets`, and a public quote process separate from the pricing admin. The remaining steps are P8 to P12 in `admin/launch-checklist.json`.
 
 ## 5. Launch day
 

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Loan officer tools | Summit Home Loans portal</title>
+<link rel="stylesheet" href="/portal-assets/portal.css">
+<link rel="stylesheet" href="/portal-assets/lo.css">
+<script type="module" src="/portal-assets/lo.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
+  <div class="acct"><span>Signed in as <strong id="who">…</strong></span><button class="link" id="sign-out" type="button">Sign out</button></div>
+</div></header>
+<main class="wrap" id="main">
+  <p class="note"><strong>Prototype.</strong> Runs only on this computer. Profile changes go live only after the admin approves them and the site is published.</p>
+  <h1>Your loan officer tools</h1>
+  <nav class="tabs" aria-label="Sections"><a href="#profile">Your profile</a><a href="#lab">Social media posts</a><a href="#history">Your exports</a></nav>
+
+  <section class="panel" id="profile" aria-labelledby="h-profile">
+    <h2 id="h-profile">Your profile page</h2>
+    <p class="help">What you change here goes to the admin for approval, then onto <a id="page-link" href="#">your page on the Summit site</a>.</p>
+    <p id="draft-state" class="status" role="status" aria-live="polite"></p>
+
+    <div class="locked" aria-labelledby="h-locked">
+      <h3 id="h-locked">Set by the admin</h3>
+      <dl class="facts">
+        <div><dt>Name</dt><dd id="lk-name">…</dd></div>
+        <div><dt>Your NMLS</dt><dd id="lk-nmls">…</dd></div>
+        <div><dt>Company</dt><dd id="lk-company">…</dd></div>
+      </dl>
+      <p class="help">To change these, ask the admin. Every bio ends with your name and NMLS, Summit’s NMLS #1790749 and Equal Housing Opportunity. That’s added for you.</p>
+    </div>
+
+    <h3>Photo</h3>
+    <div class="photo-row">
+      <figure class="photo-now"><div id="photo-now" class="photo-frame"></div><figcaption>On your page now</figcaption></figure>
+      <div class="photo-edit">
+        <label>Choose a new photo <small>JPG, PNG or WebP. A head-and-shoulders photo with plain background works best.</small>
+          <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div id="crop-box" class="hidden">
+          <canvas id="crop" width="353" height="401" tabindex="0" aria-label="Photo crop. Drag, or use the arrow keys, to move the photo. Use the zoom slider to resize it."></canvas>
+          <label>Zoom <input id="crop-zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+          <p class="help">Drag the photo, or click it and use the arrow keys, to line up your face. We remove the camera and location details when it’s saved.</p>
+          <button class="primary" id="photo-save" type="button">Send this photo for approval</button>
+        </div>
+        <p id="photo-status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <form id="profile-form" class="profile-form" novalidate>
+      <h3>About you</h3>
+      <label>Title <input name="title" maxlength="80" required></label>
+      <label>Bio <small>Up to 4 short paragraphs. Leave a blank line between paragraphs. No rates, payments or promises of approval.</small>
+        <textarea name="bio" rows="8" maxlength="1800"></textarea></label>
+      <div class="grid">
+        <label>Direct phone <small>Optional</small><input name="phone" type="tel" autocomplete="off" maxlength="30"></label>
+        <label>Direct email <small>Optional</small><input name="email" type="email" autocomplete="off" maxlength="200"></label>
+      </div>
+      <label>Languages you speak <small>Separate with commas</small><input name="languages" maxlength="300"></label>
+      <label>Specialties <small>For example: VA loans, first-time buyers, reverse mortgages. Separate with commas.</small><input name="specialties" maxlength="600"></label>
+      <fieldset class="counties"><legend>Counties you serve</legend><div id="county-list" class="county-grid"></div>
+        <label>Other counties <small>Outside Utah, separate with commas</small><input name="otherCounties" maxlength="300"></label></fieldset>
+      <fieldset><legend>Social links</legend><div id="social-rows"></div>
+        <button type="button" id="add-social">Add a link</button></fieldset>
+      <button class="primary" type="submit">Send changes for approval</button>
+      <p id="profile-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="panel" id="lab" aria-labelledby="h-lab">
+    <h2 id="h-lab">Social media posts</h2>
+    <p class="help">Pick one of Alan’s posts, choose a layout, check the caption, then download. Every download is saved for Summit’s advertising records.</p>
+    <h3>1. Pick a post</h3>
+    <div id="library" class="library" role="radiogroup" aria-label="Posts in the library"><p>Loading…</p></div>
+
+    <div id="compose" class="hidden">
+      <h3>2. Choose a layout</h3>
+      <div id="templates" class="template-pick" role="radiogroup" aria-label="Layout"></div>
+      <div class="previews">
+        <figure><canvas id="out-square" aria-label="Square image preview"></canvas><figcaption>Square, 1080 × 1080 (feed posts)</figcaption></figure>
+        <figure><canvas id="out-vertical" aria-label="Vertical image preview"></canvas><figcaption>Vertical, 1080 × 1920 (stories and reels)</figcaption></figure>
+      </div>
+
+      <h3>3. Caption</h3>
+      <label for="caption">Caption <small>Your name, phone, link and the required NMLS line are added at the end. Edit anything above them.</small></label>
+      <textarea id="caption" rows="12" maxlength="5000"></textarea>
+      <div class="actions-row">
+        <button type="button" id="reset-caption">Start over from Alan’s caption</button>
+        <button type="button" id="ai-caption">Rewrite with AI</button>
+        <span id="ai-note" class="help inline"></span>
+      </div>
+      <p id="caption-status" class="status" role="status" aria-live="polite"></p>
+
+      <h3>4. Check and download</h3>
+      <div id="check" class="check" aria-live="polite"></div>
+      <div class="actions-row">
+        <button class="primary" type="button" id="export">Download images and copy caption</button>
+        <button type="button" id="copy">Copy caption only</button>
+        <button type="button" id="highlevel">Send to HighLevel Social Planner</button>
+      </div>
+      <p id="export-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="history" aria-labelledby="h-history">
+    <h2 id="h-history">Your exports</h2>
+    <p class="help">Every image you’ve downloaded, with the caption you used. Summit keeps these for at least two years.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">When</th><th scope="col">Post</th><th scope="col">Caption</th></tr></thead>
+      <tbody id="history-rows"><tr><td colspan="3">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
+  <p class="foot">Summit Home Loans LLC · NMLS #1790749 · Equal Housing Opportunity</p>
+</main>
+</body>
+</html>

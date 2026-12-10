@@ -11,7 +11,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 Compare monthly payments and cash to close across loan options before you commit.
 - [Talk to a mortgage advisor](tel:+18018558535)
 - Explore my options
-- [618 Google reviews](https://www.google.com/maps/place/Summit%2BHome%2BLoans/@41.0407314,-111.9444552,15z/data=!4m2!3m1!1s0x0%3A0x213f3d40e74405a1?place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE)
+- [Read our Google reviews](https://www.google.com/maps/place/Summit%2BHome%2BLoans/@41.0407314,-111.9444552,15z/data=!4m2!3m1!1s0x0%3A0x213f3d40e74405a1?place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE)
 - [Meet the Summit team](/about/)
 
 ### Did someone send you to Summit?

@@ -11,9 +11,9 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 Starting residency, moving for a new role, or buying before the first paycheck? Some lenders have a physician mortgage. Ask how your start date and student loans affect both that option and a conventional mortgage.
 
-### Who this loan may fit
+### Is a physician loan worth a look?
 
-A resident, fellow, or practicing clinician buying a home to live in, especially if a new employment contract or student loan payments are part of the picture. Eligible professions and career stages depend on the lender.
+It can be if you’re a resident, fellow or practicing clinician buying a home to live in, especially with a new employment contract or student loan payments. Eligible professions and career stages depend on the lender.
 
 ### What to compare
 
@@ -27,7 +27,7 @@ A resident, fellow, or practicing clinician buying a home to live in, especially
 ### Common questions
 
 - Do conventional loans ever use future income from a signed offer?
-Yes, some may. Fannie Mae has rules for eligible employment offers and contracts that may require specific documents or funds on hand. Ask a lender to compare those requirements against the physician program for your contract and closing dates.
+Yes, some may. Fannie Mae has rules for eligible employment offers and contracts that may require specific documents or funds on hand. Ask us to compare those requirements with the physician program for your contract and closing dates.
 - Do dentists, podiatrists, or other clinicians qualify?
 It varies by lender. Some programs include specific dental or other medical degrees, and some limit eligibility by training stage or years in practice. Ask before planning around the option.
 
@@ -38,12 +38,11 @@ Last checked December 7, 2026.
 - Fannie Mae: how monthly debts, including student loans, are evaluated
 - Truist: one lender’s physician program, as an example of varying terms
 
-### How Summit can help
+### Physician loan or conventional?
 
 Ask us to compare any physician program available for your situation with conventional financing using the same purchase price and down payment. Look at the payment, closing costs, mortgage insurance, and cash you’d keep after closing.
 
 #### What to have ready
 
 Have your role, degree or license, signed contract and start date, and a current student loan statement handy. Keep the estimate for the period before your first paycheck separate from the longer-term payment you can afford.
-- [Talk to a Summit advisor](tel:+18018558535)
-- [Prepare a rate quote](/#rate-quote)
+- [Call Summit](tel:+18018558535)

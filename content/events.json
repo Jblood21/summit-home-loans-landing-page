@@ -1,0 +1,56 @@
+{
+  "_readme": "Realtor events. Edit here, then run: node tools/events/build-events.mjs. Times are Mountain (America/Denver), written as local time YYYY-MM-DDTHH:MM. Remove every \"sample\": true event before launch. Field notes: docs/crm/events-and-training.md.",
+  "updated": "2026-12-08",
+  "events": [
+    {
+      "slug": "sample-reading-the-loan-estimate",
+      "sample": true,
+      "title": "Reading a Loan Estimate with your buyer",
+      "start": "2026-11-12T09:00",
+      "end": "2026-11-12T10:00",
+      "format": "in-person",
+      "location": {"name": "Summit Home Loans office", "address": "375 N Main St, Suite 201, Kaysville, UT 84037"},
+      "presenter": "A Summit advisor",
+      "summary": "Walk through a sample Loan Estimate page by page and practice the questions buyers ask most.",
+      "description": [
+        "We walk through a sample Loan Estimate page by page: where the cash to close comes from, what changes between the estimate and the Closing Disclosure, and which numbers are worth comparing between two lenders.",
+        "Bring a question a buyer asked you recently. We’ll work through a few together."
+      ],
+      "ce": "No CE credit for this session.",
+      "training": "sample-reading-the-loan-estimate"
+    },
+    {
+      "slug": "sample-buy-before-you-sell-2027-01",
+      "sample": true,
+      "title": "Buy before you sell: options for move-up buyers",
+      "start": "2027-01-14T09:00",
+      "end": "2027-01-14T10:30",
+      "format": "in-person",
+      "location": {"name": "Summit Home Loans office", "address": "375 N Main St, Suite 201, Kaysville, UT 84037"},
+      "presenter": "A Summit advisor",
+      "summary": "How bridge loans, contingent offers and selling first compare for a move-up buyer, with real timelines.",
+      "description": [
+        "Move-up buyers often ask whether they can buy the next home before the current one sells. We compare selling first, a contingent offer and buying first with a bridge loan or HELOC, using the timelines you see in Davis and Weber County deals.",
+        "You’ll leave with the questions to ask a seller’s agent and the documents a buyer needs ready."
+      ],
+      "ce": "No CE credit for this session.",
+      "seatsLeft": 12
+    },
+    {
+      "slug": "sample-first-time-buyer-cash-2027-02",
+      "sample": true,
+      "title": "First-time buyers: cash to close and down payment help",
+      "start": "2027-02-11T12:00",
+      "end": "2027-02-11T12:45",
+      "format": "online",
+      "location": {"name": "Online video meeting"},
+      "presenter": "A Summit advisor",
+      "summary": "Where first-time buyers’ cash to close goes and how Utah down payment programs fit in. Online, 45 minutes.",
+      "description": [
+        "A short online session on what first-time buyers need in cash: down payment, closing costs, prepaid items and reserves, and how Utah down payment assistance programs fit in.",
+        "We email the meeting link after you register."
+      ],
+      "ce": "No CE credit for this session."
+    }
+  ]
+}

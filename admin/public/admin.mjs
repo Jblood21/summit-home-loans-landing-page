@@ -8,7 +8,8 @@ const api=async(path,body)=>{
 };
 const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const money=n=>Number.isFinite(n)?usd.format(n):'—';
-const when=s=>s?new Date(s).toLocaleString('en-US',{timeZone:'America/Denver',dateStyle:'medium',timeStyle:'short'})+' MT':'—';
+// A date without a time stays that calendar day.
+const when=s=>/^\d{4}-\d\d-\d\d$/.test(s??'')?new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',dateStyle:'medium'}):s?new Date(s).toLocaleString('en-US',{timeZone:'America/Denver',dateStyle:'medium',timeStyle:'short'})+' MT':'—';
 const who=$('who');who.value=localStorage.getItem('summit-admin-name')||'';
 who.addEventListener('change',()=>localStorage.setItem('summit-admin-name',who.value.trim()));
 
@@ -24,6 +25,11 @@ async function overview(){
   $('pricing-state').textContent=!p.store?'The pricing admin has no saved rate sheet yet.':
     'Draft: '+(p.draft?p.draft.id+' ('+p.draft.rows+' rows, effective '+when(p.draft.effectiveAt)+')':'none')+
     ' · Published: '+(p.active?p.active.id+(p.paused?' (paused)':''):'none');
+  const s=o.lenderSheets;
+  $('lender-sheets').replaceChildren(...(s.error?[el('li','The lender sheet store could not be read.')]:[
+    ...(s.paused?[el('li','All lender quotes are paused.')]:[]),
+    ...s.lenders.map(l=>el('li',l.name+': '+(l.suspended?'stopped · ':'')+(l.drafts.length?'drafts for '+l.drafts.join(', '):'no drafts')+' · '+(l.ready.length?'ready to quote in '+l.ready.join(', '):'nothing ready to quote'))),
+    ...s.missing.map(m=>el('li','Missing · '+m))]));
 }
 
 async function loadChecklist(){

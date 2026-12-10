@@ -1,0 +1,33 @@
+{
+  "_readme": "Realtor training materials. Put files in dist/realtors/training/files/, then run: node tools/events/build-events.mjs. Video is a YouTube link {\"type\":\"youtube\",\"url\":...} or a local file {\"type\":\"mp4\",\"file\":...}. Remove every \"sample\": true training before launch.",
+  "updated": "2026-12-08",
+  "trainings": [
+    {
+      "slug": "sample-reading-the-loan-estimate",
+      "sample": true,
+      "title": "Reading a Loan Estimate with your buyer",
+      "presented": "2026-11-12",
+      "presenter": "A Summit advisor",
+      "event": "sample-reading-the-loan-estimate",
+      "summary": "Slides from the Loan Estimate session: cash to close, what can change before closing, and comparing lenders.",
+      "description": [
+        "The slides from our Loan Estimate session. They cover where the cash to close comes from, what can change between the Loan Estimate and the Closing Disclosure, and which numbers to compare between two lenders."
+      ],
+      "deck": {"file": "sample-training-deck.pdf", "label": "Slide deck (PDF, sample)"},
+      "video": null
+    },
+    {
+      "slug": "sample-bridge-loans-explained",
+      "sample": true,
+      "title": "Bridge loans and HELOCs for move-up buyers",
+      "presented": "2026-10-15",
+      "presenter": "A Summit advisor",
+      "summary": "Slides on bridge loans, HELOCs and contingent offers for move-up buyers who want to buy before they sell.",
+      "description": [
+        "When a move-up buyer wants to buy first, the choice is usually between a contingent offer, a bridge loan and a HELOC on the current home. These slides compare the three with the questions to ask before writing the offer."
+      ],
+      "deck": {"file": "sample-training-deck.pdf", "label": "Slide deck (PDF, sample)"},
+      "video": null
+    }
+  ]
+}

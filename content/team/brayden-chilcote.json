@@ -1,0 +1,37 @@
+{
+  "slug": "brayden-chilcote",
+  "name": "Brayden Chilcote",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "1814121",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team/brayden-chilcote.webp",
+  "photoAlt": "",
+  "initials": "BC",
+  "phone": "",
+  "email": "brayden@summithomeloans.com",
+  "social": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/bchilcote"
+    },
+    {
+      "label": "More from Brayden",
+      "url": "https://linktr.ee/braydenchilcote"
+    }
+  ],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Brayden",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

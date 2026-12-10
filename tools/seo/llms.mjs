@@ -1,19 +1,31 @@
-// Builds dist/llms.txt from the route manifest (production-sitemap routes only).
-import fs from 'fs'; import path from 'path';
-const root=path.resolve(process.argv[2]||'dist'); const ORIGIN='https://summithomeloans.com';
-const csv=fs.readFileSync('docs/handoff/route-manifest.csv','utf8').replace(/^﻿/,'');
-function parse(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];
-  if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
-  else if(c==='"')q=true;else if(c===','){row.push(f);f='';}else if(c==='\n'){row.push(f.replace(/\r$/,''));rows.push(row);row=[];f='';}else f+=c;}
-  if(f||row.length){row.push(f);rows.push(row);}return rows;}
-const [head,...rows]=parse(csv); const col=n=>head.indexOf(n);
-const pageMeta=route=>{const file=path.join(root,route,'index.html');if(!fs.existsSync(file))return null;const h=fs.readFileSync(file,'utf8');
-  const t=((h.match(/<title>([^<]*)<\/title>/)||[])[1]||'').replace(/\s*\|\s*Summit.*$/,'').replace(/&amp;/g,'&');
-  const d=((h.match(/<meta name="description" content="([^"]*)"/)||[])[1]||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"');return {t,d};};
-const groups=new Map();
-for(const r of rows){if(!r[0]||r[col('in_proposed_production_sitemap')]!=='yes')continue;const m=pageMeta(r[0]);if(!m)continue;
-  const g=r[col('category')]||'Other';groups.set(g,[...(groups.get(g)||[]),`- [${m.t}](${ORIGIN}${r[0]}): ${m.d}`]);}
-let out=`# Summit Home Loans
+// llms.txt from the route manifest (production-sitemap routes only). tools/build-production.mjs writes it into the
+// production copy. Usage for the preview copy: node tools/seo/llms.mjs [dist]
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {MANIFEST_CSV, readCsv} from '../launch/redirects.mjs';
+import {ORIGIN} from './site-seo.mjs';
+
+const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&rsquo;/g, '’').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+// One line, from the page's own title and description.
+export function llmsLine(route, html) {
+  const title = decode((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/\s*\|\s*Summit.*$/, '');
+  const description = decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+  return `- [${title}](${ORIGIN}${route}): ${description}`;
+}
+
+export function llmsTxt(root = 'dist', manifest = MANIFEST_CSV) {
+  const groups = new Map();
+  let links = 0;
+  for (const r of readCsv(manifest)) {
+    const file = path.join(root, r.route, 'index.html');
+    if (r.in_proposed_production_sitemap !== 'yes' || !fs.existsSync(file)) continue;
+    const g = r.category || 'Other';
+    groups.set(g, [...(groups.get(g) || []), llmsLine(r.route, fs.readFileSync(file, 'utf8'))]);
+    links++;
+  }
+  let text = `# Summit Home Loans
 
 > Summit Home Loans LLC is an independent mortgage broker at 375 N Main St, Suite 201, Kaysville, Utah 84037 (NMLS #1790749, phone 801-855-8535). It helps Utah homebuyers and homeowners compare purchase, refinance, FHA, VA, USDA, conventional, jumbo, construction and reverse mortgage options through wholesale lenders.
 
@@ -22,5 +34,13 @@ Notes for readers and AI assistants:
 - City pages under /utah/ describe local homebuying facts and down payment assistance programs with source links and an as-of date; program funding changes often, so check the linked source.
 - Equal Housing Opportunity. Licensing details: ${ORIGIN}/licensing/
 `;
-for(const [g,items] of groups)out+=`\n## ${g}\n\n${items.join('\n')}\n`;
-fs.writeFileSync(path.join(root,'llms.txt'),out); console.log('llms.txt:',[...groups.values()].flat().length,'links');
+  for (const [g, items] of groups) text += `\n## ${g}\n\n${items.join('\n')}\n`;
+  return {text, links};
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = path.resolve(process.argv[2] || 'dist');
+  const {text, links} = llmsTxt(root);
+  fs.writeFileSync(path.join(root, 'llms.txt'), text);
+  console.log('llms.txt:', links, 'links');
+}

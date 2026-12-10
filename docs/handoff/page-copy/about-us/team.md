@@ -11,8 +11,8 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 Already have a name? Find the person your Realtor or friend sent you to. Not sure who to call? Call the Summit office and we’ll help.
 - Find someone by name
-- Dillan LewisPresident · Principal Lending ManagerNMLS #1337516
-- Alan BloodManaging Partner · Mortgage Advisor, Reverse Mortgage AdvisorNMLS #103895
+- Dillan LewisPresident · Mortgage AdvisorNMLS #1337516
+- Alan BloodPartner · Mortgage AdvisorNMLS #103895
 - McKenzie FredricksonProcessing Manager · Mortgage AdvisorNMLS #1882507
 - CFColleen FordSenior Processor · Mortgage Advisor, Reverse Mortgage AdvisorNMLS #209908
 - TATonya AllenMortgage AdvisorNMLS #2218462

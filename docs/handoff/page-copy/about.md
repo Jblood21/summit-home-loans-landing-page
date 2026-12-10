@@ -1,4 +1,4 @@
-# Meet Summit Home Loans | Summit Home Loans
+# About us | Summit Home Loans
 
 Route: `/about/`
 Filed under: Team and contact. In proposed production sitemap: yes.
@@ -9,20 +9,20 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Meet Summit Home Loans
 
-Summit is an independent mortgage brokerage in Kaysville. If you came here through a Realtor or a friend, you can go straight to the person they referred you to.
+Summit is an independent mortgage brokerage in Kaysville. We put your loan options side by side so you can see what you’d pay each month and at closing. If a Realtor or a friend sent you, you can go straight to the person they referred you to.
 
 ### Find the right person
 
-- [See the full Summit teamLook up the loan officer your agent or a friend referred you to.](/about-us/team/)
+- [See the full Summit teamFind each advisor’s NMLS number and the best way to reach them.](/about-us/team/)
 
 #### See the full Summit team
 
-Look up the loan officer your agent or a friend referred you to.
-- [Read client reviewsSee what borrowers say about working with Summit.](/reviews/)
+Find each advisor’s NMLS number and the best way to reach them.
+- [Read client reviewsSee what clients say about working with Summit.](/reviews/)
 
 #### Read client reviews
 
-See what borrowers say about working with Summit.
+See what clients say about working with Summit.
 - [Call the Summit office801-855-8535. In-person appointments are at 375 N Main St, Suite 201, Kaysville, Utah.](tel:+18018558535)
 
 #### Call the Summit office

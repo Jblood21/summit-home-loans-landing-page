@@ -76,7 +76,7 @@ function initQuoteUpload() {
     event.preventDefault();
     const name = form.elements.namedItem('name');
     const phone = form.elements.namedItem('phone');
-    const consent = form.elements.namedItem('consent');
+    const consent = form.elements.namedItem('consent:upload_review') || {checked: false}; // text from lead-consent.mjs
     const problem = checkQuoteFile(held)
       || (!name.value.trim() ? 'Add your name so we know who to call.' : '')
       || (phone.value.replace(/\D/g, '').length < 10 ? 'Add a 10-digit phone number.' : '')

@@ -1,15 +1,15 @@
-# Box Elder County homebuyer guides | Summit Home Loans
+# Buying a home in Box Elder County, Utah | Summit Home Loans
 
 Route: `/utah/box-elder-county/`
 Filed under: Local guides. In proposed production sitemap: yes.
 
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling.
 
-- [Northern Utah city guides](/utah/)
+- [Northern Utah homebuying guides](/utah/)
 
-## Box Elder County homebuyer guides
+## Buying a home in Box Elder County, Utah
 
-Brigham City and other northern Wasatch Front communities. Find the city you’re considering for local utility contacts, schools, and places to visit.
+Box Elder County’s guides run from Willard and Perry in the south, through Brigham City, the county seat, to Tremonton in the Bear River Valley. Each city guide lists utility contacts, schools and places to visit.
 
 ### Explore the cities
 
@@ -17,11 +17,11 @@ Brigham City and other northern Wasatch Front communities. Find the city you’r
 
 #### Brigham City
 
-- PerryPerry is just south of Brigham City along the foothills. If you visit a house there, add a stop at Centennial Park and try your usual drive up or down the corridor.
+- PerryPerry is just south of Brigham City along the foothills, with Centennial Park at 1155 W 3000 S.
 
 #### Perry
 
-- TremontonTremonton is in the Bear River Valley near I-15 and I-84. A walk around downtown is a good counterpart to driving the routes you’ll actually use.
+- TremontonTremonton is in the Bear River Valley near I-15 and I-84. Downtown has public art and community events.
 
 #### Tremonton
 

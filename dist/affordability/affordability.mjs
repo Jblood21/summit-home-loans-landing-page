@@ -35,7 +35,9 @@ if (household && property) {
   const byId = id => document.getElementById(id);
   const set = (id, txt) => { byId(id).textContent = txt; };
   const money = v => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
-  const read = (form, key, empty = null) => (form.elements[key].value === '' && !form.elements[key].validity.badInput) ? empty : form.elements[key].valueAsNumber;
+  // Money fields are type="text" data-money (money-input.mjs), so "$450,000" works; the rate stays a number field.
+  const num = el => el.type === 'number' ? el.valueAsNumber : (s => s === '' || s === '.' ? NaN : Number(s))(el.value.replace(/[$,\s]/g, ''));
+  const read = (form, key, empty = null) => { const el = form.elements[key]; return (el.value.trim() === '' && !el.validity.badInput) ? empty : num(el); };
   const householdValues = () => Object.fromEntries(['takeHome','debt','living','savings'].map(key => [key, read(household,key)]));
   const propertyValues = () => ({
     ...Object.fromEntries(['taxes','insurance','hoa','utilities','maintenance','mi','down'].map(key => [key, read(property,key,0)])),

@@ -9,7 +9,8 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Dillan Lewis
 
-President · Principal Lending Manager
+President · Mortgage Advisor
+Partner · Principal Lending Manager (Utah)
 NMLS #1337516
 - Ask a Question
 - [Meet with Dillan](/booking-preview/?advisor=dillan-lewis)
@@ -18,7 +19,7 @@ NMLS #1337516
 
 ### Ask a question
 
-Email Dillan with your mortgage question.
+Send your question straight to Dillan.
 - [Email Dillan](mailto:dillan@summithomeloans.com?subject=Mortgage%20question%20for%20Dillan%20Lewis)
 
 ### Meet with Dillan

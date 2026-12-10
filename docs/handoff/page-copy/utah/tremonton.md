@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Tremonton, Utah
 
-Tremonton is in the Bear River Valley near I-15 and I-84. A walk around downtown is a good counterpart to driving the routes you’ll actually use.
+Tremonton is in the Bear River Valley near I-15 and I-84. The city sets up water, sewer, storm-drain and garbage service.
 
 ### Setting up utilities in Tremonton
 

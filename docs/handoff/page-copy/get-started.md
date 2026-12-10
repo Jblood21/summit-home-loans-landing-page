@@ -1,4 +1,4 @@
-# Get Started | Summit Home Loans
+# Get started | Summit Home Loans
 
 Route: `/get-started/`
 Filed under: Main site. In proposed production sitemap: no.
@@ -6,7 +6,7 @@ Filed under: Main site. In proposed production sitemap: no.
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling.
 
 
-## Get started with Summit
+## What would you like to do first?
 
 
 ### Ready to apply?

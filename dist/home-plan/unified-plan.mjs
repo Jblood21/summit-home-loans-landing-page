@@ -22,7 +22,12 @@ if(monthly && cash && cashOutput && info){
     field.dispatchEvent(new Event('input',{bubbles:true}));
     changed.push(key);
   };
+  // The message goes where the page is about to land: under the result title, or under the section heading if a field is missing.
   const reportAndSubmit=(form,text,fallback)=>{
+    const spot=form.checkValidity()
+      ?document.querySelector(form===cash?'#result-title':'#budget-results-title')
+      :document.querySelector(fallback+' h2');
+    spot?.after(info);
     announce(text);
     if(form.checkValidity()) form.requestSubmit();
     else document.querySelector(fallback)?.scrollIntoView();
@@ -44,7 +49,7 @@ if(monthly && cash && cashOutput && info){
       const today=new Date(), distance=(+match[1]-today.getFullYear())*12+(+match[2]-1-today.getMonth());
       if(distance>=1&&distance<=120) set(cash,'months',distance,changed);
     }
-    reportAndSubmit(cash,changed.length?'I brought your budget numbers into the cash plan. The monthly saving amount uses today’s income, before any planned raises.':'No different values to copy. Add a home price in the cash plan if you haven’t yet.','#planner');
+    reportAndSubmit(cash,changed.length?'Your budget numbers are in the cash plan now. The monthly savings amount uses today’s income, before any planned raises.':'The cash plan already has these numbers. Add a home price there if you haven’t yet.','#planner');
   });
   document.querySelector('#use-cash-in-budget')?.addEventListener('click',()=>{
     if(cashOutput.hidden)return;
@@ -66,6 +71,7 @@ if(monthly && cash && cashOutput && info){
     const rate=number(cash,'rate'), upper=number(cash,'high')??number(cash,'low');
     const down=number(cash,'down'), term=number(cash,'years');
     if(rate===null||upper===null||down===null||term===null){
+      document.querySelector('#planner h2')?.after(info);
       announce('Add an interest rate and calculate the cash plan to estimate principal and interest.');
       document.querySelector('#planner')?.scrollIntoView();
       return;

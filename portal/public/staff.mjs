@@ -28,7 +28,7 @@ if(s){
   async function drawAccounts(){
     const {accounts}=await api('/api/staff/accounts');
     $('account-rows').replaceChildren(...accounts.map(a=>{
-      const state=[a.disabled?'Disabled':'Active',a.locked?'locked':'',a.mustChange?'temporary password':'',a.mfa?'two-step on':''].filter(Boolean).join(', ');
+      const state=[a.disabled?'Disabled':'Active',a.locked?'locked':'',a.mustChange?'temporary password':'',a.mfa?'two-step on':'',a.license?'license '+a.license.state+' '+a.license.number+(a.license.checkedAt?' (checked)':' (not checked)'):'',a.tools?.highLevel.ready?'HighLevel ready':'',a.tools?.touradoor.ready?'Touradoor ready':''].filter(Boolean).join(', ');
       const act=(path,done,confirmText)=>async()=>{
         if(confirmText&&!confirm(confirmText))return;
         try{const r=await api('/api/staff/accounts/'+a.id+'/'+path,{method:'POST',body:{}});
@@ -41,11 +41,35 @@ if(s){
         el('td',{text:state}),el('td',{text:when(a.lastLoginAt)}),
         el('td',{},el('div',{class:'actions'},
           self?null:btn('Reset password','Reset password for '+a.name,act('reset-password','Password reset. Give the temporary password to the person directly.','Reset '+a.name+'’s password? They’ll be signed out.')),
+          a.license&&!a.license.checkedAt?btn('License checked','License checked for '+a.name,act('license-checked','Marked as checked.')):null,
+          a.tools?btn('Tools','Tools for '+a.name,()=>openTools(a)):null,
           a.locked?btn('Unlock','Unlock '+a.name,act('unlock','Unlocked.')):null,
           !self&&a.mfa?btn('Reset two-step','Reset two-step sign-in for '+a.name,act('reset-mfa','Two-step sign-in reset.','Turn off '+a.name+'’s two-step sign-in? Do this only after confirming who they are.')):null,
           !self?btn(a.disabled?'Enable':'Disable',(a.disabled?'Enable ':'Disable ')+a.name,act(a.disabled?'enable':'disable',a.disabled?'Enabled.':'Disabled and signed out.'),a.disabled?'':'danger'):null)));
     }));
   }
+  const tf=$('tools-form');
+  let toolsFor='';
+  const closeTools=()=>{toolsFor='';tf.reset();tf.classList.add('hidden');};
+  function openTools(a){
+    toolsFor=a.id;$('tools-who').textContent=a.name;
+    tf.highLevel.value=a.tools.highLevel.ready?'ready':'';tf.highLevelLocationId.value=a.tools.highLevel.locationId;tf.touradoor.value=a.tools.touradoor.ready?'ready':'';
+    tf.highLevelLocationId.removeAttribute('aria-invalid');say('tools-status','');say('accounts-status','');
+    tf.classList.remove('hidden');$('h-tools-form').focus();
+  }
+  $('tools-cancel').addEventListener('click',closeTools);
+  tf.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const who=$('tools-who').textContent;
+    tf.highLevelLocationId.removeAttribute('aria-invalid');
+    try{
+      await api('/api/staff/accounts/'+toolsFor+'/tools',{method:'POST',body:{highLevelReady:tf.highLevel.value==='ready',highLevelLocationId:tf.highLevelLocationId.value,touradoorReady:tf.touradoor.value==='ready'}});
+      closeTools();say('accounts-status','Tools saved for '+who+'.','ok');drawAccounts();drawAudit();
+    }catch(err){
+      say('tools-status',err.message);
+      if(err.data?.field){const f=tf.elements[err.data.field];f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','tools-status');f.focus();}
+    }
+  });
   function showTemp(who,pass){$('temp-who').textContent=who;$('temp-pass').textContent=pass;$('temp-box').classList.remove('hidden');}
 
   async function drawAudit(){

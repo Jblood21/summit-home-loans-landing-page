@@ -10,6 +10,7 @@
     "test:baseline": "node tools/hash.mjs .",
     "rates": "node rate-service/src/server.mjs",
     "admin": "node admin/server.mjs",
-    "portal": "node portal/server.mjs"
+    "portal": "node portal/server.mjs",
+    "agents": "node tools/agent-accounts-dev.mjs"
   }
 }

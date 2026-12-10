@@ -114,6 +114,34 @@ test('underwater sale: proceeds can be negative and nothing is drawn from them',
   near(r.paths.sellFirst.fromSavings, 138000);
 });
 
+test('underwater sale: the shortfall is part of the cash needed when the sale closes first', () => {
+  // Worked by hand. Payoff after three payments at 3.5% (200,000 -> 199,083.33 -> 198,163.99 -> 197,241.97);
+  // selling costs 7% of 150,000 = 10,500; 197,241.97 + 10,500 - 150,000 = 57,741.97 short.
+  const r = compare({ ...base, value: 150000, currentRate: 3.5, newRate: 6.5 });
+  near(r.balanceAtSale, 197241.97); near(r.proceeds, -57741.97); near(r.saleShortfall, 57741.97);
+  const { sellFirst, contingent, buyFirst, keepRent } = r.paths;
+  // Down 120,000 + closing 18,000 + shortfall + two moves (6,000) or one (3,000).
+  near(sellFirst.upFront, 201741.97); near(sellFirst.shortBy, 141741.97);
+  near(contingent.upFront, 198741.97); near(contingent.shortBy, 138741.97);
+  // Buying first, the shortfall comes due later, at the sale. Keeping the home never triggers it.
+  near(buyFirst.upFront, 141000); near(buyFirst.leftFromSale, -57741.97);
+  near(keepRent.upFront, 141000);
+  // Selling costs are already in the totals, so the shortfall isn't added there a second time.
+  near(sellFirst.total, 1900 * 3 + 10500 + 6000 + 2450 * 2 + 18000 + r.newMonthly * 7);
+  const b = compare({ ...base, value: 150000, currentRate: 3.5, downSource: 'borrow' }).paths.buyFirst;
+  near(b.upFront, 18000 + 3000 + 1500); near(b.leftFromSale, -177741.97);
+});
+
+test('cash needed moves dollar for dollar with the sale price through break-even', () => {
+  const at = value => compare({ ...base, value, balance: 93000, currentRate: 0, currentPI: 0, saleMonths: 0 });
+  // 7% selling costs: 100,000 nets 93,000, exactly the payoff.
+  near(at(100000).proceeds, 0); near(at(100000).saleShortfall, 0);
+  near(at(100000).paths.sellFirst.upFront, 144000);
+  near(at(90000).paths.sellFirst.upFront, 144000 + 9300);
+  near(at(110000).paths.sellFirst.upFront, 144000 - 9300);
+  assert.equal(compare(base).saleShortfall, 0);
+});
+
 test('saved snapshots are cleaned before use', () => {
   const fields = Object.fromEntries(Object.keys(FIELDS).map(k => [k, String(base[k])]));
   const ok = cleanSnapshot({ version: 1, fields: { ...fields, downSource: 'borrow' } });
@@ -139,4 +167,47 @@ test('page keeps noindex, labels estimates and has no live-rate hookups', () => 
     assert.match(page, /<meta name="robots" content="noindex/, route);
     assert.doesNotMatch(page, /style="/, route);
   }
+});
+
+test('dollar fields take typed amounts, and the tool has a submit button', () => {
+  const pages = {
+    'buy-before-you-sell': ['value', 'balance', 'currentPI', 'currentEscrow', 'price', 'newEscrow', 'newHOA', 'cash', 'moveCost', 'borrowFees', 'utilities', 'upkeep', 'tempRent', 'storage', 'contingentExtra', 'rent', 'rentalOther'],
+    'first-time-buyers': ['price', 'cost', 'help'],
+    'compare-loan-estimates': ['payment-a', 'payment-b', 'fees-a', 'fees-b', 'cash-a', 'cash-b'],
+    invest: ['rent', 'housing', 'allowance']
+  };
+  for (const [route, names] of Object.entries(pages)) {
+    const html = fs.readFileSync(`dist/${route}/index.html`, 'utf8');
+    assert.match(html, /<script type="module" src="\/money-input\.mjs"><\/script>/, route);
+    for (const name of names) assert.match(html, new RegExp(`<input name="${name}" type="text"[^>]* data-money[ >]`), `${route} ${name}`);
+  }
+  const html = fs.readFileSync('dist/buy-before-you-sell/index.html', 'utf8');
+  assert.match(html, /<button class="move-button" type="submit">/);
+  for (const name of ['currentRate', 'saleMonths', 'sellPct', 'valueGrowth']) assert.match(html, new RegExp(`name="${name}" type="number"`));
+});
+
+test('money fields clean what people type and never drop a minus sign', async () => {
+  const saved = { document: globalThis.document, HTMLInputElement: globalThis.HTMLInputElement };
+  let onInput;
+  class Field {
+    constructor(money) { this.dataset = { money }; this.value = ''; }
+    hasAttribute(k) { return k === 'data-money' || this[k] !== undefined; }
+    removeAttribute(k) { delete this[k]; }
+  }
+  globalThis.HTMLInputElement = Field;
+  globalThis.document = { addEventListener: (_, fn) => { onInput = fn; } };
+  try {
+    await import('../../dist/money-input.mjs');
+    const type = (value, field = new Field('')) => { field.value = value; onInput({ target: field }); return field; };
+    const valid = f => f.pattern === undefined || new RegExp(`^(?:${f.pattern})$`).test(f.value);
+    for (const [typed, want] of [['450k', '450000'], ['$450,000', '450000'], ['2,100.50', '2100.50'], ['', '']]) {
+      const f = type(typed); assert.equal(f.value, want); assert.ok(valid(f), typed);
+    }
+    for (const typed of ['-20000', '-$20,000', '$-20,000', '−20k']) {
+      const plain = type(typed); assert.equal(plain.value, '-20000', typed); assert.equal(valid(plain), false);
+      const signed = type(typed, new Field('signed')); assert.equal(signed.value, '-20000'); assert.ok(valid(signed));
+    }
+    assert.equal(valid(type('-', new Field('signed'))), false);
+    const fixed = type('500', type('-500')); assert.equal(fixed.pattern, undefined); assert.equal(fixed.title, undefined);
+  } finally { Object.assign(globalThis, saved); if (saved.document === undefined) delete globalThis.document; }
 });

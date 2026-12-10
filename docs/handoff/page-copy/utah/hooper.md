@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Hooper, Utah
 
-Hooper began as a farming community west of Ogden and incorporated as a city in 2000.
+In Hooper, west of Ogden, the city bills sewer and garbage for the addresses it covers, and Hooper Water Improvement District handles drinking water.
 
 ### Setting up utilities in Hooper
 

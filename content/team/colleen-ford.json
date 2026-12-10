@@ -1,0 +1,28 @@
+{
+  "slug": "colleen-ford",
+  "name": "Colleen Ford",
+  "title": "Senior Processor · Mortgage Advisor, Reverse Mortgage Advisor",
+  "highlights": [],
+  "nmls": "209908",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": null,
+  "photoAlt": "",
+  "initials": "CF",
+  "phone": "",
+  "email": "",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Colleen",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

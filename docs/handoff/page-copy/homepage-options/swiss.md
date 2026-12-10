@@ -19,7 +19,7 @@ Compare monthly payments and cash to close across loan options before you commit
 - $3,344
 - Estimated cash to close
 - $60,000
-- [618 Google reviews](https://www.google.com/maps/place/Summit%2BHome%2BLoans/@41.0407314,-111.9444552,15z/data=!4m2!3m1!1s0x0%3A0x213f3d40e74405a1?place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE)
+- [Read our Google reviews](https://www.google.com/maps/place/Summit%2BHome%2BLoans/@41.0407314,-111.9444552,15z/data=!4m2!3m1!1s0x0%3A0x213f3d40e74405a1?place_id=ChIJv_x7yxgBU4cRoQVE50A9PyE)
 - [Meet the Kaysville team](/about/)
 
 ### What if your home takes longer to sell?

@@ -75,7 +75,7 @@
 /* Videos */
 .home-video{margin:.4rem 0 .7rem}
 .home-video-thumb{position:relative;display:block;border-radius:.45rem;overflow:hidden;background:#102939;color:#fff;text-decoration:none}
-.home-video-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .2s ease}
+.home-video-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform var(--motion-standard,200ms) var(--ease-standard,ease)}
 .home-video-thumb:hover img{transform:scale(1.02)}
 .home-video-label{position:absolute;right:.6rem;bottom:.6rem;padding:.4rem .7rem;border-radius:.35rem;background:#195480;font-weight:690;font-size:.92rem}
 .home-video-thumb:focus-visible{outline:3px solid #195480;outline-offset:3px}
@@ -94,7 +94,7 @@
 .home-reviews-stage{position:relative}
 .home-reviews-stage.is-live .home-reviews-card{display:none}
 .home-reviews-mount:not([hidden]){display:block;min-height:12rem}
-.home-reviews-card{position:relative;padding:clamp(1.4rem,4vw,2.8rem);border-radius:6px;background:linear-gradient(#fcfaf6f2,#fcfaf6f2),url('/images/summit-brick.webp') center / cover;color:#2e2923;border-top:4px solid #866649;box-shadow:0 14px 40px #0006}
+.home-reviews-card{position:relative;padding:clamp(1.4rem,4vw,2.8rem);border-radius:6px;background:#fcfaf6;color:#2e2923;border-top:3px solid #c4a17b;box-shadow:0 14px 40px #0006}
 .home-reviews-mark{display:block;font:400 6rem/.6 var(--display,Georgia,serif);color:#866649;height:2.4rem}
 .home-reviews-lead{font:500 clamp(1.35rem,2.4vw,1.9rem)/1.2 var(--display,Georgia,serif);color:#183146;margin:.4rem 0 .7rem}
 .home-reviews-card p{margin:0 0 .9rem}
@@ -117,3 +117,9 @@
  .home-compare-table thead th{text-align:center}
  .home-compare-summit img{margin:0 auto}
 }
+/* Google reviews carousel (dist/reviews-widget.mjs). Hidden off-screen until it reports its height, so a failed load never leaves a blank box. */
+.home-reviews-mount.is-loading{position:absolute;inset:0 auto auto 0;width:100%;min-height:0;opacity:0;pointer-events:none}
+.home-reviews-mount iframe{display:block;width:100%;min-width:100%;height:24rem;border:0;overflow:hidden}
+/* Room for the carousel from the start, so it doesn’t push the page down when it arrives. */
+.home-reviews-stage{display:grid;align-items:center;min-height:24.5rem}
+@media(max-width:760px){.home-reviews-stage{min-height:27rem}}

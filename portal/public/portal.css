@@ -21,25 +21,35 @@ h3{font-size:1.08rem;margin:1rem 0 .35rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
 .cards .panel{margin:0;display:flex;flex-direction:column}
 .cards .panel .button{margin-top:auto;align-self:flex-start}
+#tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:1.25rem}
+#tools .panel h3{margin-top:0}
+#tools a[href^="tel:"]{white-space:nowrap}
 .help{color:var(--muted);margin:.25rem 0 1rem;max-width:48rem}
-form.stack{display:grid;gap:.9rem;max-width:30rem}
+form.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;max-width:30rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;align-items:end}
 label{display:flex;flex-direction:column;gap:.25rem;font-weight:600;font-size:.95rem}
 label.check{flex-direction:row;align-items:flex-start;gap:.6rem;font-weight:500}
-label.check input{margin-top:.3rem;width:1.15rem;height:1.15rem;flex:none}
+label.check{min-height:44px}
+label.check input{min-height:0;padding:0;margin-top:.2rem;width:1.15rem;height:1.15rem;flex:none}
 label small{font-weight:400;color:var(--muted)}
-input,select{font:inherit;padding:.6rem .7rem;border:1px solid #8a99a8;border-radius:5px;background:#fff;min-height:44px;max-width:100%}
+input,select{font:inherit;padding:.6rem .7rem;border:1px solid #6f7f8e;border-radius:5px;background:#fff;min-height:44px;max-width:100%}
 button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:inherit;font-weight:650;padding:.55rem 1.1rem;border-radius:5px;border:1px solid var(--button);background:#fff;color:var(--button);cursor:pointer;text-decoration:none}
 button.primary,.button.primary{background:var(--button);color:#fff}
 button.primary:hover,.button.primary:hover{background:#103c5d}
 button.danger{border-color:var(--bad);color:var(--bad)}
-button.link{background:none;border:0;padding:0;min-height:auto;text-decoration:underline}
+button.link{background:none;border:0;padding:0;min-height:44px;text-decoration:underline}
 button:disabled{opacity:.55;cursor:not-allowed}
-:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+:focus-visible{outline:3px solid #296b81;outline-offset:2px}
+.top :focus-visible{outline-color:#f0b429}
 .status{min-height:1.5em;font-weight:600}
 .status.error{color:var(--bad)}
 .status.ok{color:var(--ok)}
 .hidden{display:none!important}
+.go{margin:.25rem 0}
+.go a{display:inline-flex;align-items:center;min-height:44px}
+.key-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+[aria-invalid=true]{border-color:var(--bad)}
+#sent-text{overflow-wrap:anywhere}
 .secret{font:600 1.05rem/1.4 ui-monospace,Consolas,monospace;background:#f2f6f9;padding:.5rem .7rem;border-radius:5px;word-break:break-all;display:inline-block}
 table{border-collapse:collapse;width:100%;font-size:.93rem}
 th,td{text-align:left;padding:.5rem .45rem;border-top:1px solid #e2e8ee;vertical-align:top}
@@ -52,3 +62,19 @@ td button{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
 ul.plain{padding-left:1.1rem}
 .foot{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem;padding:1.25rem 0 2rem}
 @media(max-width:420px){.panel{padding:1rem}th,td{padding:.45rem .3rem}}
+/* Agent-facing pages use the public site's fonts. Staff and loan officer pages keep Manrope and Inter. */
+@font-face{font-family:"Summit Oswald";src:url("/fonts/oswald.woff2") format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Summit Source Sans";src:url("/fonts/source-sans-3.woff2") format("woff2");font-weight:200 900;font-display:swap}
+/* Size-matched stand-ins while the fonts load, same numbers as dist/summit-modern-system.css. */
+@font-face{font-family:"Summit Source Sans Fallback";src:local("Arial"),local("ArialMT");font-weight:400 499;size-adjust:92.5%;ascent-override:108.1%;descent-override:35.2%;line-gap-override:0%}
+@font-face{font-family:"Summit Source Sans Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:500 900;size-adjust:89.1%;ascent-override:112.3%;descent-override:36.6%;line-gap-override:0%}
+@font-face{font-family:"Summit Oswald Fallback";src:local("Arial"),local("ArialMT");size-adjust:86.8%;ascent-override:137.4%;descent-override:33.3%;line-gap-override:0%}
+body.agents{font-family:"Summit Source Sans","Summit Source Sans Fallback",system-ui,sans-serif;font-size:17px}
+.agents :is(h1,h2,h3){font-family:"Summit Oswald","Summit Oswald Fallback","Arial Narrow",sans-serif;font-weight:500}
+/* 16px fields keep iPhones from zooming in; 44px taps. */
+.agents :is(input,select){font-size:1rem}
+.agents th{font-size:.875rem}
+.agents td button{min-height:44px}
+.agents ul.plain:not(.help) li a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:360px){.agents #tools .button{padding-inline:.6rem;font-size:.97rem}}
+h1[tabindex="-1"]:focus-visible{outline:none}

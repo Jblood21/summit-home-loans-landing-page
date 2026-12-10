@@ -29,6 +29,16 @@ export async function signOut(){
 }
 export const when=iso=>iso?new Date(iso).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'—';
 export const size=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+// Two-step setup: show the key, copy it, or hand it to an authenticator app on this device.
+export function showKey({secret,uri}){
+  $('mfa-secret').textContent=secret.match(/.{1,4}/g).join(' ');
+  $('mfa-open').href=uri;
+  $('mfa-copy').textContent='Copy key';
+  $('mfa-copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(secret);$('mfa-copy').textContent='Copied';}
+    catch{getSelection().selectAllChildren($('mfa-secret'));}
+  };
+}
 // Signed-in pages: send people to the right place for their role and session stage.
 export async function guard(role){
   const s=await session();
@@ -36,4 +46,13 @@ export async function guard(role){
   const out=$('sign-out'); if(out)out.addEventListener('click',signOut);
   const who=$('who'); if(who)who.textContent=s.user.name;
   return s;
+}
+// Sends a binary body (e.g. a PNG) with the same headers as api().
+export async function apiRaw(path,blob,type){
+  const headers={'X-Summit-Portal':'1','Content-Type':type};
+  if(csrf)headers['X-CSRF-Token']=csrf;
+  const res=await fetch(path,{method:'POST',headers,credentials:'same-origin',body:blob});
+  const data=(res.headers.get('content-type')||'').includes('json')?await res.json():null;
+  if(!res.ok){const e=new Error(data?.error||'Something went wrong.');e.status=res.status;e.data=data||{};throw e;}
+  return data;
 }

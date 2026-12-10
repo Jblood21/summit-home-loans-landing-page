@@ -18,7 +18,7 @@ NMLS #2226018
 
 ### Ask a question
 
-Email Hunter with your mortgage question.
+Send your question straight to Hunter.
 - [Email Hunter](mailto:hunter@summithomeloans.com?subject=Mortgage%20question%20for%20Hunter%20Roybal)
 
 ### Meet with Hunter

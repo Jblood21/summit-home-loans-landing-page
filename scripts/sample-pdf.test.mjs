@@ -35,7 +35,8 @@ test('sample marker, assumptions, one-to-three columns, credit band but no exact
   assert.match(one,/\(Interest rate\)/);
   assert.match(one,/HOME FINANCING COMPARISON/);
   assert.match(one,/MONTHLY PAYMENT COMPARISON/);
-  assert.match(one,/ESTIMATED CASH TO CLOSE/);
+  assert.doesNotMatch(one,/CASH TO CLOSE/i);
+  assert.match(one,/Displayed rates are based on a 700-719 credit score/);
   assert.match(one,/APR/);
   assert.match(one,/84037/);
   assert.match(one,/Davis County/);
@@ -43,10 +44,10 @@ test('sample marker, assumptions, one-to-three columns, credit band but no exact
   assert.match(one,/801-855-8535/);
   assert.match(one,/1790749/);
   assert.match(one,/\(700-719\)/);
-  assert.doesNotMatch(one,/MONTHLY PAYMENT EXCLUDES/i);
+  assert.doesNotMatch(one,/This payment doesn't include/i);
   const three=pdfText(fixture);
   assert.match(three,/\(Loan 3\)/);
-  assert.match(three,/Monthly payment excludes taxes/);
+  assert.match(three,/\(\* This payment doesn't include the property taxes, insurance or dues you left blank\. Your actual payment will be higher\.\)/);
   assert.match(three,/Not entered/);
   assert.match(three,/2,880.52/);
   assert.doesNotMatch(pdfText({...fixture,purpose:'refinance',options:[option]}),/Down payment/);

@@ -1,0 +1,33 @@
+{
+  "slug": "hunter-roybal",
+  "name": "Hunter Roybal",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "2226018",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team/hunter-roybal.webp",
+  "photoAlt": "",
+  "initials": "HR",
+  "phone": "",
+  "email": "hunter@summithomeloans.com",
+  "social": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hunter-roybal-6466b6169"
+    }
+  ],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Hunter",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

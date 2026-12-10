@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Hyde Park, Utah
 
-Hyde Park is in northern Cache Valley. If you’re comparing it with North Logan and Smithfield, drive the routes you’ll use most often before you decide between them.
+Hyde Park is in northern Cache Valley, with pickleball and basketball courts and a playground by the city offices. The city is also your first call for trash, recycling and optional green-waste pickup.
 
 ### Setting up utilities in Hyde Park
 

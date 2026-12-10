@@ -17,7 +17,7 @@ NMLS #2171043
 
 ### Ask a question
 
-Email the Summit team with your question for Marissa.
+Email your question for Marissa to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Marissa%20Dansie)
 
 ### Meet with Marissa

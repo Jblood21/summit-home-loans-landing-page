@@ -1,0 +1,125 @@
+url,path,status,title,redirect_to,content_type,found_via
+https://summithomeloans.com/,/,200,Home | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/about-us/,/about-us/,200,About Us | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/about-us/team/,/about-us/team/,200,Team | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/about-us/team/page/2/,/about-us/team/page/2/,200,Team | Summit Home Loans,,text/html,link
+https://summithomeloans.com/about-us/team/page/3/,/about-us/team/page/3/,200,Team | Summit Home Loans,,text/html,link
+https://summithomeloans.com/about-us/team/page/4/,/about-us/team/page/4/,200,Team | Summit Home Loans,,text/html,link
+https://summithomeloans.com/about-us/team/page/5/,/about-us/team/page/5/,200,Team | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/,/blog/,200,Headers Post | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/blog/2022/01/13/hello-world/,/blog/2022/01/13/hello-world/,200,Hello world! | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/2022/01/14/blockquote-post/,/blog/2022/01/14/blockquote-post/,200,Blockquote Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/2022/01/14/headers-post/,/blog/2022/01/14/headers-post/,200,Headers Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/2022/01/14/image-post/,/blog/2022/01/14/image-post/,200,Image Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/2022/01/14/links-post/,/blog/2022/01/14/links-post/,200,Links Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/2022/01/14/multiple-paragraph-post/,/blog/2022/01/14/multiple-paragraph-post/,200,Multiple Paragraph Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/2022/01/14/ul-and-ol-post/,/blog/2022/01/14/ul-and-ol-post/,200,UL and OL Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/author/oi_admin/,/blog/author/oi_admin/,200,Headers Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/author/oi_admin/page/1/,/blog/author/oi_admin/page/1/,301,,https://summithomeloans.com/blog/author/oi_admin/,text/html,link
+https://summithomeloans.com/blog/author/oi_admin/page/2/,/blog/author/oi_admin/page/2/,200,Hello world! | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/category/uncategorized/,/blog/category/uncategorized/,200,Links Post | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/category/uncategorized/page/1/,/blog/category/uncategorized/page/1/,301,,https://summithomeloans.com/blog/category/uncategorized/,text/html,link
+https://summithomeloans.com/blog/category/uncategorized/page/2/,/blog/category/uncategorized/page/2/,200,Hello world! | Summit Home Loans,,text/html,link
+https://summithomeloans.com/blog/page/1/,/blog/page/1/,301,,https://summithomeloans.com/blog/,text/html,link
+https://summithomeloans.com/blog/page/2/,/blog/page/2/,200,Hello world! | Summit Home Loans,,text/html,link
+https://summithomeloans.com/contact-us/,/contact-us/,200,Contact Us | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/,/mortgage-loans/,500,,,text/html,link
+https://summithomeloans.com/mortgage-loans/commercial-loans/,/mortgage-loans/commercial-loans/,200,Commercial Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/construction-loans/,/mortgage-loans/construction-loans/,200,Construction Home Loans Near - Build Your Dream Home - Summit Home Loans,,text/html,link
+https://summithomeloans.com/mortgage-loans/conventional-loans/,/mortgage-loans/conventional-loans/,200,Conventional Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/doctor-loans/,/mortgage-loans/doctor-loans/,200,Doctor Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/fha-loans/,/mortgage-loans/fha-loans/,200,FHA Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/high-balance-loans/,/mortgage-loans/high-balance-loans/,200,High Balance Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/jumbo-loans/,/mortgage-loans/jumbo-loans/,200,Jumbo Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/more/,/mortgage-loans/more/,200,More | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/refinance-loans/,/mortgage-loans/refinance-loans/,200,Refinance Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/reverse-mortgage-loans/,/mortgage-loans/reverse-mortgage-loans/,200,Reverse Mortgage Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/usda-loans/,/mortgage-loans/usda-loans/,200,USDA Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/mortgage-loans/va-loans/,/mortgage-loans/va-loans/,200,VA Loans | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/privacy-policy/,/privacy-policy/,200,Privacy Policy | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/privacypolicy,/privacypolicy,301,,https://summithomeloans.com/privacypolicy/,text/html,link
+https://summithomeloans.com/privacypolicy/,/privacypolicy/,301,,https://summithomeloans.com/privacy-policy/,text/html,link
+https://summithomeloans.com/sitemap,/sitemap,200,Phone,,text/html,link
+https://summithomeloans.com/team_member/brayden-chilcote/,/team_member/brayden-chilcote/,200,Brayden Chilcote | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/brian-d-wilkes/,/team_member/brian-d-wilkes/,200,Brian D. Wilkes | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/dane-langpap/,/team_member/dane-langpap/,200,Dane Langpap | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/daniel-bui/,/team_member/daniel-bui/,200,Daniel Bui | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/dillan-lewis/,/team_member/dillan-lewis/,200,Dillan Lewis | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/emilie-anderton/,/team_member/emilie-anderton/,200,Emilie Anderton | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/hunter-roybal/,/team_member/hunter-roybal/,200,Hunter Roybal | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/jill-hardman/,/team_member/jill-hardman/,200,Jill Hardman | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/justin-riley/,/team_member/justin-riley/,200,Justin Riley | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/kate-harrison/,/team_member/kate-harrison/,200,Kate Harrison | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/kierra-allen/,/team_member/kierra-allen/,200,Kierra Allen | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/ladd-van-brocklin/,/team_member/ladd-van-brocklin/,200,Ladd Van Brocklin | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/matt-krantz/,/team_member/matt-krantz/,200,Matt Krantz | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/mckenzie-fredrickson/,/team_member/mckenzie-fredrickson/,200,McKenzie Fredrickson | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/mitch-wilkes/,/team_member/mitch-wilkes/,200,Mitch Wilkes | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/ridge-lewis/,/team_member/ridge-lewis/,200,Ridge Lewis | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/rj-colosimo/,/team_member/rj-colosimo/,200,RJ Colosimo | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/sage-potter/,/team_member/sage-potter/,200,Sage Potter | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/scott-charlseon/,/team_member/scott-charlseon/,200,Scott Charlseon | Summit Home Loans,,text/html,link
+https://summithomeloans.com/team_member/tonya-allen/,/team_member/tonya-allen/,200,Tonya Allen | Summit Home Loans,,text/html,link
+https://summithomeloans.com/terms-and-conditions/,/terms-and-conditions/,200,Terms and Conditions | Summit Home Loans,,text/html,sitemap
+https://summithomeloans.com/ut/alpine/mortgage-loans/,/ut/alpine/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/alpine/mortgage-loans/construction-loans/,/ut/alpine/mortgage-loans/construction-loans/,200,"Construction Loans for New Builds Alpine, Utah - Create a Custom Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/american-fork/mortgage-loans/,/ut/american-fork/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/american-fork/mortgage-loans/construction-loans/,/ut/american-fork/mortgage-loans/construction-loans/,200,"Construction Loan in American Fork, Utah - Construct a Dream Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/bountiful/mortgage-loans/,/ut/bountiful/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/bountiful/mortgage-loans/construction-loans/,/ut/bountiful/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Bountiful, Utah - Construct Your Dream Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/cedar-city/mortgage-loans/,/ut/cedar-city/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/cedar-city/mortgage-loans/construction-loans/,/ut/cedar-city/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Cedar City, Utah - Create Your Personal Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/cedar-valley/mortgage-loans/,/ut/cedar-valley/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/cedar-valley/mortgage-loans/construction-loans/,/ut/cedar-valley/mortgage-loans/construction-loans/,200,"Construction Loans for New Builds Cedar Valley, UT - Construct Your Custom Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/centerville/mortgage-loans/,/ut/centerville/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/centerville/mortgage-loans/construction-loans/,/ut/centerville/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Centerville, Utah - Construct Your Custom Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/clearfield/mortgage-loans/,/ut/clearfield/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/clearfield/mortgage-loans/construction-loans/,/ut/clearfield/mortgage-loans/construction-loans/,200,"Construction Loans Near Clearfield, Utah - Build Your Custom Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/eagle-mountain/mortgage-loans/,/ut/eagle-mountain/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/eagle-mountain/mortgage-loans/construction-loans/,/ut/eagle-mountain/mortgage-loans/construction-loans/,200,"Construction Loans in Eagle Mountain, Utah - Build a Dream Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/eden/mortgage-loans/,/ut/eden/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/eden/mortgage-loans/construction-loans/,/ut/eden/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Eden, Utah - Build Your Custom Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/farmington/mortgage-loans/,/ut/farmington/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/farmington/mortgage-loans/construction-loans/,/ut/farmington/mortgage-loans/construction-loans/,200,"Construction Loans in Farmington, Utah - Construct Your Custom Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/fruitland/mortgage-loans/,/ut/fruitland/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/fruitland/mortgage-loans/construction-loans/,/ut/fruitland/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Fruitland, UT - Build a Custom Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/grantsville/mortgage-loans/,/ut/grantsville/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/grantsville/mortgage-loans/construction-loans/,/ut/grantsville/mortgage-loans/construction-loans/,200,"Construction Loan Nearby in Grantsville, Utah - Create Your Personal Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/herriman/mortgage-loans/,/ut/herriman/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/herriman/mortgage-loans/construction-loans/,/ut/herriman/mortgage-loans/construction-loans/,200,"Construction Loans Near Herriman, Utah - Create a Custom Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/hooper/mortgage-loans/,/ut/hooper/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/hooper/mortgage-loans/construction-loans/,/ut/hooper/mortgage-loans/construction-loans/,200,"Construction Loans in Hooper, UT - Build a Custom Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/huntsville/mortgage-loans/,/ut/huntsville/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/huntsville/mortgage-loans/construction-loans/,/ut/huntsville/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Huntsville, UT - Construct a Personal Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/kaysville/mortgage-loans/,/ut/kaysville/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/kaysville/mortgage-loans/construction-loans/,/ut/kaysville/mortgage-loans/construction-loans/,200,"Construction Loans in Kaysville, Utah - Create a Dream Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/layton/mortgage-loans/,/ut/layton/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/layton/mortgage-loans/construction-loans/,/ut/layton/mortgage-loans/construction-loans/,200,"Construction Loans Near Layton, UT - Create a Dream Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/lehi/mortgage-loans/,/ut/lehi/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/lehi/mortgage-loans/construction-loans/,/ut/lehi/mortgage-loans/construction-loans/,200,"Construction Loans for New Builds Lehi, Utah - Construct Your Personalized Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/lindon/mortgage-loans/,/ut/lindon/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/lindon/mortgage-loans/construction-loans/,/ut/lindon/mortgage-loans/construction-loans/,200,"Construction Loan Nearby in Lindon, Utah - Build Your Personalized Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/magna/mortgage-loans/,/ut/magna/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/magna/mortgage-loans/construction-loans/,/ut/magna/mortgage-loans/construction-loans/,200,"Construction Loans in Magna, UT - Build Your Dream Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/mapleton/mortgage-loans/,/ut/mapleton/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/mapleton/mortgage-loans/construction-loans/,/ut/mapleton/mortgage-loans/construction-loans/,200,"Construction Loan Nearby in Mapleton, Utah - Build a Custom Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/midvale/mortgage-loans/,/ut/midvale/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/midvale/mortgage-loans/construction-loans/,/ut/midvale/mortgage-loans/construction-loans/,200,"Construction Loan in Midvale, Utah - Build Your Personalized Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/ogden/mortgage-loans/,/ut/ogden/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/ogden/mortgage-loans/construction-loans/,/ut/ogden/mortgage-loans/construction-loans/,200,"Construction Loans Near Ogden, Utah - Create a Personal Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/orem/mortgage-loans/,/ut/orem/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/orem/mortgage-loans/construction-loans/,/ut/orem/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Orem, Utah - Create Your Dream Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/payson/mortgage-loans/,/ut/payson/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/payson/mortgage-loans/construction-loans/,/ut/payson/mortgage-loans/construction-loans/,200,"Construction Loan in Payson, Utah - Create Your Custom Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/pleasant-grove/mortgage-loans/,/ut/pleasant-grove/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/pleasant-grove/mortgage-loans/construction-loans/,/ut/pleasant-grove/mortgage-loans/construction-loans/,200,"Construction Loan Nearby in Pleasant Grove, UT - Create Your Dream Home - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/provo/mortgage-loans/,/ut/provo/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/provo/mortgage-loans/construction-loans/,/ut/provo/mortgage-loans/construction-loans/,200,"Construction Loan Nearby in Provo, UT - Construct a Dream Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/riverton/mortgage-loans/,/ut/riverton/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/riverton/mortgage-loans/construction-loans/,/ut/riverton/mortgage-loans/construction-loans/,200,"Construction Home Loans Near Riverton, Utah - Build Your Dream Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/roy/mortgage-loans/,/ut/roy/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/roy/mortgage-loans/construction-loans/,/ut/roy/mortgage-loans/construction-loans/,200,"Construction Loans Near Roy, UT - Create Your Custom Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/salem/mortgage-loans/,/ut/salem/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/salem/mortgage-loans/construction-loans/,/ut/salem/mortgage-loans/construction-loans/,200,"Construction Loan in Salem, Utah - Build Your Personalized Residence - Summit Home Loans",,text/html,sitemap
+https://summithomeloans.com/ut/salt-lake-city/mortgage-loans/,/ut/salt-lake-city/mortgage-loans/,500,,,text/html,sitemap
+https://summithomeloans.com/ut/salt-lake-city/mortgage-loans/construction-loans/,/ut/salt-lake-city/mortgage-loans/construction-loans/,200,"Construction Loans for New Builds Salt Lake City, UT - Construct a Dream Residence - Summit Home Loans",,text/html,sitemap

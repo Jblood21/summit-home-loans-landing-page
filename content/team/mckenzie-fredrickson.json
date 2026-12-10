@@ -1,0 +1,28 @@
+{
+  "slug": "mckenzie-fredrickson",
+  "name": "McKenzie Fredrickson",
+  "title": "Processing Manager · Mortgage Advisor",
+  "highlights": [],
+  "nmls": "1882507",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team/mckenzie-fredrickson.webp",
+  "photoAlt": "",
+  "initials": "MF",
+  "phone": "",
+  "email": "kenzie@summithomeloans.com",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet McKenzie",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

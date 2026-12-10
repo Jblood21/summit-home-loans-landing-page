@@ -17,7 +17,7 @@ NMLS #828492
 
 ### Ask a question
 
-Email the Summit team with your question for David Boyd.
+Email your question for David Boyd to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20David%20Boyd)
 
 ### Meet with David Boyd

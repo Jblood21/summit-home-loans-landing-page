@@ -1,4 +1,4 @@
-# Jumbo home loans | Summit Home Loans
+# Jumbo loans in Utah | Summit Home Loans
 
 Route: `/mortgage-loans/jumbo-loans/`
 Filed under: Loan guides. In proposed production sitemap: yes.
@@ -7,13 +7,13 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 - [Loan options](/loan-options/)
 
-## Jumbo home loans
+## Jumbo home loans in Utah
 
-When you need to borrow more than the conforming limit for the property, you’re in jumbo territory. The differences between lenders can matter as much as the headline rate.
+When you need to borrow more than the conforming limit for the property, it’s a jumbo loan. The differences between lenders can matter as much as the headline rate.
 
-### Who this loan may fit
+### Is your loan a jumbo?
 
-Consider jumbo if your planned mortgage exceeds the applicable conforming limit. A high purchase price alone doesn’t make it jumbo. The loan amount after your down payment and the limit for that property are what count.
+Consider jumbo if your planned mortgage exceeds the [applicable conforming limit](/learn/utah-loan-limits-2027/). A high purchase price alone doesn’t make it jumbo. The loan amount after your down payment and the limit for that property are what count.
 
 ### What to compare
 
@@ -29,7 +29,7 @@ Consider jumbo if your planned mortgage exceeds the applicable conforming limit.
 - Is there one minimum down payment for jumbo loans?
 No. Lenders set their own jumbo terms and eligibility rules. Ask for the requirements tied to your loan amount and how you’ll use the property.
 - Should I put more down to get below the conforming limit?
-Run both options before you decide. Compare fees and monthly payments with the extra cash you’d commit, and decide how much money you want available after closing.
+Run both options before you decide. Compare the fees and monthly payment on each with the extra cash you’d commit.
 
 ### Sources
 
@@ -38,12 +38,12 @@ Last checked December 7, 2026.
 - FHFA: Conforming loan limits by year and county
 - CFPB: How to review Loan Estimates
 
-### How Summit can help
+### How we’ll compare lenders
 
 We’ll check where your loan sits relative to the county limit and compare lenders’ requirements. We’ll put what you’d pay at closing next to what each lender wants you to have left after closing.
 
 #### What to have ready
 
 Bring a purchase price or value, how you’ll use the home and how much you want to keep liquid. Mention if your qualifying income includes a business, bonus or investment income so we can check which documents the lender will use.
-- [Talk to a Summit advisor](tel:+18018558535)
-- [Prepare a rate quote](/#rate-quote)
+- [Call Summit](tel:+18018558535)
+- [Get my numbers](/mortgage-rates/#summit-quote-wizard)

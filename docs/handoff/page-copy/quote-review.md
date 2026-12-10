@@ -1,4 +1,4 @@
-# Mortgage Quote Review | Summit Home Loans
+# Mortgage quote review | Summit Home Loans
 
 Route: `/quote-review/`
 Filed under: Main site. In proposed production sitemap: yes.
@@ -12,21 +12,21 @@ We’ll go over the rate, lender fees, and cash to close with you, so you know w
 
 ### Share a copy securely
 
-Have a Loan Estimate or a written quote? Call Summit and ask how to send your document securely.
+Have a Loan Estimate or a written quote? We’ll tell you how to send it securely.
 - [Ask how to send my quote securely](tel:+18018558535)
 
 ### Pick a time to talk
 
-Rather go through it together? Call to find a time that works. Have your quote handy so we can look at the same numbers.
+Rather go through it together? Have your quote handy so we can look at the same numbers.
 - [Call to schedule](tel:+18018558535)
 Prefer to compare the numbers on your own?
 - [Compare Loan Estimates](/compare-loan-estimates/)
 Download the comparison worksheet (PDF)
 Email it to me instead (optional form, built by /lead-capture.mjs; the PDF link needs no email)
 
-### Ask us to look at your quote
+### Ask for a secure way to send your quote
 
-Tell us how to reach you and what you want checked. We’ll reply with a secure way to send the Loan Estimate. Please don’t type account numbers or your Social Security number here.
+Tell us how to reach you and what you want checked, and we’ll reply with the next step. Please don’t type account numbers or your Social Security number here.
 
 Form (hidden without JavaScript; off until LEADS_ENABLED): First name · Last name (optional) · Email · Phone (optional) · What should we look at? (optional) · text-message consent checkbox · contact notice · [Send my request]
 Success: Thanks. We’ll reply with a secure way to send your quote.

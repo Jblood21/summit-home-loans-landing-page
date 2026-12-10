@@ -3,7 +3,8 @@
 // and the text recorded in HighLevel always come from the same place.
 //
 // Source: docs/compliance/policy-notes.md, "Consent text for forms" (Dec 7 2026).
-// The two "*_email" download texts are new drafts and need counsel review.
+// Dec 9 2026 (docs/alan-decisions.md): upload notice, email texts and the loan-updates text box changed.
+// No lead form was live before then (LEADS_ENABLED false), so no consent record uses the earlier versions.
 // Never edit a text in place. Add a new version, move `current` to it, and keep
 // the old one so earlier consent records still resolve.
 
@@ -17,18 +18,25 @@ export const CONSENTS = {
   },
   sms_question: {
     kind: 'checkbox',
-    version: 'sms-question-2026-12-v1',
-    parts: ['Text me about my question at the number above. Message frequency varies. Message and data rates may apply. Reply STOP to stop, HELP for help. Not required to get any service. ', {link: 'Disclosures', href: '/disclosures/#text-messages'}],
+    version: 'sms-question-2026-12-v2',
+    parts: ['Text me about my question at the number above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Not required to get any service. ', {link: 'Disclosures', href: '/disclosures/#text-messages'}],
   },
+  // Optional box like City Creek's account-notifications box. Not marketing.
+  sms_loan_updates: {
+    kind: 'checkbox',
+    version: 'sms-loan-updates-2026-12-v1',
+    parts: ['Text me about my loan at the number above: appointments, document requests and loan updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Not required to get any service. ', {link: 'Disclosures', href: '/disclosures/#text-messages'}],
+  },
+  // Not on any form at launch (Alan, Dec 9 2026: rate updates go by email).
   sms_marketing: {
     kind: 'checkbox',
-    version: 'sms-2026-12-v1',
-    parts: ['I agree that Summit Home Loans LLC may send me marketing text messages, including rate updates and news, at the number above. Texts may be sent by automated technology. Agreeing isn’t required to buy anything or get a loan. Message frequency varies. Message and data rates may apply. Reply STOP to stop, HELP for help. ', {link: 'Terms', href: '/terms-and-conditions/#messages'}, ' · ', {link: 'Privacy', href: '/privacy-policy/#your-choices'}],
+    version: 'sms-2026-12-v2',
+    parts: ['I agree that Summit Home Loans LLC may send me marketing text messages, including rate updates and news, at the number above, using automated technology. Agreeing isn’t required to buy anything or get a loan. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. ', {link: 'Terms', href: '/terms-and-conditions/#messages'}, ' · ', {link: 'Privacy', href: '/privacy-policy/#your-choices'}],
   },
   upload_notice: {
     kind: 'notice',
-    version: 'upload-notice-2026-12-v1',
-    parts: ['Upload only documents that are yours to share. Please black out Social Security numbers and full account numbers. Files are encrypted and only Summit staff can open them. Uploading doesn’t start an application or lock a rate. We keep uploads as described in our ', {link: 'document retention summary', href: '/document-retention/'}, '.'],
+    version: 'upload-notice-2026-12-v2',
+    parts: ['Upload only documents that are yours to share. Please black out Social Security numbers and full account numbers. Files are encrypted and stored securely, and only people who need them to work on your loan can see them. Uploading doesn’t start an application or lock a rate. We keep uploads as described in our ', {link: 'document retention summary', href: '/document-retention/'}, '.'],
   },
   upload_review: {
     kind: 'checkbox',
@@ -37,20 +45,35 @@ export const CONSENTS = {
   },
   newsletter: {
     kind: 'checkbox',
-    version: 'newsletter-2026-12-v1',
-    parts: ['Email me Summit’s mortgage news and rate updates. You can unsubscribe from any email. See our ', privacy, '.'],
+    version: 'newsletter-2026-12-v2',
+    parts: ['Email me mortgage news and rate updates from Summit Home Loans LLC. You can unsubscribe from any email. See our ', privacy, '.'],
   },
-  // Draft, needs counsel review. {item} is the PDF's name, e.g. "the refinance checklist".
+  // {item} is the PDF's name, e.g. "the refinance checklist".
   download_email: {
     kind: 'checkbox',
-    version: 'download-email-2026-12-v1',
-    parts: ['Email me {item} and up to three follow-up emails about it from Summit Home Loans LLC. You can unsubscribe from any email. See our ', privacy, '.'],
+    version: 'download-email-2026-12-v2',
+    parts: ['Email me {item} and follow-up emails about it from Summit Home Loans LLC. You can unsubscribe from any email. See our ', privacy, '.'],
   },
-  // Draft, needs counsel review.
   comparison_email: {
     kind: 'checkbox',
-    version: 'comparison-email-2026-12-v1',
-    parts: ['Email me a summary of this sample comparison and up to three follow-up emails about it from Summit Home Loans LLC. You can unsubscribe from any email. See our ', privacy, '.'],
+    version: 'comparison-email-2026-12-v2',
+    parts: ['Email me a summary of this comparison and follow-up emails about it from Summit Home Loans LLC. You can unsubscribe from any email. See our ', privacy, '.'],
+  },
+  // Realtor events and training (docs/crm/events-and-training.md). Drafts, need legal checker review.
+  event_rsvp_notice: {
+    kind: 'notice',
+    version: 'event-rsvp-2026-12-v1',
+    parts: ['By registering, you agree that Summit Home Loans LLC may email you about this event (a confirmation, reminders and the materials afterward), call you if the event changes, and email you about future Realtor trainings. You can unsubscribe from any email. See our ', privacy, '.'],
+  },
+  sms_event_reminder: {
+    kind: 'checkbox',
+    version: 'sms-event-reminder-2026-12-v1',
+    parts: ['Text me reminders about this event at the mobile number above: up to two texts, the day before and an hour before. Message and data rates may apply. Reply STOP to opt out, HELP for help. Not required to register. ', {link: 'Disclosures', href: '/disclosures/#text-messages'}],
+  },
+  training_notice: {
+    kind: 'notice',
+    version: 'training-download-2026-12-v1',
+    parts: ['By sending this form, you agree that Summit Home Loans LLC may email you about this training and future Realtor trainings. You can unsubscribe from any email. See our ', privacy, '.'],
   },
 };
 

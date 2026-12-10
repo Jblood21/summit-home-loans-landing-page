@@ -30,7 +30,7 @@ Use the school district’s address tool to confirm the assigned school for a sp
 ### Places to get to know
 
 - Shady Lane ParkDetails
-City park and recreation facility listed by Pleasant View.
+A Pleasant View city park.
 - [Official information (opens in a new tab)](https://www.pleasantviewut.gov/Facilities/Facility/Details/Shady-Lane-Park-3)
 - Close
 - Official information (opens in a new tab)

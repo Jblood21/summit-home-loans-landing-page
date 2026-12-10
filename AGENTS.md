@@ -18,7 +18,7 @@ Always-on rules for AI agents working in this folder. Claude Code reads this thr
 3. **No made-up or stale numbers shown as real**: rates, APRs, review counts, ratings, testimonials. Sample pricing stays labeled "sample / hypothetical" on screen and on every PDF.
 4. **No secrets or real borrower data** in any file (passwords, API keys, customer names, addresses). Admin passwords come from the environment only.
 5. **Never run the historical generators over `dist/` as a group.** Run one in a scratch copy and review the diff first. After the city guide generator, rerun `scripts/install-summit-city-places.py`.
-6. **Preserve** route slugs, the anchors `#rate-quote`, `#loan-paths`, `#estimate`, `#meet-the-team`, the browser-local Home Plan save/resume/delete, Summit logos and real team photos, Oswald/Work Sans, and Summit-specific copy. Don't add decorative eyebrow labels, generic taglines or competitor copy.
+6. **Preserve** route slugs, the anchors `#rate-quote`, `#loan-paths`, `#estimate`, `#meet-the-team`, the browser-local Home Plan save/resume/delete, Summit logos and real team photos, Oswald 500 headings / Source Sans 3 body (Alan, 2026-12-08), and Summit-specific copy. Don't add decorative eyebrow labels, generic taglines or competitor copy.
 7. James Blood is assistant/contact-only: no booking path.
 8. The rate service and admin bind to `127.0.0.1` only. Never put them behind a public proxy.
 
@@ -30,4 +30,8 @@ Always-on rules for AI agents working in this folder. Claude Code reads this thr
 - Copy changes: edit the HTML in `dist/`, and keep `docs/handoff/page-copy/` in step when the page has an entry there.
 - Voice: plain, local, specific. See `docs/handoff/voice-and-decisions.md`. Visual rules: `docs/handoff/visual-system.md`.
 - Specialist agents live in `.claude/agents/` (see `docs/agents.md`). Use them for focused review; they report, the main session decides.
+- Legal gate: changes to forms, consent text, disclosures, chat/AI, texting, email automation, tracking, reviews or marketing claims go through `summit-legal-checker` before they ship.
+- Design gate: every visible change goes through the design team process in `docs/design/review-process.md` and needs the design director's APPROVE before it is committed, pushed or deployed.
+- Content gate: every wording change goes through the content team process in `docs/content/review-process.md` and needs the editor-in-chief's APPROVE before it ships.
+- Social gate: social strategy, the social assistant design, post templates and post programs go through the social team process in `docs/social/review-process.md` and need the social director's APPROVE before they are built, scheduled or published.
 - Ask Alan only for decisions that can't be inferred or safely deferred. Never commit or push unless asked.

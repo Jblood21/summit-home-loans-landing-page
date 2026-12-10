@@ -6,7 +6,7 @@
 .atlas .masthead .layout{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(.9rem,2vw,2rem);min-height:77px}
 .atlas .masthead .desktop-links{display:flex;justify-content:center;gap:clamp(.7rem,2.2vw,2rem)}
 .atlas .masthead nav a{font-size:.88rem;white-space:nowrap;font-weight:650;text-underline-offset:5px}
-.atlas .mast-call{font-weight:750;white-space:nowrap;text-decoration:none;border:1px solid #b5c7d7;border-radius:5px;padding:.55rem .9rem;font-size:.9rem}
+.atlas .mast-call{font-weight:750;white-space:nowrap;text-decoration:none;background:#195480;color:#fff;border:1px solid #195480;border-radius:5px;padding:.55rem .9rem;font-size:.9rem}.atlas .mast-call:hover,.atlas .mast-call:focus-visible{background:#103c5d;border-color:#103c5d;color:#fff}
 .atlas .mobile-links{display:none}
 .atlas .v6-hero{background:radial-gradient(ellipse at 83% 11%,#1d5884 0%,#113551 37%,#0c263e 74%);color:white}
 .hero-stage{display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:clamp(1.55rem,5.1vw,5.5rem);padding:clamp(2rem,7vw,6.5rem) 0}

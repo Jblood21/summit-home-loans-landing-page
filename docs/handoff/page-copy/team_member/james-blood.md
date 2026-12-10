@@ -10,17 +10,16 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 ## James Blood
 
 Loan Officer Assistant
-- Ask a Question
-- Meet with James
-- [Call the Summit office](tel:+18018558535)
+- [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Message%20for%20James%20Blood)
+- [Call Summit](tel:+18018558535)
 
-### Ask a question
+### Send James a message
 
-Email the Summit team with your question for James.
-- [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20James%20Blood)
+Email the Summit team and we’ll get your message to James. For a loan question, ask for an advisor.
+- [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Message%20for%20James%20Blood)
 
-### Meet with James
+### Reach James through the office
 
-Call the Summit office to find a time that works. You can talk by phone or meet at our Kaysville office.
-- [Call to schedule](tel:+18018558535)
+Call the Summit office and the team will get your message to James, or connect you with an advisor who can help.
+- [Call Summit](tel:+18018558535)
 - [Get office directions](/about/#visit-summit)

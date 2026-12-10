@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Sunset, Utah
 
-Sunset incorporated in 1938. At Central Park on 1800 North, the city rents picnic shelters and other park space.
+Sunset publishes its utility fee schedule, so you can check city charges before you buy.
 
 ### Setting up utilities in Sunset
 
@@ -21,7 +21,7 @@ Sunset incorporated in 1938. At Central Park on 1800 North, the city rents picni
 - If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.
 - Check electric and gas service by address
 For electricity, start with your current bill or the Utah electric utility directory. A municipal system or cooperative may serve the address instead of Rocky Mountain Power.
-If the address is served by Rocky Mountain Power, residential service is 888-221-7070. For a property served by Enbridge Gas, call 800-323-5517 to check service. Not every home has a gas connection.
+If the address is served by Rocky Mountain Power, residential service is 888-221-7070. Not every home has a gas connection.
 
 ### Schools and attendance boundaries
 

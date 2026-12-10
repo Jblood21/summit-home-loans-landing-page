@@ -7,6 +7,11 @@
 //   'firstName' | 'lastName' | 'email' | 'phone' | 'postalCode'  standard contact fields
 //   'custom:<key>'                                               custom contact field
 
+// Realtor events and trainings, generated from content/events.json and content/trainings.json
+// by tools/events/build-events.mjs. The server checks event and training slugs against this list.
+import {EVENTS, TRAININGS} from './realtors/realtor-catalog.mjs';
+export {EVENTS, TRAININGS};
+
 export const DOWNLOADS = {
   'first-home-checklist': {
     title: 'First-home checklist', item: 'the first-home checklist',
@@ -66,6 +71,9 @@ export const FIELDS = {
   creditBand: {type: 'enum', options: CREDIT, hl: 'custom:sh_credit_band', label: 'Credit (self-reported)'},
   loansCompared: {type: 'list', options: Object.keys(SAMPLE_LOANS), max: 3, hl: 'custom:sh_loans_compared', label: 'Sample loans compared',
     map: v => v.map(id => SAMPLE_LOANS[id])},
+  // Reverse mortgage request
+  mortgageBalance: {type: 'money', allowZero: true, hl: 'custom:sh_mortgage_balance', label: 'Current mortgage balance'},
+  askingFor: {type: 'enum', options: ['Myself', 'A parent or family member', 'Someone else'], hl: 'custom:sh_asking_for', label: 'Asking for'},
   // Home Plan (summary only; line items stay in the browser)
   downPayment: {type: 'money', hl: 'custom:sh_down_payment', label: 'Planned down payment'},
   targetMoveDate: {type: 'month', hl: 'custom:sh_target_move_date', label: 'Target move month'},
@@ -73,6 +81,9 @@ export const FIELDS = {
   brokerage: {type: 'text', max: 120, hl: 'custom:sh_brokerage', label: 'Brokerage'},
   licenseNumber: {type: 'text', max: 40, hl: 'custom:sh_license_number', label: 'License number'},
   partnerTools: {type: 'list', options: ['LoanBaseCamp', 'ARIVE portal', 'Touradoor'], max: 3, hl: 'custom:sh_partner_tools', label: 'Tools wanted'},
+  // Realtor events and training. The browser sends only the slug; the server adds title and date from the catalog.
+  eventSlug: {type: 'catalog', catalog: EVENTS, hl: 'custom:sh_event_slug', label: 'Event'},
+  trainingSlug: {type: 'catalog', catalog: TRAININGS, hl: 'custom:sh_training_slug', label: 'Training'},
   // Email-me forms
   asset: {type: 'enum', options: Object.keys(DOWNLOADS), hl: null, label: 'Download'},
 };
@@ -90,7 +101,7 @@ export const FORMS = {
   email_download: {
     source: 'email me this PDF',
     required: ['firstName', 'email', 'asset'], optional: [],
-    consents: {required: ['download_email'], optional: ['newsletter']},
+    consents: {required: ['download_email'], optional: []},
     tags: ['web-lead', 'consent-email-only'],
     role: 'Borrower',
   },
@@ -98,14 +109,14 @@ export const FORMS = {
     source: 'rate comparison email',
     required: ['firstName', 'email', 'purpose', 'term', 'zip', 'property', 'price'],
     optional: ['occupancy', 'firstTime', 'funds', 'creditBand', 'loansCompared'],
-    consents: {required: ['comparison_email'], optional: ['newsletter']},
+    consents: {required: ['comparison_email'], optional: []},
     tags: ['web-lead', 'web-quote-wizard', 'sh_email_rate_comparison', 'consent-email-only'],
     opportunity: 'borrower', role: 'Borrower',
   },
   quote_review: {
     source: 'second opinion request',
     required: ['firstName', 'email'], optional: ['lastName', 'phone', 'message', 'loanPurpose', 'timeline'],
-    consents: {required: ['contact_notice'], optional: ['sms_question']},
+    consents: {required: ['contact_notice'], optional: ['sms_question', 'sms_loan_updates']},
     tags: ['web-lead', 'web-second-opinion', 'sh_second_opinion_request'],
     custom: {sh_quote_review_requested: true},
     opportunity: 'borrower', role: 'Borrower',
@@ -113,22 +124,45 @@ export const FORMS = {
   contact: {
     source: 'contact form',
     required: ['firstName', 'email'], optional: ['lastName', 'phone', 'message', 'loanPurpose', 'timeline', 'hasAgent'],
-    consents: {required: ['contact_notice'], optional: ['sms_question']},
+    consents: {required: ['contact_notice'], optional: ['sms_question', 'sms_loan_updates']},
     tags: ['web-lead', 'web-contact'],
+    opportunity: 'borrower', role: 'Borrower',
+  },
+  reverse_mortgage: {
+    source: 'reverse mortgage request',
+    required: ['firstName', 'email'], optional: ['lastName', 'phone', 'zip', 'askingFor', 'price', 'mortgageBalance', 'timeline', 'message'],
+    consents: {required: ['contact_notice'], optional: ['sms_question', 'sms_loan_updates']},
+    tags: ['web-lead', 'web-reverse-mortgage', 'reverse'],
+    custom: {sh_loan_purpose: 'Reverse'},
     opportunity: 'borrower', role: 'Borrower',
   },
   home_plan: {
     source: 'Home Plan',
     required: ['firstName', 'email'], optional: ['lastName', 'phone', 'price', 'downPayment', 'targetMoveDate', 'timeline', 'message'],
-    consents: {required: ['contact_notice'], optional: ['sms_question']},
+    consents: {required: ['contact_notice'], optional: ['sms_question', 'sms_loan_updates']},
     tags: ['web-lead', 'web-home-plan', 'purchase'],
     opportunity: 'borrower', role: 'Borrower',
   },
   realtor_signup: {
     source: 'Realtor partner signup',
     required: ['firstName', 'lastName', 'email', 'brokerage'], optional: ['phone', 'licenseNumber', 'partnerTools', 'message'],
-    consents: {required: ['contact_notice'], optional: ['sms_question']},
+    consents: {required: ['contact_notice'], optional: ['sms_question', 'sms_loan_updates']},
     tags: ['realtor-partner'],
     opportunity: 'realtor', role: 'Realtor',
+  },
+  // No opportunity: an RSVP or a download isn't a referral relationship (RESPA note in docs/crm/events-and-training.md).
+  event_rsvp: {
+    source: 'Realtor event registration',
+    required: ['firstName', 'lastName', 'email', 'phone', 'brokerage', 'eventSlug'], optional: ['licenseNumber'],
+    consents: {required: ['event_rsvp_notice'], optional: ['sms_event_reminder']},
+    tags: ['realtor', 'event-rsvp'],
+    role: 'Realtor',
+  },
+  training_download: {
+    source: 'Realtor training materials',
+    required: ['firstName', 'email', 'brokerage', 'trainingSlug'], optional: ['lastName'],
+    consents: {required: ['training_notice'], optional: []},
+    tags: ['realtor', 'training-download'],
+    role: 'Realtor',
   },
 };

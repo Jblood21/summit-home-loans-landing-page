@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in North Ogden, Utah
 
-North Ogden lies north of Ogden at the foot of the Wasatch Mountains. Its city parks include the Barker Park area.
+North Ogden sits at the foot of the Wasatch Mountains, north of Ogden, and the city handles water, sewer and garbage billing.
 
 ### Setting up utilities in North Ogden
 

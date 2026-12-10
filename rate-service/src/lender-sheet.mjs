@@ -8,15 +8,20 @@ export const SHEET_SCHEMA = 'summit.pricing.sheet/1';
 export const PRICE_CONVENTIONS = Object.freeze(['points', 'price-100', 'rebate']);
 export const PRODUCT_VARIANTS = Object.freeze(['standard', 'homeready', 'homepossible', 'fha', 'va', 'usda']);
 export const WAIVER_KEYS = Object.freeze(['ftb-ami-waiver', 'homeready', 'homepossible']);
-const PARSER_KINDS = new Set(['xlsx', 'pdf', 'assisted', 'manual']);
+const PARSER_KINDS = new Set(['xlsx', 'pdf', 'csv', 'assisted', 'manual']);
+export const US_STATES = Object.freeze(('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK ' +
+  'OR PA RI SC SD TN TX UT VT VA WA WV WI WY').split(' '));
+/** A compensation limit nobody has confirmed yet. It is not the same as null (no limit): a lender with an unknown limit isn't priced. */
+export const UNKNOWN = 'unknown';
 const AMORTIZATIONS = new Set(['fixed', 'arm']);
 // Grid axes: value range each must cover and the band resolution used to detect gaps/overlaps.
 const AXES = Object.freeze({
   fico: { step: 1, decimals: 0 },
   ltv: { step: 0.01, decimals: 2 },
   loanAmount: { step: 0.01, decimals: 2 },
+  noteAmount: { step: 0.01, decimals: 2 }, // base loan plus financed upfront premium (FHA)
 });
-const TOP_KEYS = new Set(['schema', 'lenderId', 'rawSha256', 'intake', 'parser', 'effectiveAt', 'expiresAt',
+const TOP_KEYS = new Set(['schema', 'lenderId', 'states', 'rawSha256', 'intake', 'parser', 'effectiveAt', 'expiresAt',
   'priceConvention', 'products', 'adjustments', 'lenderLimits', 'notes']);
 const HOUR = 3600_000;
 
@@ -102,7 +107,23 @@ function checkGridValues(values, depth, dims, where, errors) {
   for (const v of values) checkGridValues(v, depth + 1, dims, where, errors);
 }
 
-function checkProducts(sheet, errors) {
+/**
+ * Splits one lock's rows into the rates worth quoting and the ones to drop. A drop is a higher rate that pays no more
+ * credit than a lower one (both prices below 0). The same reversal on the cost side is a reading error, not a drop.
+ */
+export function splitLadder(rows) {
+  const kept = [], dropped = [], errors = [];
+  for (const row of [...rows].sort((a, b) => a.ratePct - b.ratePct)) {
+    const last = kept.at(-1);
+    if (last && micro(row.ratePct) === micro(last.ratePct)) errors.push(`rate ${row.ratePct} listed twice`);
+    else if (!last || micro(row.price) < micro(last.price)) kept.push(row);
+    else if (micro(row.price) < 0 && micro(last.price) < 0) dropped.push(row);
+    else errors.push(`price must fall as rate rises (${last.ratePct}% → ${row.ratePct}%)`);
+  }
+  return { kept, dropped, errors };
+}
+
+function checkProducts(sheet, errors, warnings) {
   if (!Array.isArray(sheet.products) || sheet.products.length < 1 || sheet.products.length > 100) { errors.push('products: 1–100 products required'); return; }
   const seen = new Set();
   for (const [i, p] of sheet.products.entries()) {
@@ -118,6 +139,8 @@ function checkProducts(sheet, errors) {
     if (!AMORTIZATIONS.has(p.amortization)) errors.push(`${at}.amortization`);
     if (!object(p.loanAmount) || !money(p.loanAmount.min, 0) || !money(p.loanAmount.max, Math.max(1, p.loanAmount.min ?? 0))) errors.push(`${at}.loanAmount: { min, max } in dollars`);
     if (!num(p.maxLtv, 1, 100)) errors.push(`${at}.maxLtv`);
+    if (p.maxRebatePct !== undefined && !num(p.maxRebatePct, 0, 10)) errors.push(`${at}.maxRebatePct: points, 0–10`);
+    if (p.lenderFee !== undefined && !money(p.lenderFee, 0, 100000)) errors.push(`${at}.lenderFee: dollars printed on the sheet`);
     const step = p.rateStep ?? SHEET_LIMITS.defaultRateStep;
     if (!num(step, 0.001, 1)) errors.push(`${at}.rateStep`);
     if (!Array.isArray(p.ladder) || p.ladder.length < 1 || p.ladder.length > 2000) { errors.push(`${at}.ladder: rows required`); continue; }
@@ -133,14 +156,16 @@ function checkProducts(sheet, errors) {
       locks.get(r.lockDays).push(r);
     }
     if (!rowsOk) continue;
+    const reversed = new Set();
     for (const [lock, rows] of locks) {
-      if (rows.length < SHEET_LIMITS.minLadderRows) errors.push(`${at} ${lock}-day lock: at least ${SHEET_LIMITS.minLadderRows} rates required, found ${rows.length}`);
-      const sorted = [...rows].sort((a, b) => a.ratePct - b.ratePct);
-      for (let k = 1; k < sorted.length; k++) {
-        if (micro(sorted[k].ratePct) === micro(sorted[k - 1].ratePct)) errors.push(`${at} ${lock}-day lock: rate ${sorted[k].ratePct} listed twice`);
-        else if (micro(sorted[k].price) >= micro(sorted[k - 1].price))
-          errors.push(`${at} ${lock}-day lock: price must fall as rate rises (${sorted[k - 1].ratePct}% → ${sorted[k].ratePct}%)`);
-      }
+      const { kept, dropped, errors: bad } = splitLadder(rows);
+      for (const message of bad) errors.push(`${at} ${lock}-day lock: ${message}`);
+      if (kept.length < SHEET_LIMITS.minLadderRows) errors.push(`${at} ${lock}-day lock: at least ${SHEET_LIMITS.minLadderRows} rates required, found ${kept.length}`);
+      for (const r of dropped) reversed.add(r.ratePct);
+    }
+    if (reversed.size) {
+      const rates = [...reversed].sort((a, b) => a - b).map((r) => `${r}%`).join(', ');
+      warnings.push({ id: `credit-reversal:${key}:${rates}`, code: 'credit-reversal', message: `${p.lenderProgramName}: ${rates} pays no more credit than a lower rate, so it isn't quoted.` });
     }
     const lockList = [...locks.keys()].sort((a, b) => a - b);
     for (let s = 0; s < lockList.length; s++) {
@@ -228,16 +253,19 @@ function softWarnings(sheet, previous) {
  * @returns {{ ok: boolean, errors: string[], warnings: {id: string, code: string, message: string}[] }}
  */
 export function validateLenderSheet(sheet, { now = new Date(), previous = null } = {}) {
-  const errors = [];
+  const errors = [], found = [];
   if (!object(sheet)) return { ok: false, errors: ['sheet must be an object'], warnings: [] };
   for (const key of Object.keys(sheet)) if (!TOP_KEYS.has(key)) errors.push(`${key}: unknown field`);
   if (sheet.schema !== SHEET_SCHEMA) errors.push(`schema must be ${SHEET_SCHEMA}`);
   if (!lenderIdOk(sheet.lenderId)) errors.push('lenderId: lower-case id from the lender profile');
+  if (!Array.isArray(sheet.states) || !sheet.states.length || new Set(sheet.states).size !== sheet.states.length || !sheet.states.every((s) => US_STATES.includes(s)))
+    errors.push('states: list of the states this sheet prices (UT, ID, …)');
   if (typeof sheet.rawSha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sheet.rawSha256)) errors.push('rawSha256: SHA-256 of the raw file or manual entry');
   const parser = sheet.parser;
   if (!object(parser) || !PARSER_KINDS.has(parser.kind) || !str(parser.adapter, 80) || !str(parser.version, 40)) errors.push('parser: { kind, adapter, version }');
   const intake = sheet.intake;
-  if (!object(intake) || !['email', 'manual'].includes(intake.channel)) errors.push('intake.channel: email or manual');
+  if (!object(intake) || !['email', 'lender-site', 'manual'].includes(intake.channel)) errors.push('intake.channel: email, lender-site or manual');
+  else if (intake.channel === 'lender-site' && (!str(intake.sourceUrl, 500) || !/^https:\/\//.test(intake.sourceUrl))) errors.push('intake.sourceUrl: https address the sheet was downloaded from');
   else if (intake.channel === 'email' && intake.senderAuthenticated !== true) errors.push('intake.senderAuthenticated: an emailed sheet needs a recorded sender authentication pass');
   else if (intake.channel === 'manual' && !str(intake.enteredBy, 120)) errors.push('intake.enteredBy: who keyed the sheet');
   if (object(parser) && object(intake) && (parser.kind === 'manual') !== (intake.channel === 'manual')) errors.push('parser.kind and intake.channel disagree');
@@ -252,13 +280,13 @@ export function validateLenderSheet(sheet, { now = new Date(), previous = null }
   if (!Number.isFinite(clock)) errors.push('now: invalid time');
   else if (Number.isFinite(effective) && effective > clock + SHEET_LIMITS.effectiveLeadMs) errors.push('effectiveAt is more than 1 hour in the future');
   if (sheet.priceConvention !== 'points') errors.push('priceConvention must be points after normalization');
-  checkProducts(sheet, errors);
+  checkProducts(sheet, errors, found);
   checkAdjustments(sheet, errors);
   const limits = sheet.lenderLimits;
-  if (!object(limits) || !nullOr(limits.maxLpcPct, (v) => num(v, 0, 10)) || !nullOr(limits.maxLpcDollars, (v) => money(v, 0, 10000000)) ||
-    !nullOr(limits.maxRebatePct, (v) => num(v, 0, 10))) errors.push('lenderLimits: { maxLpcPct, maxLpcDollars, maxRebatePct } numbers or null');
+  if (!object(limits) || !nullOr(limits.maxLpcPct, (v) => v === UNKNOWN || num(v, 0, 10)) || !nullOr(limits.maxLpcDollars, (v) => v === UNKNOWN || money(v, 0, 10000000)) ||
+    !nullOr(limits.maxRebatePct, (v) => num(v, 0, 10))) errors.push('lenderLimits: { maxLpcPct, maxLpcDollars, maxRebatePct } numbers, null (no limit) or "unknown" for the compensation limits');
   if (sheet.notes !== undefined && (!Array.isArray(sheet.notes) || sheet.notes.length > 50 || !sheet.notes.every((n) => str(n, 500)))) errors.push('notes: up to 50 short strings');
   if (previous !== null && (!object(previous) || previous.lenderId !== sheet.lenderId)) errors.push('previous sheet belongs to a different lender');
-  const warnings = errors.length ? [] : softWarnings(sheet, previous);
+  const warnings = errors.length ? [] : [...found, ...softWarnings(sheet, previous)];
   return { ok: errors.length === 0, errors, warnings };
 }

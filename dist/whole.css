@@ -3,7 +3,7 @@
 .atlas .whole-split{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(2rem,7vw,7.1rem);align-items:start}
 .atlas .whole-section-text h2{font-size:clamp(2.65rem,5vw,5.35rem);line-height:.99;max-width:13ch;margin:0 0 .32em}
 .atlas .whole-section-text p{max-width:46ch;margin:0;color:#405568;font-size:clamp(1.03rem,1.5vw,1.19rem);line-height:1.6}
-.atlas .whole-action{display:inline-flex;align-items:center;justify-content:space-between;gap:1.55rem;min-height:56px;background:#d3e65d;color:#142c42;border:1px solid #d3e65d;padding:.7rem 1.25rem;font-size:.94rem;font-weight:760;line-height:1.25;text-decoration:none;border-radius:3px;transition:background .16s}
+.atlas .whole-action{display:inline-flex;align-items:center;justify-content:space-between;gap:1.55rem;min-height:56px;background:#d3e65d;color:#142c42;border:1px solid #d3e65d;padding:.7rem 1.25rem;font-size:.94rem;font-weight:760;line-height:1.25;text-decoration:none;border-radius:3px}
 .atlas .whole-action:hover{background:#e1f17d;border-color:#e1f17d}
 .atlas .whole-text-link{display:inline-flex;align-items:center;gap:.6rem;width:fit-content;min-height:44px;font-weight:750;text-decoration-thickness:1px;text-underline-offset:.26em}
 .atlas .whole-text-link:hover{color:#205f9a}
@@ -25,8 +25,8 @@
 .atlas .whole-paths{background:#faf7f2}
 .atlas .whole-index{list-style:none;padding:0;margin:0;border-top:1px solid #aebdc6}
 .atlas .whole-index li{border-bottom:1px solid #aebdc6}
-.atlas .whole-index a{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1.07rem 0;min-height:60px;text-decoration:none;color:#153751;transition:padding .16s,background .16s}
-.atlas .whole-index a:hover{background:#f0eee7;padding-inline:.7rem}
+.atlas .whole-index a{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1.07rem 0;min-height:60px;text-decoration:none;color:#153751;transition:background-color var(--motion-micro,120ms) var(--ease-standard,ease)}
+.atlas .whole-index a:hover{background:#f0eee7}
 .atlas .whole-index-title{font-size:clamp(1rem,1.35vw,1.24rem);font-weight:720;line-height:1.28}
 
 .atlas .whole-compare{background:#e6edf0}

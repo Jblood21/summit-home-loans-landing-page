@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Providence, Utah
 
-Providence is southeast of Logan on the Cache Valley side of the mountains. Visit Von Baer Park and drive to the errands and appointments that matter to you.
+Providence is southeast of Logan on the Cache Valley side of the mountains. Start with the city office to confirm water and sewer service and open a utility account.
 
 ### Setting up utilities in Providence
 

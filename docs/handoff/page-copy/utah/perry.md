@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Perry, Utah
 
-Perry is just south of Brigham City along the foothills. If you visit a house there, add a stop at Centennial Park and try your usual drive up or down the corridor.
+Perry is just south of Brigham City along the foothills, with Willard Bay State Park nearby.
 
 ### Setting up utilities in Perry
 

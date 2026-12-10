@@ -13,7 +13,6 @@
 .summit-team-disclosure[open] .team-symbol::before{content:"−"}
 .summit-team-disclosure .team-symbol{font-size:1.2rem;line-height:1;margin-left:.65rem}
 .summit-team-list{padding-top:1rem}
-.summit-team-list ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.4rem;margin:0 0 1rem;padding:0}
-.summit-team-list li{border-bottom:1px solid #d9d2c9;padding:.6rem 0}
-.summit-team-list a{color:#214d6a;text-decoration:underline;text-underline-offset:.2em;font-weight:700}
-@media(max-width:620px){.summit-partners{grid-template-columns:1fr}.summit-partner{grid-template-columns:minmax(0,27%) minmax(0,1fr)}.summit-team-list ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}}
+.summit-team-list .roster-grid{margin:0 0 1.25rem}
+.summit-team-list>a{color:#214d6a;text-decoration:underline;text-underline-offset:.2em;font-weight:700}
+@media(max-width:620px){.summit-partners{grid-template-columns:1fr}.summit-partner{grid-template-columns:minmax(0,27%) minmax(0,1fr)}}

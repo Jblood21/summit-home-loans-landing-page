@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Uintah, Utah
 
-Uintah is a small city in southern Weber County. Its city history follows the community’s development around the Weber River and the railroad.
+Uintah is a small city in southern Weber County near the Weber River. The city handles the utility account, including drinking water.
 
 ### Setting up utilities in Uintah
 
@@ -30,7 +30,7 @@ Use the school district’s address tool to confirm the assigned school for a sp
 ### Places to get to know
 
 - Uintah parks and facilitiesDetails
-City directory with its public facilities and park reservation information.
+See the city’s public facilities and how to reserve a park.
 - [Official information (opens in a new tab)](https://www.uintahcity.gov/parks-and-facilities)
 - Close
 - Official information (opens in a new tab)

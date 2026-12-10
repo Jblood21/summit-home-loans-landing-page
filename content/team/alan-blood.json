@@ -1,0 +1,39 @@
+{
+  "slug": "alan-blood",
+  "name": "Alan Blood",
+  "title": "Partner · Mortgage Advisor",
+  "highlights": [
+    "Reverse Mortgage Advisor · Lending Manager (Utah)",
+    "30 years in mortgage lending"
+  ],
+  "nmls": "103895",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team-alan.webp",
+  "photoAlt": "",
+  "initials": "AB",
+  "phone": "",
+  "email": "",
+  "social": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/alan-blood-mortgage"
+    }
+  ],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [
+    "Farmington has been home since 2003. My wife and I raised our four kids here, and helping other families put down roots in Utah is one of my favorite parts of this work. Outside the office, I like traveling with my family, trying new restaurants, and watching a good action movie. I’m also learning to play the banjo.",
+    "I studied economics at BYU and earned my law degree at the University of Utah. (I lean red during football season.) In 30 years of mortgage lending, I’ve helped thousands of families buy homes, refinance, and invest in real estate. I’ll explain what your options actually cost, take care of the details, and help you decide what makes sense for you."
+  ],
+  "bioHeading": "Meet Alan",
+  "bioPlacement": "intro",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

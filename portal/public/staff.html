@@ -30,7 +30,7 @@
 
   <section class="panel" id="accounts" aria-labelledby="h-accounts">
     <h2 id="h-accounts">Accounts</h2>
-    <p class="help">Agents can’t sign up on their own. Add them here. You’ll see a temporary password once: give it to the agent by phone or in person, not by email. They choose their own at first sign-in.</p>
+    <p class="help">Agents who sign up on the site show here with their license number. Look it up with the state, then choose “License checked,” or “Disable” if it isn’t a current license. You can also add an account yourself. It won’t hold a license number, so check the license first. You’ll see a temporary password once. Give it to the agent by phone or in person, not by email. They choose their own at first sign-in.</p>
     <form id="new-account" class="grid" novalidate>
       <label>Name <input name="name" required maxlength="100" autocomplete="off"></label>
       <label>Email <input name="email" type="email" required maxlength="200" autocomplete="off"></label>
@@ -42,6 +42,16 @@
       <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col"><span class="hidden">Actions</span></th></tr></thead>
       <tbody id="account-rows"></tbody>
     </table></div>
+    <form id="tools-form" class="stack hidden" novalidate aria-labelledby="h-tools-form">
+      <h3 id="h-tools-form" tabindex="-1">Tools for <span id="tools-who"></span></h3>
+      <p class="help">The agent sees the HighLevel or Touradoor card only when you mark it “Ready.” Set up HighLevel for any licensed agent who asks, with the same steps and the same access. Never base access on referrals, and don’t enter anything about referrals here. Don’t enter passwords or invite codes.</p>
+      <label>Summit training and materials (HighLevel) <small>The free, Summit-branded version: training, materials and event sign-ups only.</small><select name="highLevel"><option value="">Not set up</option><option value="ready">Ready</option></select></label>
+      <label>HighLevel sub-account ID <small>In the agent’s sub-account, open Settings, then Business Profile. Copy the 20-character Location ID.</small><input name="highLevelLocationId" maxlength="200" autocomplete="off" spellcheck="false"></label>
+      <p id="tools-status" class="status" role="status" aria-live="polite"></p>
+      <label>Touradoor <small>Leave this at “Not set up” until Alan decides who pays.</small><select name="touradoor"><option value="">Not set up</option><option value="ready">Ready</option></select></label>
+      <div class="key-tools"><button class="primary" type="submit">Save tools</button><button type="button" id="tools-cancel">Cancel</button></div>
+      <p class="help">This changes only what the agent sees here. To end their access, also remove them in HighLevel or Touradoor.</p>
+    </form>
     <p id="accounts-status" class="status" role="status" aria-live="polite"></p>
   </section>
 

@@ -9,7 +9,6 @@
 .realtor-tools .rt-card a:not(.rt-go){font-weight:650;text-underline-offset:.2em}
 .realtor-tools .rt-go{margin-top:auto;align-self:flex-start;white-space:normal;text-align:left;background:#195480;color:#fff;max-width:100%}
 .realtor-tools .rt-go:hover{background:#103c5d}
-.realtor-tools .rt-new-tab{font-weight:500}
 .realtor-tools .rt-go:focus-visible,.realtor-tools .rt-card a:focus-visible{outline:3px solid #296b81;outline-offset:3px}
 @media(max-width:1000px){.realtor-tools .rt-cards{grid-template-columns:1fr}}
 main li a[target]{display:inline-flex;align-items:center;min-height:44px}
@@ -17,3 +16,4 @@ main li a[target]{display:inline-flex;align-items:center;min-height:44px}
 .realtor-tools .rt-pending{margin-top:auto;background:#f4f1ec;border-left:4px solid #c2d939;padding:.6rem .8rem;border-radius:3px}
 .realtor-tools .rt-steps{padding-left:1.3rem}
 .realtor-tools .rt-steps li{margin-bottom:.55rem}
+.realtor-tools #summit-account li a{display:inline-flex;align-items:center;min-height:44px}

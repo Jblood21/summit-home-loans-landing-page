@@ -17,7 +17,7 @@ NMLS #1982653
 
 ### Ask a question
 
-Email Ridge with your mortgage question.
+Send your question straight to Ridge.
 - [Email Ridge](mailto:ridge@summithomeloans.com?subject=Mortgage%20question%20for%20Ridge%20Lewis)
 
 ### Meet with Ridge

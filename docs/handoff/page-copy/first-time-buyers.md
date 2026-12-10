@@ -1,4 +1,4 @@
-# First-time homebuyers | Summit Home Loans
+# First-time homebuyers in Utah | Summit Home Loans
 
 Route: `/first-time-buyers/`
 Filed under: Main site. In proposed production sitemap: yes.
@@ -39,19 +39,25 @@ If you already have a Loan Estimate, look for “Estimated Cash to Close” on p
 ### Before you start touring
 
 A comfortable monthly payment and a realistic amount of cash to close give you a better starting point than a maximum purchase price.
-- Set a monthly number you can live withCount taxes, insurance and any HOA dues alongside the mortgage. Leave some room for repairs and the rest of your budget.
+- Set a monthly number you can live withCount taxes, insurance and any HOA dues alongside the mortgage. Leave room for the rest of your budget.
 - Decide what you want left in savingsSet aside money for the move, near-term repairs and emergencies before deciding how much you can put down.
 - Get the financing details before you make an offerAsk what the lender still needs to verify, what the estimate assumes and how much the numbers could change on a specific home.
-Estimate your monthly payment · Compare two loan estimates
+[Estimate my payment](/affordability/#budget) · Compare Loan Estimates
 
 ### Do I need 20% down?
 
-Not necessarily. With a smaller down payment, compare what you’d bring to closing, what you’d pay each month, and what you’d have left after the move.
+Not necessarily. With a smaller down payment, compare what you’d bring to closing and what you’d pay each month.
 - [Check what fits your budget](/affordability/)
 Download the first-home checklist (PDF)
 
-### Talk through your first purchase
+Under the PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent). The PDF link itself needs no email.
 
-Have a price range or a listing in mind? We can help you work out what to budget for and what to ask before you make an offer.
-- [Talk through my numbers](tel:+18018558535)
+### Is there help for first-time buyers in Utah?
+
+Yes, for buyers who qualify. Utah Housing pairs its first mortgages with a down payment loan, the state has extra help for some newly built homes, and a few cities run their own programs. Each one has its own rules and funding. Read about [Utah first-time homebuyer programs](/learn/utah-first-time-home-buyer-programs/), [who counts as a first-time buyer](/learn/first-time-homebuyer-definition/) and [Utah Housing FirstHome or a regular FHA loan](/learn/utah-housing-firsthome-vs-fha/).
+
+### Have a listing in mind?
+
+Call with a price range or an address. We’ll help you work out what to budget for and what to ask before you make an offer.
+- [Call Summit](tel:+18018558535)
 - [801-855-8535](tel:+18018558535)

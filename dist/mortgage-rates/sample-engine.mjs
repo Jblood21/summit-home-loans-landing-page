@@ -1,4 +1,4 @@
-import {creditBands} from './quote-report.mjs';
+import {creditBands,assumedCreditBand} from './quote-report.mjs';
 // Private design sample only. These fixed teaching assumptions are fictitious and not market pricing.
 export const sampleProducts = Object.freeze({
   FHA35: Object.freeze({ label: 'FHA', downPct: 3.5, purpose: 'purchase' }),
@@ -9,19 +9,32 @@ export const sampleProducts = Object.freeze({
   REFI_BALANCED: Object.freeze({ label: 'Middle rate and points', downPct: 0, purpose: 'refinance' }),
   REFI_LOW_COST: Object.freeze({ label: 'Higher rate, no points', downPct: 0, purpose: 'refinance' }),
 });
-const scenarios = Object.freeze({
-  FHA35: { rate: 5.375, points: .875, minDown: 3.5 }, CONV3: { rate: 5.875, points: .75, minDown: 3 },
-  CONV5: { rate: 5.75, points: .625, minDown: 5 }, CONV_CUSTOM: { rate: 5.625, points: .5, minDown: 3 },
-  REFI_LOW_RATE: { rate: 5.25, points: 1.875 }, REFI_BALANCED: { rate: 5.625, points: .75 },
-  REFI_LOW_COST: { rate: 6.125, points: 0 },
+// Programs a buyer can pick: the same ids the pricing service knows. CONV_CUSTOM stays above only because the lead
+// form's list must match these ids; the form no longer offers it.
+export const purchasePrograms = Object.freeze(['FHA35', 'CONV3', 'CONV5']);
+// Every quote shows these three, in this order (Alan, 2026-12-09).
+export const optionRoles = Object.freeze([
+  Object.freeze({ role: 'lower-rate', label: 'Lower rate' }),
+  Object.freeze({ role: 'balanced', label: 'Balanced' }),
+  Object.freeze({ role: 'lower-cost', label: 'Lower cost' }),
+]);
+// [rate, points] for lower rate, balanced, lower cost. Fictitious. Each purchase program keeps its earlier sample price as
+// "balanced"; the other two use the refinance sample's spacing (-0.375 rate for +1.125 points; +0.5 rate for no points).
+const samplePrices = Object.freeze({
+  FHA35: [[5, 2], [5.375, .875], [5.875, 0]],
+  CONV3: [[5.5, 1.875], [5.875, .75], [6.375, 0]],
+  CONV5: [[5.375, 1.75], [5.75, .625], [6.25, 0]],
+  REFINANCE: [[5.25, 1.875], [5.625, .75], [6.125, 0]],
 });
+const refiProducts = ['REFI_LOW_RATE', 'REFI_BALANCED', 'REFI_LOW_COST'];
 const costKeys = ['annualTax', 'annualInsurance', 'monthlyHoa'];
 const allowedTerms = new Set([10, 15, 20, 30]);
 const num = (v, low, high) => typeof v === 'number' && Number.isFinite(v) && v >= low && v <= high;
 const cents = (v) => Math.round((v + Math.sign(v) * Number.EPSILON * Math.max(1, Math.abs(v))) * 100) / 100;
 const missing = (v) => v === null || v === undefined;
 const isMoney = (v, low, high) => num(v, low, high) && Math.abs(v - cents(v)) < 1e-7;
-const error = (message) => { throw new RangeError(message); };
+// `field` names the input that caused it, so the form can show the message there.
+const error = (message, field) => { throw Object.assign(new RangeError(message), { field }); };
 
 function minDown(price, pct) {
   return Math.ceil((price * pct - 1e-8)) / 100;
@@ -42,6 +55,16 @@ function openingBalances(principal, ratePct, pi, months) {
   return result;
 }
 
+// FHA annual premium (percent) and how many payments it lasts: HUD Mortgagee Letter 2023-05, Appendix 1.0 (read 2026-12-09).
+export function fhaAnnualMip(base, ltv, months) {
+  const over = (limit) => ltv > limit + 1e-9;
+  const large = base > 726200;
+  const annualPct = months > 180
+    ? (over(.95) ? .55 : .5) + (large ? .2 : 0)
+    : large ? (over(.9) ? .65 : over(.78) ? .4 : .15) : (over(.9) ? .4 : .15);
+  return { annualPct, months: over(.9) ? months : Math.min(132, months) };
+}
+
 function estimateMi({ fha, base, principal, ratePct, price, pi, months }) {
   const streams = Array(months).fill(0);
   const ltv = base / price;
@@ -53,19 +76,19 @@ function estimateMi({ fha, base, principal, ratePct, price, pi, months }) {
     for (let i = 0; i < months && balance[i] > price * .78; i++) streams[i] = firstMonth;
     return streams;
   }
-  const sampleAnnual = months <= 15 * 12 ? (ltv > .9 ? .4 : .15) : .55;
-  const mipMonths = ltv <= .900000001 ? Math.min(132, months) : months;
+  const { annualPct, months: mipMonths } = fhaAnnualMip(base, ltv, months);
   for (let start = 0; start < mipMonths; start += 12) {
     const year = balance.slice(start, start + 12);
     const average = year.reduce((sum, v) => sum + v, 0) / year.length;
-    const mip = cents(average * base / principal * sampleAnnual / 1200);
+    const mip = cents(average * base / principal * annualPct / 1200);
     streams.fill(mip, start, Math.min(start + 12, mipMonths));
   }
   return streams;
 }
 
-function estimateApr(amountFinanced, monthlyPi, monthlyMi) {
-  if (amountFinanced <= 0) error('The loan is too small for this sample fee structure. Try a higher loan amount.');
+function estimateApr(amountFinanced, monthlyPi, monthlyMi, refi) {
+  const field = refi ? 'refiAmount' : 'price';
+  if (amountFinanced <= 0) error('The loan is too small for this sample fee structure. Try a higher loan amount.', field);
   const pv = (rate) => {
     const discount = 1 / (1 + rate);
     let total = 0, power = discount;
@@ -73,7 +96,9 @@ function estimateApr(amountFinanced, monthlyPi, monthlyMi) {
     return total;
   };
   let low = 0, high = 1;
-  if (pv(low) < amountFinanced || pv(high) > amountFinanced) error('The sample APR cannot be estimated for these figures.');
+  if (pv(low) < amountFinanced || pv(high) > amountFinanced) {
+    error(`We can’t work out a sample APR from these numbers. Check the ${refi ? 'home value and loan amount' : 'price and down payment'}.`, field);
+  }
   for (let i = 0; i < 75; i++) {
     const mid = (low + high) / 2;
     if (pv(mid) > amountFinanced) low = mid; else high = mid;
@@ -122,67 +147,67 @@ function fixedSampleFees(price, base, refinance, noteAmount = base) {
 
 export function makeSampleQuote(data, now = new Date()) {
   if (!data || typeof data !== 'object') error('Add your loan details to see a sample.');
-  const { purpose, price, refiAmount, zip, county = null, fico = null, creditBand = null, loans } = data;
+  const { purpose, price, refiAmount, zip, county = null, fico = null, creditBand = null, program, downMode, downValue } = data;
   if (purpose !== 'purchase' && purpose !== 'refinance') error('Choose whether you’re buying or refinancing.');
-  if (!isMoney(price, 1000, 100000000)) error(`Enter a ${purpose === 'purchase' ? 'purchase price' : 'home value'} of at least $1,000.`);
+  if (!isMoney(price, 1000, 100000000)) error(`Enter a ${purpose === 'purchase' ? 'purchase price' : 'home value'} of at least $1,000.`, 'price');
   const refi = purpose === 'refinance';
-  if (refi && !isMoney(refiAmount, 1, price)) error('Enter a refinance loan amount greater than $0 and no higher than the home value.');
+  if (refi && !isMoney(refiAmount, 1, price)) error('Enter a refinance loan amount greater than $0 and no higher than the home value.', 'refiAmount');
   const term = typeof data.term === 'string' && /^(?:10|15|20|30)$/.test(data.term) ? Number(data.term) : data.term;
-  if (!allowedTerms.has(term)) error('Choose a 10-, 15-, 20-, or 30-year term to compare payments.');
-  if (typeof zip !== 'string' || !/^\d{5}$/.test(zip)) error('Enter a five-digit property ZIP code.');
+  if (!allowedTerms.has(term)) error('Choose a 10-, 15-, 20-, or 30-year term to compare payments.', 'term');
+  if (typeof zip !== 'string' || !/^\d{5}$/.test(zip)) error('Enter a five-digit property ZIP code.', 'zip');
   if (county !== null && (typeof county !== 'string' || county.length > 120 || !county.trim())) error('Choose a county or leave it blank.');
   if (fico !== null && (!num(fico, 300, 850) || !Number.isInteger(fico))) error('Enter a credit score from 300 to 850, or leave it blank.');
-  if (creditBand !== null && !creditBands.includes(creditBand)) error('Choose one of the listed FICO ranges or select Not sure.');
+  if (creditBand !== null && !creditBands.includes(creditBand)) error('Choose one of the listed FICO ranges or select Not sure.', 'creditBand');
   const missingMonthlyCosts = costKeys.filter((key) => missing(data[key]));
-  if (!costKeys.every((key) => missing(data[key]) || isMoney(data[key], 0, key === 'monthlyHoa' ? 100000 : 1000000))) {
-    error('Monthly cost inputs must be valid nonnegative amounts, or left blank if unknown.');
-  }
-  if (!Array.isArray(loans) || loans.length < 1 || loans.length > 3) error('Choose between one and three loans to compare.');
-  if (!Array.from(loans).every((loan) => loan && Object.hasOwn(sampleProducts, loan.product) && sampleProducts[loan.product].purpose === purpose)) {
-    error('Choose loan options that match whether you’re buying or refinancing.');
-  }
-  if (new Set(loans.map(({ product }) => product)).size !== loans.length) error('Choose a different product for each loan option.');
+  const badCost = costKeys.find((key) => !missing(data[key]) && !isMoney(data[key], 0, key === 'monthlyHoa' ? 100000 : 1000000));
+  if (badCost) error('Enter taxes, insurance and dues as 0 or more, or leave them blank if you don’t know.', badCost);
+  if (!refi && !purchasePrograms.includes(program)) error('Choose a loan program.', 'program');
   if (!(now instanceof Date) || !Number.isFinite(now.getTime())) error('The sample could not record its generation time.');
   const monthlyTax = missing(data.annualTax) ? null : cents(data.annualTax / 12);
   const monthlyInsurance = missing(data.annualInsurance) ? null : cents(data.annualInsurance / 12);
   const monthlyHoa = missing(data.monthlyHoa) ? null : data.monthlyHoa;
   const months = term * 12;
 
-  const options = loans.map(({ product, downMode, downValue }) => {
-    const plan = sampleProducts[product], scenario = scenarios[product];
-    let downPayment = 0, downPct = 0;
-    if (!refi) {
-      if (!((downMode === 'percent' && num(downValue, 0, 99.99)) || (downMode === 'dollars' && isMoney(downValue, 0, price - .01)))) {
-        error(`Enter a valid down payment for ${plan.label}.`);
-      }
-      if (downMode === 'percent' && downValue < scenario.minDown) error(`${plan.label} requires at least ${scenario.minDown}% down in this sample.`);
-      downPayment = downMode === 'percent' ? Math.max(minDown(price, scenario.minDown), cents(price * downValue / 100)) : cents(downValue);
-      if (downPayment >= price) error('Enter a down payment that is smaller than the purchase price.');
-      if (downPayment < minDown(price, scenario.minDown)) error(`${plan.label} requires at least ${scenario.minDown}% down in this sample.`);
-      downPct = Math.round(downPayment / price * 100000000) / 1000000;
+  // One program and one down payment for all three options.
+  const fha = !refi && program === 'FHA35';
+  let downPayment = 0, downPct = 0;
+  if (!refi) {
+    const { label, downPct: least } = sampleProducts[program];
+    const tooLow = `${label} requires at least ${least}% down in this sample.`;
+    if (!((downMode === 'percent' && num(downValue, 0, 99.99)) || (downMode === 'dollars' && isMoney(downValue, 0, price - .01)))) {
+      error(`Enter a valid down payment for ${label}.`, 'down');
     }
-    const baseLoan = refi ? refiAmount : cents(price - downPayment);
-    const fha = product === 'FHA35';
+    if (downMode === 'percent' && downValue < least) error(tooLow, 'down');
+    downPayment = downMode === 'percent' ? Math.max(minDown(price, least), cents(price * downValue / 100)) : cents(downValue);
+    if (downPayment >= price) error('Enter a down payment that is smaller than the purchase price.', 'down');
+    if (downPayment < minDown(price, least)) error(tooLow, 'down');
+    downPct = Math.round(downPayment / price * 100000000) / 1000000;
+  }
+  const baseLoan = refi ? refiAmount : cents(price - downPayment);
+
+  const options = optionRoles.map(({ role, label }, i) => {
+    const product = refi ? refiProducts[i] : program;
+    const [sampleRate, pointsPct] = samplePrices[refi ? 'REFINANCE' : program][i];
     const upfrontMi = fha ? cents(baseLoan * .0175) : 0;
     const financedUpfrontMi = Math.floor(upfrontMi);
     const upfrontMiCash = cents(upfrontMi - financedUpfrontMi);
     const financedLoan = cents(baseLoan + financedUpfrontMi);
-    const ratePct = scenario.rate - (term === 15 ? .375 : term === 10 ? .5 : term === 20 ? .125 : 0);
+    const ratePct = sampleRate - (term === 15 ? .375 : term === 10 ? .5 : term === 20 ? .125 : 0);
     const monthlyPi = pmt(financedLoan, ratePct, months);
     const mi = estimateMi({ fha, base: baseLoan, principal: financedLoan, ratePct, price, pi: monthlyPi, months });
     const monthlyMi = mi[0];
     const fees = fixedSampleFees(price, baseLoan, refi, financedLoan);
-    const points = cents(baseLoan * scenario.points / 100);
+    const points = cents(baseLoan * pointsPct / 100);
     const aprFees = fees.reduce((sum, fee) => sum + (fee.aprCharge ? fee.amount : 0), 0);
-    const aprPct = estimateApr(cents(financedLoan - upfrontMi - points - aprFees), monthlyPi, mi);
+    const aprPct = estimateApr(cents(financedLoan - upfrontMi - points - aprFees), monthlyPi, mi, refi);
     const monthlyKnownTotal = cents(monthlyPi + monthlyMi + (monthlyTax ?? 0) + (monthlyInsurance ?? 0) + (monthlyHoa ?? 0));
     const monthlyTotal = missingMonthlyCosts.length ? null : monthlyKnownTotal;
     const feesTotal = cents(fees.reduce((sum, fee) => sum + fee.amount, 0));
     const cashToClose = cents(downPayment + points + feesTotal + upfrontMiCash);
-    return { product, label: plan.label, downPct, downPayment, baseLoan, upfrontMi, financedUpfrontMi, upfrontMiCash, financedLoan,
+    return { product, role, label, downPct, downPayment, baseLoan, upfrontMi, financedUpfrontMi, upfrontMiCash, financedLoan,
       ratePct, aprPct, monthlyPi, monthlyMi, monthlyMiMonths: mi.filter((amount) => amount > 0).length,
       monthlyTax, monthlyInsurance, monthlyHoa, monthlyTotal, monthlyKnownTotal,
-      points, pointsPct: scenario.points, fees, feesTotal, cashToClose };
+      points, pointsPct, fees, feesTotal, cashToClose };
   });
-  return { generatedAt: now.toISOString(), zip, county, purpose, price, term, creditBand, annualTax:data.annualTax??null, annualInsurance:data.annualInsurance??null, monthlyHoa, isSample: true, missingMonthlyCosts, options };
+  return { generatedAt: now.toISOString(), zip, county, purpose, program: refi ? null : fha ? 'FHA' : 'Conventional', price, term, creditBand, pricedCreditBand: creditBand ?? assumedCreditBand, annualTax:data.annualTax??null, annualInsurance:data.annualInsurance??null, monthlyHoa, isSample: true, missingMonthlyCosts, options };
 }

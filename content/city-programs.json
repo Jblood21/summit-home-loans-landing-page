@@ -110,7 +110,7 @@
       "name": "Utah veteran first-time homebuyer grant",
       "sponsor": "Utah Department of Veterans and Military Affairs",
       "status": "check",
-      "summary": "A $2,500 grant at closing that doesn't need to be repaid. Funding depends on the state budget, so confirm funds remain before counting on it.",
+      "summary": "A $2,500 grant at closing that doesn’t need to be repaid. Funding depends on the state budget, so confirm funds remain before counting on it.",
       "who": "Service members and veterans separated within the last 5 years who are buying their first Utah home. Apply at least 10 business days before closing.",
       "source": "https://veterans.utah.gov/first-time-homebuyer-grant",
       "sourceLabel": "Utah Department of Veterans and Military Affairs"
@@ -134,7 +134,7 @@
       "status": "paused",
       "statusNote": "2026 funds are used up. The county says applications reopen July 1, 2027.",
       "summary": "A loan with no monthly payments for principal reduction, a rate buydown or part of the down payment and closing costs, due at sale or refinance. The county sets the amount, rate and terms.",
-      "who": "Households at or below 80% of area median income (2026 limits start at $66,050 for one person). First-time buyer status isn't required; a homebuyer class is.",
+      "who": "Households at or below 80% of area median income (2026 limits start at $66,050 for one person). First-time buyer status isn’t required; a homebuyer class is.",
       "areas": [
         "county:Davis County"
       ],
@@ -174,7 +174,7 @@
       "name": "Weber Housing Authority homebuyer assistance",
       "sponsor": "Weber Housing Authority",
       "status": "paused",
-      "statusNote": "The housing authority says this isn't being offered right now and gives no reopening date.",
+      "statusNote": "The housing authority says this isn’t being offered right now and gives no reopening date.",
       "summary": "Ask the housing authority whether a homebuyer program will return.",
       "who": "Weber County buyers.",
       "areas": [

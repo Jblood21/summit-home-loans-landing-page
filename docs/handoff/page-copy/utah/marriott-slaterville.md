@@ -30,7 +30,7 @@ Use the school district’s address tool to confirm the assigned school for a sp
 ### Places to get to know
 
 - Marriott ParkDetails
-City park listed in the municipal facilities directory.
+One of Marriott-Slaterville’s city parks.
 - [Official information (opens in a new tab)](https://www.marriott-slaterville.gov/Facilities/Facility/Details/Marriott-Park-6)
 - Close
 - Official information (opens in a new tab)

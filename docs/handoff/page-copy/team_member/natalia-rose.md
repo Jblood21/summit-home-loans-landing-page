@@ -17,7 +17,7 @@ NMLS #1017998
 
 ### Ask a question
 
-Email the Summit team with your question for Natalia.
+Email your question for Natalia to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Natalia%20Rose)
 
 ### Meet with Natalia

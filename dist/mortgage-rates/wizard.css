@@ -4,7 +4,7 @@
 .qw-progress li{color:#485b68;border-top:3px solid #c9d9e4;padding:.38rem .1rem 0;font-size:clamp(.77rem,1.45vw,.93rem);line-height:1.24}
 .qw-progress li[aria-current]{border-color:#195480;color:#17364d;font-weight:720}
 .qw-progress li.qw-complete{border-color:#64869c}
-.qw-step h3{margin:0 0 .75rem;color:#183146;font-size:clamp(1.28rem,2.45vw,1.85rem);line-height:1.15}
+.qw-step :is(h2,h3){margin:0 0 .75rem;color:#183146;font-size:clamp(1.28rem,2.45vw,1.85rem);line-height:1.15}
 .qw-fields{margin-top:0}
 .qw-fields input,.qw-fields select{min-width:0}
 .qw-wide{grid-column:1/-1}
@@ -31,6 +31,10 @@
 .qw-loan-editor .qw-loan-amount{margin:.58rem 0 0;font-size:.93rem}
 .qw-result{margin-top:1.1rem;padding:clamp(.85rem,3vw,1.55rem);border:1px solid #c5d7e1;border-radius:.65rem;background:white;color:#183146}
 .qw-result[hidden]{display:none!important}
+/* On /mortgage-rates/ the result sits straight in the full-width band, so it takes the page container's width itself. */
+.rates-work>.qw-result{box-sizing:border-box;width:min(1230px,calc(100% - 96px));margin-inline:auto}
+@media(max-width:1000px){.rates-work>.qw-result{width:calc(100% - 56px)}}
+@media(max-width:760px){.rates-work>.qw-result{width:calc(100% - 36px)}}
 .qw-result h2{margin:0 0 .35rem}
 .qw-result p{margin:.45rem 0}
 .qw-sample-tag{border-left:3px solid #a77948;background:#f8f1e7;padding:.65rem .8rem}
@@ -44,6 +48,9 @@
 .qw-result .qw-field-note{max-width:78ch}
 .qw-result a:focus-visible,.qw-table-wrap:focus-visible{outline:2px solid #195480;outline-offset:2px}
 #qw-error{color:#8c271d;font-weight:650}
+body.atlas:not(#_) .rates-fields>#qw-error:not([hidden]){grid-column:1/-1;margin:0}
+body.atlas:not(#_) .qw-loan-picker>#qw-error:not([hidden]){margin:.55rem 0}
+#qw-picked:empty,#qw-result-note:empty{display:none}
 .qw-report-brand{display:flex;align-items:center;gap:1.35rem;padding:.2rem 0 .9rem;border-bottom:2px solid #172e4d}
 .qw-report-brand img{display:block;width:clamp(6.5rem,15vw,9.625rem);height:auto;flex:none}
 .qw-report-brand h2{color:#142c4c;font-size:clamp(1.65rem,3.4vw,2.7rem);line-height:1.08}
@@ -56,6 +63,10 @@
 .qw-table-wrap tbody tr:nth-child(odd)>*{background:#f5f7f9}
 .qw-table-wrap tbody tr.qw-total>*,.qw-table-wrap tbody tr.qw-rate>*{background:#e4edf5;color:#142c4c;font-weight:760}
 .qw-table-wrap td{white-space:nowrap}
+.qw-rate-notes{list-style:none;margin:.2rem 0 0;padding:0;color:#28465f;font-size:.95rem;line-height:1.4}
+.qw-rate-notes li{margin:.15rem 0}
+body.atlas:not(#_) .qw-rate-notes .qw-payment-note{margin:0 0 .5rem;color:#142c4c;font-size:1.0625rem;font-weight:600;line-height:1.4}
+.qw-result .qw-rate-link{margin:.35rem 0 0}
 .qw-takeaway{padding:.85rem 1rem;margin-top:1.2rem;border-left:3px solid #235c8f;background:#eff3f6}
 @media(max-width:480px){.qw-report-brand{gap:.8rem}.qw-report-brand h2{font-size:1.55rem}.qw-table-wrap th:first-child{min-width:7.75rem}.qw-table-wrap th,.qw-table-wrap td{padding:.52rem .55rem}}
 .qw-progress-group[hidden]{display:none!important}

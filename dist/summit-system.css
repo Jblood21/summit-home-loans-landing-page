@@ -1,0 +1,434 @@
+/* Summit system layer. Loads LAST on every live page (after each page's own sheets).
+   Fix step of the full-site design review, 2026-12-08: docs/design/reviews/2026-12-08-full-site/fixes.md.
+
+   How it wins: the older sheets are many and their specificity varies, so the rules that must hold everywhere
+   use the prefix `body.atlas:not(#_)`. The :not(#_) adds one ID's worth of specificity and matches every body,
+   so these rules beat any class-based page rule without !important. Page sheets can still win on purpose by
+   writing their own rule here, next to the system rule it changes.
+
+   Contents: 1 tokens · 2 type scale · 3 header and phone menu · 4 buttons · 5 forms · 6 cards and tap areas ·
+   7 surfaces (homepage plan, shared section types, footer) · 8 motion. */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  /* Type scale (T1 + font study pairing D, docs/design/font-study/recommendation.md). Families live in
+     --summit-display (Oswald 500) and --summit-body (Source Sans 3) in summit-modern-system.css. Never below 14px. */
+  --fs-display:clamp(2.6rem,2rem + 3.6vw,5.25rem);   /* page H1: ~42px phone, 84px desktop */
+  --fs-h2:clamp(1.9rem,1.5rem + 1.9vw,3.25rem);      /* section H2: ~30 to 52px */
+  --fs-h2-read:clamp(1.6rem,1.35rem + 1vw,2.25rem);  /* H2 inside articles, policies, loan and city pages */
+  --fs-h3:clamp(1.25rem,1.1rem + .6vw,1.6rem);
+  --fs-h4:clamp(1.1875rem,1.15rem + .15vw,1.25rem);    /* H4, card titles: Source Sans 3 600, 19 to 20px */
+  --fs-lede:clamp(1.125rem,1.07rem + .25vw,1.25rem);    /* hero and intro paragraph: 18 to 20px */
+  --fs-body:clamp(1.0625rem,1.03rem + .14vw,1.125rem);  /* body, lists, inputs, tables: 17 to 18px */
+  --fs-button:clamp(1rem,.97rem + .14vw,1.0625rem);     /* buttons: 16 to 17px, 600 */
+  --fs-small:.9375rem;  /* help text, captions, card helper lines, footer links: 15px */
+  --fs-help:var(--fs-small);   /* form help text (T5) */
+  --fs-fine:.875rem;    /* legal fine print and "Example only" flags only: 14px, the floor */
+  --fs-nav:.9375rem;    /* header links (T7) */
+  --lh-display:1.03;--lh-h2:1.08;--lh-h2-read:1.12;--lh-h3:1.15;--lh-h4:1.3;--lh-lede:1.5;--lh-body:1.55;--lh-small:1.45;
+  --fw-on-dark:450;     /* Source Sans 3 400 looks thin on the hero photo and charcoal: use 450 there */
+  --track-display:-.012em;
+  --measure:60ch;       /* reading measure (T3): about 70 characters in Source Sans 3 */
+
+  /* Surfaces (V-01, V-04): three families. Light where reading happens; dark bands reset the eye;
+     material (brick, charcoal ceiling, photos) once per screen, never under body text. */
+  --surf-white:#fff;--surf-paper:#fcfaf7;--surf-stone:#f4f2ee;--surf-charcoal:#242320;--surf-ink:#183146;
+  --surf-rule:#dad4ca;--surf-hover:#eeeae3;--surf-press:#e4dfd6;--surf-oak:#c4a17b;
+  --surf-on-dark:#fcfaf6;--surf-on-dark-muted:#e7e1d8;--surf-on-dark-link:#edc89f;
+  --text-ink:#183146;--text-muted:#48535c;--text-error:#9b2c24;
+
+  /* Radii (V-13, partial): small for inputs and chips, medium for cards, buttons and images. */
+  --r-sm:4px;--r-md:6px;--r-pill:999px;
+
+  /* Buttons (V-03, UX M13): one lime, one blue, one outline. One lime per screen. */
+  --btn-primary-bg:#d3e65d;--btn-primary-fg:#183146;
+  --btn-secondary-bg:#195480;--btn-secondary-fg:#fff;
+  --btn-outline-bg:#fff;--btn-outline-fg:#183146;--btn-outline-border:#195480;
+  --btn-radius:var(--r-md);--btn-h:48px;
+
+  /* Motion (MOT-01). Only opacity and transform move; colors may fade on hover. */
+  --motion-instant:60ms;--motion-micro:120ms;--motion-standard:200ms;--motion-large:320ms;
+  --ease-standard:cubic-bezier(.2,0,0,1);--ease-out:cubic-bezier(0,0,.2,1);--ease-in:cubic-bezier(.4,0,1,1);
+  --motion-shift-sm:4px;--motion-shift-md:8px;--motion-press-scale:.98;--motion-media-scale:1.02;
+  --summit-blue:#195480;--summit-blue-hover:#103c5d;--summit-blue-press:#0b2e48;
+  --summit-lime:#d3e65d;--summit-lime-hover:#e1f17d;--summit-lime-press:#c9dc52;
+  --summit-hover:#eeeae3;--summit-press:#e4dfd6;
+}
+/* Legacy cool tokens mapped onto the warm palette (V-04). */
+body.atlas{--soft:#f4f2ee;--paper:#fcfaf7;--line:#dad4ca;--fg-paper:#fcfaf7;--fg-oat:#f4f2ee;--fg-line:#dad4ca;--fg-tint:#f4f2ee;--fg-sage:#f4f2ee;--rule:#dad4ca}
+
+/* ---------- 2. Type scale (T1 to T7, T9, V-08) ---------- */
+body.atlas:not(#_) main h1:not(.cc-stage h1){
+  font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--track-display);margin-bottom:.3em
+}
+body.atlas:not(#_) main h1{letter-spacing:var(--track-display)}   /* T9: no -.04/-.05em on Oswald */
+body.atlas:not(#_) .summit-quote-review h1,body.atlas:not(#_) .qr-hero h1{line-height:1.04}   /* T11 */
+/* Section headings: the H2 that opens a band. Card and panel H2s keep their own size. */
+body.atlas:not(#_) main>section>.layout>h2,
+body.atlas:not(#_) main>section>.layout>:is(div,header,hgroup)>h2:first-child,
+body.atlas:not(#_) main>section>h2{font-size:var(--fs-h2);line-height:var(--lh-h2)}
+/* Reading pages: policies, guides, loan, city and prose sections (T2, V-08). */
+body.atlas:not(#_) :is(.prose,.learn-body,.learn-article,.summit-policy-body,.city-help,.resource-primary,.resource-faq,.rates-assumptions) h2{
+  font-size:var(--fs-h2-read);line-height:var(--lh-h2-read);margin:2.4rem 0 .6rem
+}
+/* Policy headings sit straight inside .layout, so the section-heading rule above outranked the one before this. */
+body.atlas:not(#_) main>section>.layout.summit-policy-body>h2{font-size:var(--fs-h2-read);line-height:var(--lh-h2-read)}
+body.atlas:not(#_) :is(.prose,.learn-body,.learn-article,.summit-policy-body,.city-help,.resource-primary,.resource-faq) h2:first-child{margin-top:0}
+body.atlas:not(#_) :is(.prose,.learn-body,.learn-article,.summit-policy-body,.city-help,.resource-primary) h3{font-size:var(--fs-h3);line-height:var(--lh-h3);margin:1.75rem 0 .5rem}
+body.atlas:not(#_) .route-section .prose h2:not(:first-child){margin-top:2.5rem}
+
+/* Reading measure (T3): long text stays near 70 characters a line. */
+body.atlas:not(#_) :is(.prose,.learn-body,.summit-policy-body,.city-help,.resource-primary,.resource-faq,.rates-assumptions,.expert-results-intro,details) :is(p,li),
+body.atlas:not(#_) main dd{max-width:var(--measure)}
+body.atlas:not(#_) .city-help-source{max-width:75ch}
+
+/* Form help text (T5): 15px, muted ink. */
+body.atlas:not(#_) :is(form,.plan-sheet,.qw,.move-tool,.appraisal-prep,.budget-sheet,.home-aff) :is(small,.hint,.field-help,.qw-field-note){font-size:var(--fs-help);line-height:1.4}
+body.atlas:not(#_) :is(form,.plan-sheet,.move-tool,.appraisal-prep,.budget-sheet,.home-aff) :is(small,.hint,.field-help){color:var(--text-muted)}
+body.atlas:not(#_) .qw-progress li{font-size:var(--fs-fine)}
+body.atlas:not(#_) :is(input[data-money],.qw-result td,.qw-result strong,.aff-margin,.plan-result dd){font-variant-numeric:tabular-nums}   /* MOT-09 */
+
+/* Homepage hero action cards (T6): helper line regular weight and readable; three cards line up. */
+body.atlas:not(#_) .summit-start-actions{align-items:stretch}
+body.atlas:not(#_) .summit-start-choice{align-content:start;align-self:stretch}
+body.atlas:not(#_) .summit-start-choice small{font-size:var(--fs-help);font-weight:var(--fw-on-dark);line-height:1.35;text-wrap:pretty}
+
+/* Body type for pairing D (Oswald 500 + Source Sans 3; docs/design/font-study/recommendation.md). */
+/* Body: plain paragraphs, lists and fields. Classed text keeps its component size, then the 14px floor below. */
+body.atlas:not(#_) main :is(p,li,dd):not([class]){font-size:var(--fs-body);line-height:var(--lh-body)}
+body.atlas:not(#_) main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:var(--fs-body)}
+body.atlas:not(#_) main :is(td,th,output,dd){font-variant-numeric:tabular-nums lining-nums}
+/* Lede: the paragraph under a page H1. The homepage hero keeps its approved H1 but takes the lede size. */
+body.atlas:not(#_) main h1+p:not(.policy-updated),body.atlas:not(#_) :is(.j-lead,.learn-answer){font-size:var(--fs-lede);line-height:var(--lh-lede)}
+body.atlas:not(#_) .cc-stage>p{font-size:var(--fs-lede);line-height:var(--lh-lede);font-weight:var(--fw-on-dark);max-width:40ch}
+/* H4: Source Sans 3 600 (Oswald gets cramped under 20px). Beats the !important display-family rule by specificity. */
+body.atlas:not(#_) :is(h4,.h4){font-family:var(--summit-body)!important;font-weight:600;font-size:var(--fs-h4);line-height:var(--lh-h4);letter-spacing:0}
+/* Buttons: 16px phone, 17px desktop, Source Sans 3 600, sentence case. The hero choice cards keep their own sizes. */
+body.atlas:not(#_) :is(.atlas-button,.whole-action:not(.summit-start-choice),.plan-button,.rates-button,.budget-button,.mast-call){font-size:var(--fs-button);font-weight:600}
+/* Text straight on dark surfaces: 450 so Source Sans 3 doesn't look thin on charcoal or the hero photo. */
+body.atlas:not(#_) .atlas-footer :is(a,address,small,p,li),
+body.atlas:not(#_) .summit-reviews .home-reviews-copy p,
+body.atlas:not(#_) .summit-expert-results .expert-results-intro p{font-weight:var(--fw-on-dark)}
+/* Footer: 15px links and column heads, 14px legal line. */
+body.atlas:not(#_) .atlas-footer :is(a,address,strong){font-size:var(--fs-small);line-height:var(--lh-small)}
+body.atlas:not(#_) .atlas-footer strong{font-weight:600}
+body.atlas:not(#_) .atlas-footer small{font-size:var(--fs-fine);line-height:var(--lh-small)}
+/* Question, term and option labels read at body size; small print stops at 14px (full pass N39). */
+body.atlas:not(#_) :is(.resource-dl dt,.resource-faq summary,.learn-options dt,.program-list dt,.prose details>summary){font-size:var(--fs-body);line-height:1.4}
+body.atlas:not(#_) .resource-next h3{font-size:1.25rem}
+@media (min-width:761px){body.atlas:not(#_) .qw-table-wrap :is(th,td){font-size:var(--fs-body)}}
+body.atlas:not(#_) .qw-rate-notes li{font-size:1rem;line-height:1.45}
+body.atlas:not(#_) .qw-assumptions dt{font-size:var(--fs-small)}
+body.atlas:not(#_) :is(.city-photo figcaption,.city-photo figcaption a,.rev-cal th,.rev-cal th abbr,.rev-day,.rev-tag,.rental-tool .fine,.budget-figures small,.summit-plan-picture figcaption,.summit-plan-picture figcaption a){font-size:var(--fs-fine)}
+/* 14px floor: every component that set its text under 14px. Captions and helper lines 15px; flags and sources 14px. */
+body.atlas:not(#_) :is(.home-compare caption,.home-compare th,.home-compare td,.home-compare strong,.home-compare span,.home-compare-note,
+  .home-upload-note,.home-upload-form p,.fg-path-line span,.roster-card-copy small,.policy-links a,.buyer-resources-nav a,
+  .city-help li a,.city-help-nearby a,.study-hero nav a,.j-feature-note,.fg-tool-sample,.fg-tool-sample span){font-size:var(--fs-small)}
+body.atlas:not(#_) :is(.home-compare-flag,.cc-proof a,.cc-proof span,.city-place-source,.city-place-source span,.city-help-status,
+  .plan-steps li span,.plan-progress-steps li span,.city-place-open,.qw-progress li span,.fg-tool strong small,strong small){font-size:var(--fs-fine)}
+
+/* ---------- 3. Header: five main links, utility links, phone menu (UX M3, T7, m3, MOT-04) ---------- */
+body.atlas .masthead{position:relative;z-index:20}
+/* Phones: the header (with Call Summit) stays at the top while scrolling (Alan, 2026-12-08). */
+@media (max-width:760px){body.atlas:not(#_) .masthead{position:sticky;top:0;z-index:40}}
+body.atlas .skip:focus{z-index:60} /* above the header, or keyboard users can't see it */
+body.atlas:not(#_) .masthead nav.desktop-links a{font-size:var(--fs-nav);min-height:44px;display:inline-flex;align-items:center}
+body.atlas:not(#_) .masthead .desktop-links a.is-section,
+body.atlas:not(#_) .masthead .desktop-links a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+body.atlas:not(#_) .masthead .mast-client{min-height:44px;display:inline-flex;align-items:center;font-size:var(--fs-small)}
+body.atlas:not(#_) .masthead .mast-call{min-height:44px;border-radius:var(--btn-radius)}
+/* 761 to 1100px: no shrinking type. Client help moves into the menu row's end; Realtors stays. */
+@media (min-width:761px) and (max-width:1100px){
+  body.atlas:not(#_) .masthead nav.desktop-links a{font-size:.875rem}
+  body.atlas:not(#_) .masthead .mast-client:not(.mast-realtors){display:none}
+  body.atlas:not(#_) .masthead .mast-realtors{display:inline-flex}
+}
+@media (max-width:900px){body.atlas:not(#_) .masthead .mast-realtors{display:none}}
+/* Phones: Client help and For Realtors live in the menu's utility list, so the bar keeps logo, Call Summit and Menu only. */
+@media (max-width:760px){body.atlas:not(#_) .masthead .mast-client{display:none}}
+/* Narrow phones (320-379px): the logo, Call Summit and Menu must not touch. */
+@media (max-width:379px){
+  body.atlas:not(#_) .masthead .brand img{width:84px;height:auto}
+  body.atlas:not(#_) .masthead .mast-call{padding:.5rem .6rem;font-size:.875rem}
+  body.atlas:not(#_) .mobile-links summary{padding:0 .45rem}
+}
+
+/* Phone menu: grouped list, open state, scrim. The menu script swaps "Menu" for "Close" and adds Escape. */
+body.atlas .mobile-links summary{list-style:none;border-radius:var(--r-sm);padding:0 .65rem}
+body.atlas .mobile-links summary::-webkit-details-marker{display:none}
+body.atlas .mobile-links summary::after{content:"";width:.5rem;height:.5rem;margin-left:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform var(--motion-standard) var(--ease-standard)}
+body.atlas .mobile-links[open] summary::after{transform:translateY(2px) rotate(225deg)}
+body.atlas .mobile-links[open] summary{background:var(--summit-hover)}
+body.atlas:not(#_) .mobile-links nav{z-index:3;display:block;padding:.4rem 18px 1rem;max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;
+  background:#fff;border-bottom:1px solid var(--surf-rule);box-shadow:0 12px 24px #18314626}
+body.atlas .mobile-links[open] nav{animation:summit-drop var(--motion-standard) var(--ease-out)}
+body.atlas .mobile-links[open]::after{content:"";position:absolute;inset:100% 0 auto;height:100vh;z-index:1;background:rgb(16 37 58 / .32);animation:summit-fade var(--motion-standard) var(--ease-out)}
+body.atlas .mobile-links :is(.menu-groups,.menu-utility,.menu-groups ul){list-style:none;margin:0;padding:0}
+body.atlas .mobile-links .menu-group{border-bottom:1px solid var(--surf-rule);padding:.35rem 0 .5rem}
+body.atlas:not(#_) .mobile-links nav a{display:flex;align-items:center;min-height:44px;padding:0;font-size:1rem;color:var(--text-ink);text-decoration:none}
+body.atlas:not(#_) .mobile-links nav .menu-top{font-family:var(--summit-display);font-weight:500;font-size:1.25rem;letter-spacing:var(--track-display)}
+body.atlas:not(#_) .mobile-links .menu-group ul a{padding-left:.9rem;font-weight:450}
+body.atlas:not(#_) .mobile-links nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+body.atlas .mobile-links .menu-utility{display:grid;padding-top:.5rem}
+body.atlas:not(#_) .mobile-links .menu-utility a{font-weight:650}
+@keyframes summit-drop{from{opacity:0;transform:translateY(calc(-1 * var(--motion-shift-md)))}}
+@keyframes summit-fade{from{opacity:0}}
+
+/* ---------- 4. Buttons: one system (V-03, UX M10, M13, m8) ---------- */
+/* Primary: lime, ink text. One per screen. */
+body.atlas:not(#_) :is(.atlas-button.lime,.whole-action:not(.is-secondary),.action-lime,.home-aff .plan-button,.summit-interior .plan-button){
+  background-color:var(--btn-primary-bg);color:var(--btn-primary-fg);border:1px solid var(--btn-primary-bg);
+  border-radius:var(--btn-radius);min-height:var(--btn-h);text-decoration:none
+}
+/* Secondary, solid blue: hero choices, advisor actions, Home Plan's blue buttons, Get started grid. */
+body.atlas:not(#_) :is(.summit-start-grid .whole-action,.advisor-actions .atlas-button,.advisor-card .atlas-button,.plan-button:not(.home-aff .plan-button):not(.summit-interior .plan-button):not(.plan-hero .plan-button)){
+  background-color:var(--btn-secondary-bg);color:var(--btn-secondary-fg);border:1px solid var(--btn-secondary-bg);border-radius:var(--btn-radius)
+}
+/* Secondary, outline: the second action in a pair and every bare .atlas-button (they were invisible). */
+body.atlas:not(#_) :is(.whole-action.is-secondary,.atlas-button.outline,.atlas-button:not(.lime):not(.quiet):not(.rt-go):not(.advisor-actions .atlas-button):not(.advisor-card .atlas-button),.rates-button,.j-buttons .atlas-button.quiet,.resource-actions .atlas-button.quiet){
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:var(--btn-h);padding:.7rem 1.15rem;
+  background-color:var(--btn-outline-bg);color:var(--btn-outline-fg);border:1.5px solid var(--btn-outline-border);border-radius:var(--btn-radius);
+  font-weight:700;text-decoration:none
+}
+/* Outline on a dark band stays readable. */
+body.atlas:not(#_) :is(.summit-plan-feature,.summit-reviews,.summit-expert-results,.cc-stage,.rates-hero,.qr-hero) :is(.whole-action.is-secondary,.atlas-button:not(.lime):not(.quiet)){
+  background-color:transparent;color:#fff;border-color:rgba(255,255,255,.75)
+}
+body.atlas:not(#_) .qw-actions a:not([class]){display:inline-flex;align-items:center;min-height:44px}
+
+/* Home Plan and buy-before-you-sell buttons kept older blues and corners (QC F13). */
+body.atlas:not(#_) :is(.budget-primary,.move-button){background-color:var(--btn-secondary-bg);border-color:var(--btn-secondary-bg);color:var(--btn-secondary-fg);border-radius:var(--btn-radius)}
+
+/* ---------- 5. Forms (UX M6, M8, M14) ---------- */
+/* Page sheets size every input like a text box; tick boxes and radio buttons keep their own size. */
+body.atlas:not(#_) input:is([type=checkbox],[type=radio]){flex:none;width:20px;height:20px;min-height:0;padding:0}
+@media (max-width:760px){
+  body.atlas:not(#_) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px}
+}
+body.atlas:not(#_) :is(input,select,textarea)[aria-invalid="true"]{border-color:var(--text-error);box-shadow:0 0 0 1px var(--text-error)}
+body.atlas:not(#_) .qw-choice:has(input[aria-invalid="true"]){border-color:var(--text-error)}
+body.atlas:not(#_) #qw-error:not([hidden]){display:block;margin:.9rem 0 0;padding:.65rem .85rem;border-left:4px solid var(--text-error);background:#fbefed;color:var(--text-error);font-weight:600;font-size:1rem}
+body.atlas:not(#_) .rates-fields>#qw-error:not([hidden]){grid-column:1/-1;margin:0}
+body.atlas:not(#_) :is(input[type=month],input[type=date]):is(:focus,:focus-visible,:focus-within){outline:3px solid #286cb5;outline-offset:3px}
+/* Quote result on phones (UX M5): the row labels stay put and a hint says the table scrolls. */
+body.atlas .qw-swipe-hint{display:none;margin:.4rem 0 0;font-size:var(--fs-small);color:var(--text-muted)}
+@media (max-width:640px){
+  body.atlas:not(#_) .qw-swipe-hint:not([hidden]){display:block}
+  body.atlas:not(#_) .qw-table-wrap :is(th[scope=row],thead th:first-child){position:sticky;left:0;z-index:1}
+  body.atlas:not(#_) .qw-table-wrap tbody th[scope=row]{background:#fff}
+}
+body.atlas #qw-result-title{scroll-margin-top:1rem}
+body.atlas [data-step] :is(h2,h3){scroll-margin-top:1rem}
+body.atlas:not(#_) .qw-step h2{margin:0 0 .75rem;font-size:clamp(1.28rem,2.45vw,1.85rem);line-height:1.15} /* /mortgage-rates/ step titles */
+/* Jump links: the scroll padding on html does the work; per-section margins doubled it. Fields and quote steps keep theirs. */
+body.atlas:not(#_) main [id]:not(input,select,textarea,#qw-result-title,[data-step] :is(h2,h3)){scroll-margin-top:0}
+@media (min-width:761px){html{scroll-padding-top:1.5rem}}
+
+/* ---------- 6. Cards and tap areas (UX B1, M9) ---------- */
+/* B1: the cash-to-close card had a 0px label column. Labels left, sentences right; stacked on small phones. */
+body.atlas:not(#_) .j-feature-card .j-rows>div{grid-template-columns:minmax(6.5rem,.8fr) minmax(0,1.6fr);gap:1rem;align-items:baseline}
+body.atlas:not(#_) .j-feature-card .j-rows dd{text-align:left;margin:0}
+@media (max-width:420px){body.atlas:not(#_) .j-feature-card .j-rows>div{grid-template-columns:1fr;gap:.2rem}}
+/* A card that adds up amounts: label left, number right, at every width. */
+body.atlas:not(#_) .j-feature-card .j-rows.is-sum>div{grid-template-columns:minmax(0,1fr) auto}
+body.atlas:not(#_) .j-feature-card .j-rows.is-sum dd{text-align:right}
+/* Realtor sign-in list: the buttons were wider than their column and covered the descriptions. */
+@media (min-width:601px){body.atlas:not(#_) #sign-in-and-tools .program-list>div{grid-template-columns:minmax(15rem,1fr) 2.4fr}}
+@media (max-width:600px){body.atlas:not(#_) #sign-in-and-tools .program-list>div{grid-template-columns:1fr}}
+/* M9: small text links that sit alone get a 44px tap height. */
+body.atlas:not(#_) :is(.expert-guide-link,.home-quote-jumps a,.home-reviews-actions .whole-text-link){display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){
+  body.atlas:not(#_) main summary{min-height:44px;padding-block:.6rem}
+  body.atlas:not(#_) main :is(.resource-actions a,.resource-phone,.home-video-youtube,.crumb,.cc-proof a){display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* ---------- 7. Surfaces ---------- */
+/* 7a. Homepage, section by section (visual review Part 1, imagery plan). Rhythm:
+   photo / stone / brick / charcoal / white / photo / paper / white / charcoal / white / stone / white / city photos / white / photo / charcoal. */
+body.atlas:not(#_) #rate-quote{background:var(--surf-stone)}
+/* 3. Brick on phones (imagery M2): cover scaled the 1400px photo ~3x into soft blobs. Show it near its real
+   scale, top-anchored, repeating down the tall section. Replace with a seamless 2400px tile from the original. */
+@media (max-width:760px){
+  body.atlas:not(#_) .summit-hybrid .summit-team,body.atlas.summit-hybrid:not(#_) .summit-team{
+    background-image:linear-gradient(#f5f2ed36,#f5f2ed4d),url('/images/summit-brick-900.webp');
+    background-size:auto,900px auto;background-position:center top,center top;background-repeat:no-repeat,repeat-y
+  }
+}
+/* Wider screens: the photo's real size or wider, never stretched to the height of the section. */
+@media (min-width:761px){
+  body.atlas.summit-hybrid:not(#_) .summit-team{background-size:auto,max(100%,1400px) auto;background-position:center top,center top;background-repeat:no-repeat,repeat-y}
+}
+/* 4. Reviews: charcoal ceiling at low strength, plain card. */
+body.atlas.summit-hybrid:not(#_) .summit-reviews{
+  background-color:var(--surf-charcoal);
+  background-image:linear-gradient(rgba(36,35,32,.55),rgba(36,35,32,.55)),var(--tex-charcoal);background-size:auto,420px;border-block:0
+}
+/* IMAGE SLOT (imagery brief O1, lounge with cognac leather and red rug): goes behind this band at 30-35%
+   over charcoal once the photo exists. Atmosphere only, never captioned as the office. */
+body.atlas:not(#_) .home-reviews-card{background:var(--surf-on-dark);border:0;border-top:3px solid var(--surf-oak);border-radius:var(--r-md)}
+/* 5. How do I...? White band, one card style. */
+body.atlas:not(#_) #loan-paths{background:var(--surf-white)}
+body.atlas:not(#_) #loan-paths :is(.fg-path-card,.fg-path-line){background:var(--surf-paper);border:1px solid var(--surf-rule);border-radius:var(--r-md)}
+body.atlas:not(#_) #loan-paths .fg-path-card{border-top:3px solid var(--surf-oak)}
+/* 7. Process: paper band, white steps with an oak edge. */
+body.atlas:not(#_) .summit-simple-process{background:var(--surf-paper)}
+body.atlas:not(#_) .summit-simple-process .buyer-steps li{background:var(--surf-white);border:1px solid var(--surf-rule);border-top:3px solid var(--surf-oak);border-radius:var(--r-md)}
+/* IMAGE SLOT (imagery brief O6, keys on the oak closing table): optional 16:9 photo beside this heading. */
+/* 8. Buying before you sell: white. */
+body.atlas:not(#_) #buying-before-selling{background:var(--surf-white);border-top:1px solid var(--surf-rule)}
+/* 9. Expert Results: plain charcoal, paper cards. */
+body.atlas:not(#_) .summit-expert-results{background:var(--surf-charcoal);color:var(--surf-on-dark)}
+body.atlas:not(#_) .summit-expert-results>.layout>:is(h2,p),body.atlas:not(#_) .summit-expert-results>.layout>header :is(h2,p){color:var(--surf-on-dark)}
+body.atlas:not(#_) .summit-expert-results .expert-results-intro{color:var(--surf-on-dark-muted)}
+body.atlas:not(#_) .summit-expert-results .expert-result{background:var(--surf-on-dark);border:0;border-radius:var(--r-md);color:var(--text-ink)}
+/* 10. Loan options: white, no rule after the dark band. */
+body.atlas:not(#_) .home-resource-band:not(.home-city-band){background:var(--surf-white);border-top:0}
+/* 11. Estimate: stone band. The form and result are the cards; the wrapper around them has no box of its own. */
+body.atlas:not(#_) #estimate{background:var(--surf-stone)}
+body.atlas:not(#_) #estimate .plan-work{background:transparent;border:0;border-radius:0}
+body.atlas:not(#_) #estimate .plan-result{background:var(--surf-paper);border:1px solid var(--surf-rule);border-radius:var(--r-md)}
+/* 12. Common questions: white. */
+body.atlas:not(#_) section.buyer-faq:not(.home-move-faq){background:var(--surf-white);border-top:1px solid var(--surf-rule)}
+/* 13. Northern Utah: stone band carrying a row of real city photos (no contour texture; imagery M9). */
+body.atlas:not(#_) .home-resource-band.home-city-band{background:var(--surf-stone);border-top:0}
+body.atlas .home-city-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2vw,1.4rem);margin:clamp(1.6rem,3vw,2.4rem) 0 .5rem;padding:0;list-style:none}
+body.atlas .home-city-photos a{display:block;color:var(--text-ink);font-weight:650;text-decoration:none}
+body.atlas .home-city-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);margin-bottom:.55rem}
+body.atlas .home-city-photos span{display:inline-flex;align-items:center;min-height:44px}
+body.atlas .home-city-credits{margin:0;font-size:var(--fs-small);color:var(--text-muted);max-width:none}
+body.atlas .home-city-credits a{color:inherit}
+@media (max-width:640px){body.atlas .home-city-photos{grid-template-columns:1fr 1fr}body.atlas .home-city-photos li:nth-child(3){display:none}}
+/* 14. Team: white; the headshots carry the brick. IMAGE SLOT: team group photo at the office brick, 21:9. */
+body.atlas:not(#_) .summit-people{background:var(--surf-white)}
+/* 15. Newsletter keeps its photo; a plain white gap separates it from the team section above. */
+
+/* 7b. Shared section types on other pages (visual review Part 1 table; V-05, V-06, V-07). */
+/* Content heroes: plain stone, ink text, one rule. Tool heroes (rates, quote review, affordability) stay ink. */
+body.atlas:not(#_) :is(.atlas-intro,.resource-hero,.roster-intro,.j-hero,.study-hero){
+  background-color:var(--surf-stone);background-image:none;color:var(--text-ink);border-bottom:1px solid var(--surf-rule)
+}
+body.atlas:not(#_) :is(.atlas-intro,.resource-hero,.roster-intro,.j-hero,.study-hero) :is(h1,.crumb,strong){color:var(--text-ink)}
+body.atlas:not(#_) .roster-intro a[href^="tel:"]{white-space:nowrap}
+body.atlas:not(#_) :is(.atlas-intro,.resource-hero,.roster-intro,.j-hero,.study-hero) p{color:var(--text-muted)}
+body.atlas:not(#_) :is(.atlas-intro,.resource-hero,.roster-intro,.j-hero,.study-hero) :is(a:not([class]),.crumb){color:var(--text-ink)}
+body.atlas:not(#_) :is(.atlas-intro,.resource-hero,.roster-intro,.j-hero,.study-hero) :is(a,button,summary):focus-visible{outline-color:#286cb5}
+/* City heroes: photo on the right as before, no texture behind the heading (imagery M9). */
+body.atlas:not(#_) .resource-hero.city-hero{background-image:none}
+/* "Next step" side panel: paper, one rule, oak top edge; no texture under the text (V-06, T10). */
+body.atlas:not(#_) .resource-next{background:var(--surf-paper);border:1px solid var(--surf-rule);border-top:3px solid var(--surf-oak);border-radius:var(--r-md)}
+/* Cool bands become stone, alternating with white route sections. */
+body.atlas:not(#_) :is(.quote-section,.estimate-band,.whole-compare,.move-estimate){background:var(--surf-stone)}
+body.atlas:not(#_) .route-section{background:var(--surf-white)}
+body.atlas:not(#_) :is(.qw-assumptions,.qw-takeaway,.summit-rates .rates-outline){background:var(--surf-stone)}
+body.atlas:not(#_) .fg-path-move{background:var(--surf-paper)}
+/* Cool blue, gray and green leftovers (V-04). .summit-interior keeps its charcoal end band and white tint. */
+body.atlas:not(#_) :is(.learn-next,.end-panel,.advisor-details,.assumptions-help,.qw-local-status,.home-drop:not(.is-over):not(.has-file)){background:var(--surf-stone)}
+body.atlas:not(.summit-interior):not(#_) :is(.j-tint,.j-end){background:var(--surf-stone);border-color:var(--surf-rule)}
+body.atlas.summit-resource-library:not(#_) .plan-result{background:var(--surf-paper)}
+/* Tool heroes share one ink. */
+body.atlas:not(#_) :is(.rates-hero,.qr-hero),body.atlas.affordability:not(#_) .plan-hero{background:var(--surf-ink)}
+/* City places: the chevron already says the row opens. */
+body.atlas:not(#_) .city-place-open{display:none}
+/* One left edge (V-07): prose sections share the page rail; the text column stays narrow. */
+body.atlas:not(#_) main>section>.layout.prose{max-width:none}
+body.atlas:not(#_) main>section>.layout.prose>*:not(table):not(.route-grid){max-width:790px}
+body.atlas:not(#_) main>section>.layout.prose>:is(p,ul,ol):not([class*=cards]){max-width:var(--measure)}
+body.atlas:not(#_) :is(.assumptions-intro,.assumptions-grid,.assumptions-help) :is(p,li){max-width:var(--measure)}
+
+/* 7c. Footer: office charcoal, the same material the page picked up at the reviews. */
+body.atlas:not(#_) .atlas-footer{
+  position:relative;background-color:var(--surf-charcoal);background-image:var(--tex-charcoal);background-size:420px;background-blend-mode:normal;border-top:1px solid #47392d;color:var(--surf-on-dark)
+}
+body.atlas:not(#_) .atlas-footer strong{color:var(--surf-on-dark)}
+body.atlas:not(#_) .atlas-footer :is(a,small,address){color:var(--surf-on-dark-muted)}
+@media (hover:hover){body.atlas:not(#_) .atlas-footer a:hover{color:var(--surf-on-dark-link)}}
+
+/* ---------- 8. Motion (MOT-01 to MOT-10, MOT-12) ---------- */
+/* One transition for every interactive surface. Never transition:all, never layout properties. */
+body.atlas :is(a,button,summary,.qw-choice,label:has(>input[type=radio]),label:has(>input[type=checkbox])){
+  transition:background-color var(--motion-micro) var(--ease-standard),border-color var(--motion-micro) var(--ease-standard),
+    color var(--motion-micro) var(--ease-standard),text-decoration-color var(--motion-micro) var(--ease-standard),
+    box-shadow var(--motion-micro) var(--ease-standard),transform var(--motion-instant) var(--ease-standard);
+  -webkit-tap-highlight-color:transparent
+}
+/* Hover only with a real pointer, never on disabled controls (MOT-05, MOT-06, MOT-07). */
+@media (hover:hover){
+  body.atlas:not(#_) :is(.summit-start-choice:not(.is-main),.summit-start-grid .whole-action,.advisor-actions .atlas-button,.advisor-card .atlas-button,.masthead .mast-call,.budget-primary,.move-button,.plan-button:not(.home-aff .plan-button):not(.summit-interior .plan-button):not(.plan-hero .plan-button)):not(:disabled):hover{background-color:var(--summit-blue-hover);border-color:var(--summit-blue-hover)}
+  body.atlas:not(#_) :is(.atlas-button.lime,.whole-action:not(.is-secondary),.action-lime,.home-aff .plan-button,.summit-interior .plan-button,.summit-start-choice.is-main):not(:disabled):hover{background-color:var(--summit-lime-hover);border-color:var(--summit-lime-hover)}
+  body.atlas:not(#_) :is(.whole-action.is-secondary,.atlas-button.outline,.atlas-button:not(.lime):not(.quiet):not(.rt-go):not(.advisor-actions .atlas-button):not(.advisor-card .atlas-button),.rates-button,.plan-link,.budget-quiet,.ap-quiet,.route-card,.roster-item a,.resource-grid li>a,.qw-choice,.fg-path-card,.fg-path-line):not(:disabled):hover{background-color:var(--summit-hover)}
+  body.atlas:not(#_) :is(.summit-plan-feature,.summit-reviews,.summit-expert-results,.cc-stage) .whole-action.is-secondary:hover{background-color:rgba(255,255,255,.12)}
+  body.atlas:not(#_) :is(main a:not([class]),.whole-text-link,.learn-link,.expert-guide-link,.crumb,.mast-client,.resource-phone,.city-place-source,.advisor-directions,.summit-map-link,.desktop-links a,.hero-call-link,.j-link,.j-number,.prep-link,.aff-secondary,.summit-start-link,.home-video-youtube):hover{text-decoration-line:underline;text-decoration-thickness:2px}
+  body.atlas:not(#_) .summit-reviews .whole-text-link:hover{color:#fff}
+  body.atlas:not(#_) main details>summary:not(.whole-action):hover{background-color:var(--summit-hover)}
+  body.atlas .mobile-links summary:hover{background:var(--summit-hover)}
+}
+body.atlas:not(#_) :is(.plan-link,.budget-quiet,.ap-quiet,.rates-button,button):disabled{cursor:not-allowed}
+/* Press feedback, phones included (MOT-02). Buttons scale .98; cards nudge 1px (scaling moves text). */
+body.atlas:not(#_) :is(.atlas-button,.whole-action,.summit-start-choice,.plan-button,.budget-button,.rates-button,button.plan-link,.ap-primary,.ap-quiet,.lead-actions button,.mast-call,.mobile-links summary,.advisor-play,.home-video-thumb,.ap-remove,.rev-primary,.move-button):active:not(:disabled){transform:scale(var(--motion-press-scale));transition-duration:var(--motion-instant)}
+body.atlas:not(#_) :is(.summit-start-choice:not(.is-main),.summit-start-grid .whole-action,.advisor-actions .atlas-button,.masthead .mast-call,.plan-button:not(.home-aff .plan-button):not(.summit-interior .plan-button):not(.plan-hero .plan-button)):active:not(:disabled){background-color:var(--summit-blue-press)}
+body.atlas:not(#_) :is(.atlas-button.lime,.whole-action:not(.is-secondary),.action-lime,.home-aff .plan-button,.summit-interior .plan-button,.summit-start-choice.is-main):active:not(:disabled){background-color:var(--summit-lime-press)}
+body.atlas:not(#_) :is(.whole-action.is-secondary,.rates-button,.plan-link,.budget-quiet,.ap-quiet,.route-card,.fg-path-card,.fg-path-line,.roster-item a,.resource-grid li>a,.qw-choice,main details>summary):active:not(:disabled){background-color:var(--summit-press)}
+body.atlas:not(#_) :is(.route-card,.fg-path-card,.fg-path-line,.roster-item a,.resource-grid li>a):active{transform:translateY(1px)}
+
+/* Accordions (MOT-08): one chevron, content fades in. No height animation. */
+body.atlas main details:not(.summit-team-disclosure):not(.mobile-links)>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer}
+body.atlas main details>summary::-webkit-details-marker{display:none}
+body.atlas main details:not(.summit-team-disclosure)>summary:not(.whole-action)::after{content:"";flex:none;width:.55rem;height:.55rem;margin:-.2rem .25rem 0 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform var(--motion-standard) var(--ease-standard)}
+body.atlas main details[open]:not(.summit-team-disclosure)>summary:not(.whole-action)::after{transform:rotate(225deg);margin-top:.2rem}
+body.atlas main details[open]>*:not(summary){animation:summit-reveal var(--motion-standard) var(--ease-out)}
+@keyframes summit-reveal{from{opacity:0;transform:translateY(calc(-1 * var(--motion-shift-sm)))}}
+
+/* Quote steps (MOT-10): the current step is marked by color and its bar, not bold, so labels don't re-wrap. */
+body.atlas:not(#_) .qw-progress li[aria-current]{font-weight:inherit;color:#17364d;border-top-width:3px;border-color:var(--summit-blue)}
+body.atlas .qw-progress li{transition:border-color var(--motion-standard) var(--ease-standard),color var(--motion-standard) var(--ease-standard)}
+body.atlas [data-step]:not([hidden]){animation:summit-fade var(--motion-standard) var(--ease-out)}
+
+/* Videos (MOT-03, MOT-12): one play target. On Alan's bio the poster keeps its play mark and a chip
+   sits bottom-left, clear of the mark; the centered circle is gone. */
+body.atlas:not(#_) .advisor-player .advisor-play{grid-template-columns:minmax(0,1fr);place-items:end start;padding:.6rem;background:none}
+body.atlas:not(#_) .advisor-player .advisor-play-icon{display:none}
+body.atlas:not(#_) .advisor-player .advisor-play>span:last-child{padding:.4rem .7rem;border-radius:var(--r-sm);background:var(--summit-blue);color:#fff;font-weight:690;font-size:.92rem}
+body.atlas .advisor-player .advisor-poster,body.atlas .home-video-thumb img{transition:transform var(--motion-standard) var(--ease-standard)}
+body.atlas .home-video-label{transition:background-color var(--motion-micro) var(--ease-standard)}
+@media (hover:hover){
+  body.atlas:not(#_) .advisor-player .advisor-play:hover>span:last-child{background:var(--summit-blue-hover)}
+  body.atlas .advisor-player:hover .advisor-poster{transform:scale(var(--motion-media-scale))}
+  body.atlas:not(#_) .home-video-thumb:hover .home-video-label{background:var(--summit-blue-hover)}
+}
+body.atlas:not(#_) .home-video-thumb:focus-visible .home-video-label{background:var(--summit-blue-hover)}
+body.atlas .advisor-player{overflow:hidden}
+/* City place dialog (MOT-11). Closing stays instant. */
+body.atlas .city-place-dialog[open]{animation:summit-dialog-in var(--motion-standard) var(--ease-out)}
+body.atlas .city-place-dialog[open]::backdrop{animation:summit-fade var(--motion-standard) var(--ease-out)}
+@keyframes summit-dialog-in{from{opacity:0;transform:translateY(var(--motion-shift-md)) scale(.98)}}
+
+/* Reduced motion: no press scale, no zoom, no keyframes (extends the block in summit-modern-system.css). */
+@media (prefers-reduced-motion:reduce){
+  body.atlas:not(#_) :is(a,button,summary,.qw-choice,.summit-start-choice,.home-video-thumb,.advisor-play,.route-card,.fg-path-card,.fg-path-line):active{transform:none}
+  body.atlas *,body.atlas *::before,body.atlas *::after,body.atlas .city-place-dialog::backdrop{animation:none!important}
+  body.atlas .home-video-thumb:hover img,body.atlas .advisor-player:hover .advisor-poster{transform:none}
+}
+@media print{body.atlas .mobile-links[open]::after{display:none}}
+
+/* ---------- First-screen next step on loan, refinance, Learn and city pages (UX M4) ---------- */
+body.atlas .resource-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+body.atlas .hero-call{margin:1rem 0 0}
+body.atlas:not(#_) .hero-call-link{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--text-ink);text-decoration:underline;text-underline-offset:.2em}
+
+/* Homepage hero on short phones (e.g. 320x568): all three actions must end above the fold (font study director note 2).
+   Only the empty space above the H1 shrinks; the approved H1 size and the 390x844 layout don't change. */
+@media (max-width:700px) and (max-height:700px){
+  body.atlas.summit-hybrid:not(#_) .cc-stage:has(.summit-start-actions){padding-top:1.75rem}
+  body.atlas.summit-hybrid:not(#_) .cc-photo{object-position:20% 18%}
+}
+/* Hero shade behind the headline (QC F3, 2026-12-09). Lightest pixel behind the H1 stays over 3.9:1 and behind the paragraph over 7:1,
+   measured at 320 to 768 wide. Wider screens keep the side shade in summit-homepage.css. */
+@media (max-width:700px){
+  body.atlas:not(#_) .cc-shade{background:linear-gradient(180deg,#10293926 0%,#1029399c 17%,#102939e8 37%,#102939 58%)}
+}
+@media (max-width:700px) and (max-height:700px){
+  body.atlas:not(#_) .cc-shade{background:linear-gradient(180deg,#10293940 0%,#102939a3 6%,#102939d1 22%,#102939f0 37%,#102939 58%)}
+}
+@media (min-width:701px) and (max-width:900px){
+  body.atlas:not(#_) .cc-shade{background:linear-gradient(90deg,#102838f0 0%,#102838d4 40%,#10283885 70%,#10283826 100%)}
+}

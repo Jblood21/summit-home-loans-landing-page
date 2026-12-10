@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in North Salt Lake, Utah
 
-North Salt Lake incorporated in 1946. The city maintains trails in its foothills as well as parks on the valley floor.
+North Salt Lake keeps trails in its foothills and parks on the valley floor. Check who supplies water at the address, because some homes have South Davis Water District service instead of city water.
 
 ### Setting up utilities in North Salt Lake
 
@@ -27,7 +27,7 @@ North Salt Lake incorporated in 1946. The city maintains trails in its foothills
 - If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.
 - Check electric and gas service by address
 For electricity, start with your current bill or the Utah electric utility directory. A municipal system or cooperative may serve the address instead of Rocky Mountain Power.
-If the address is served by Rocky Mountain Power, residential service is 888-221-7070. For a property served by Enbridge Gas, call 800-323-5517 to check service. Not every home has a gas connection.
+If the address is served by Rocky Mountain Power, residential service is 888-221-7070. Not every home has a gas connection.
 
 ### Schools and attendance boundaries
 

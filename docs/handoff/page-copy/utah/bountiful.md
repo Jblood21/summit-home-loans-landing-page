@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Bountiful, Utah
 
-Bountiful incorporated in 1892. The city runs its own electric utility, so setting up power here looks different from setting it up in many nearby cities.
+Bountiful runs its own electric utility, so power, water and garbage all start with the city.
 
 ### Setting up utilities in Bountiful
 
@@ -21,7 +21,7 @@ Bountiful incorporated in 1892. The city runs its own electric utility, so setti
 - If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.
 - Check electric and gas service by address
 For electricity, start with your current bill or the Utah electric utility directory. A municipal system or cooperative may serve the address instead of Rocky Mountain Power.
-If the address is served by Rocky Mountain Power, residential service is 888-221-7070. For a property served by Enbridge Gas, call 800-323-5517 to check service. Not every home has a gas connection.
+If the address is served by Rocky Mountain Power, residential service is 888-221-7070. Not every home has a gas connection.
 
 ### Schools and attendance boundaries
 
@@ -49,7 +49,6 @@ Last checked December 7, 2026.
 - Davis County city directory
 - Bountiful official city website
 - Davis County property search
-- Bountiful City Power
 - City phone directory
 
 ### Before you buy in Bountiful

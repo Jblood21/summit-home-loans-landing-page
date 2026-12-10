@@ -164,14 +164,17 @@ export function calculate(row, input, product, downPayment, baseLoan) {
   const points = dollars(baseLoan * row.pointsPct / 100);
   const aprPct = estimatedApr(dollars(financedLoan - upfrontMi - points - aprFees), pi, premiums);
   if (aprPct === null) return null;
-  const monthlyTax = dollars(input.annualTax / 12);
-  const monthlyInsurance = dollars(input.annualInsurance / 12);
+  // A blank tax, insurance or dues amount is unknown, never $0: the full monthly total is then unknown too.
+  const monthlyTax = input.annualTax === null ? null : dollars(input.annualTax / 12);
+  const monthlyInsurance = input.annualInsurance === null ? null : dollars(input.annualInsurance / 12);
+  const monthlyHoa = input.monthlyHoa;
   const monthlyMi = premiums[0];
+  const monthlyKnownTotal = dollars(pi + monthlyMi + (monthlyTax ?? 0) + (monthlyInsurance ?? 0) + (monthlyHoa ?? 0));
   return {
     product: row.product, label: product.label, downPct: product.downPct, downPayment, baseLoan,
     upfrontMi, financedUpfrontMi, upfrontMiCash, financedLoan, ratePct: row.ratePct, aprPct,
-    monthlyPi: pi, monthlyMi, monthlyMiMonths: row.mi.months, monthlyTax, monthlyInsurance, monthlyHoa: input.monthlyHoa,
-    monthlyTotal: dollars(pi + monthlyMi + monthlyTax + monthlyInsurance + input.monthlyHoa),
+    monthlyPi: pi, monthlyMi, monthlyMiMonths: row.mi.months, monthlyTax, monthlyInsurance, monthlyHoa,
+    monthlyTotal: [monthlyTax, monthlyInsurance, monthlyHoa].includes(null) ? null : monthlyKnownTotal, monthlyKnownTotal,
     fees, feesTotal, points, cashToClose: dollars(downPayment + upfrontMiCash + points + feesTotal),
   };
 }

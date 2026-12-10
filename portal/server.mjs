@@ -10,6 +10,9 @@ import {fileURLToPath} from 'node:url';
 import {hashPassword,verifyPassword,passwordProblem,tempPassword,token,sha256,safeEqual,base32Encode,base32Decode,
   verifyTotp,keyFromBase64,keyring,seal,open,sealJson,openJson,detectType,typeForName,UPLOAD_TYPES} from './lib/security.mjs';
 import {cleanSnapshot} from '../dist/realtors/appraisal-prep/appraisal-prep.mjs';
+import {createLoArea} from './lib/lo-area.mjs';
+import {createAgentTools,HIGHLEVEL_APP} from './lib/agent-tools.mjs';
+import {createAgentAccounts,outboxMailer,highLevelMailer} from './lib/agent-accounts.mjs';
 
 const ROOT=fileURLToPath(new URL('..',import.meta.url));
 const PUBLIC=fileURLToPath(new URL('./public/',import.meta.url));
@@ -23,7 +26,13 @@ const pages=new Map([
   ['/agent/',['agent.html','text/html; charset=utf-8']],
   ['/staff/',['staff.html','text/html; charset=utf-8']],
   ['/upload/',['upload.html','text/html; charset=utf-8']],
+  ['/lo/',['lo.html','text/html; charset=utf-8']],
+  ['/lo-admin/',['lo-admin.html','text/html; charset=utf-8']],
 ]);
+// Roles: agent (Realtor), staff (Summit team: uploads, all accounts), lo (loan officer, linked to one team page),
+// admin (LO area: approvals, content library, export archive, LO accounts).
+export const ROLES=['agent','staff','lo','admin'];
+const MFA_ROLES=new Set(['staff','lo','admin']);
 const assets={'.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.woff':'font/woff','.otf':'font/otf'};
 const JSON_TYPE={'Content-Type':'application/json; charset=utf-8'};
@@ -50,7 +59,7 @@ async function readJsonBody(req,max=20_000){
   try{return JSON.parse((await readBody(req,max)).toString('utf8'));}catch(e){if(e instanceof HttpError)throw e;throw new HttpError('Invalid JSON.');}
 }
 // Minimal multipart/form-data parser for one bounded, fully buffered request.
-export function parseMultipart(buf,contentType){
+export function parseMultipart(buf,contentType,{maxField=2000}={}){
   const m=/boundary=(?:"([^"]{1,70})"|([^;\s]{1,70}))/i.exec(contentType||'');
   if(!m) throw new HttpError('Send the form as multipart/form-data.',415);
   const boundary=Buffer.from('--'+(m[1]||m[2]));
@@ -73,7 +82,7 @@ export function parseMultipart(buf,contentType){
     const filename=/filename="([^"]{0,255})"/i.exec(head)?.[1];
     if(!name) throw new HttpError('Malformed upload.');
     if(filename!==undefined) files.push({field:name,filename,data:content});
-    else{ if(content.length>2000) throw new HttpError('A form field is too long.'); fields[name]=content.toString('utf8'); }
+    else{ if(content.length>maxField) throw new HttpError('A form field is too long.'); fields[name]=content.toString('utf8'); }
     if(Object.keys(fields).length+files.length>20) throw new HttpError('Too many form fields.');
     pos=next+2;
   }
@@ -126,13 +135,20 @@ export function createPortal({
   dataDir=join(ROOT,'portal/var'), distDir=join(ROOT,'dist'),
   siteOrigin='http://127.0.0.1:4175', publicOrigin='', secureCookies=false,
   now=()=>new Date(), retentionDays=30, maxUploadBytes=15*1024*1024,
-  idleMs=30*MIN, absoluteMs=12*HOUR,
+  idleMs=30*MIN, absoluteMs=12*HOUR, contentDir=join(ROOT,'content/team'), env=process.env, fetchImpl=fetch, rebuildTeamPages=true,
   // Wrong passwords slow an account down instead of locking it: after `freeTries` failures each try waits
   // 1, 2, 4 … up to `maxDelayMs` seconds. Only `hardLockAfter` failures in a row pause the account.
   freeTries=3, maxDelayMs=60_000, hardLockAfter=50, hardLockMs=HOUR, failResetMs=DAY,
   loginsPerWindow=20, trustProxy=null,
   requireStaffMfa=true, scryptN, notify=null, uploadsPerHour=10,
+  // Agent self sign-up and password reset (lib/agent-accounts.mjs). agentsOnly closes the upload and loan officer areas.
+  agentAccounts=false, agentsOnly=false, agentMailer=null, onMail, agentLimits={},
+  agentHighLevelOrigin=env.AGENT_HIGHLEVEL_ORIGIN||HIGHLEVEL_APP, // the one HighLevel address agent HighLevel links use (lib/agent-tools.mjs)
+  // With self sign-up or a public address, agents must use two-step sign-in too (16 CFR 314.4(c)(5)), and security
+  // log entries are deleted after 12 months (/document-retention/). 0 keeps the log.
+  requireAgentMfa=!!(agentAccounts||publicOrigin), auditDays=agentAccounts||publicOrigin?365:0,
 }={}){
+  if(publicOrigin&&(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/.test(publicOrigin)||!secureCookies)) throw new Error('PORTAL_PUBLIC_ORIGIN must be an https address with no path, and needs secure cookies.');
   if(typeof trustProxy==='string') trustProxy=parseTrustProxy(trustProxy);
   const ring=keyring(keyFromBase64(encKey),previousKeys.map((k,i)=>keyFromBase64(k,'PORTAL_ENC_KEY_PREVIOUS #'+(i+1))));
   const files={accounts:join(dataDir,'accounts.json'),audit:join(dataDir,'audit.log'),uploads:join(dataDir,'uploads'),packets:join(dataDir,'packets')};
@@ -142,6 +158,7 @@ export function createPortal({
   const loginLimit=limiter(now,{max:loginsPerWindow,windowMs:15*MIN});
   // Per-account failure counts, kept in memory for known and unknown emails alike so the replies match.
   const throttle=new Map(); // sha256(email) -> {failed,last,lockedUntil}
+  const mustMfa=role=>(MFA_ROLES.has(role)&&requireStaffMfa)||(role==='agent'&&requireAgentMfa);
   const uploadLimit=limiter(now,{max:uploadsPerHour,windowMs:HOUR});
   const nowMs=()=>now().getTime();
   const iso=()=>now().toISOString();
@@ -149,28 +166,33 @@ export function createPortal({
   // ---- Accounts ----
   const loadAccounts=()=>readJson(files.accounts,{users:[]});
   const saveAccounts=a=>writeFileAtomic(files.accounts,JSON.stringify(a,null,2));
-  const publicUser=u=>({id:u.id,email:u.email,name:u.name,role:u.role,disabled:!!u.disabled,mfa:!!u.totp?.enabled,
-    mustChange:!!u.mustChange,locked:(u.lockedUntil||0)>nowMs(),createdAt:u.createdAt,lastLoginAt:u.lastLoginAt||null});
+  const publicUser=u=>({id:u.id,email:u.email,name:u.name,role:u.role,teamSlug:u.teamSlug||null,disabled:!!u.disabled,mfa:!!u.totp?.enabled,
+    mustChange:!!u.mustChange,locked:(u.lockedUntil||0)>nowMs(),createdAt:u.createdAt,lastLoginAt:u.lastLoginAt||null,license:u.license||null});
   function updateUser(id,fn){const a=loadAccounts();const u=a.users.find(x=>x.id===id);if(!u)throw new HttpError('Account not found.',404);fn(u);saveAccounts(a);return u;}
 
-  async function createUser({email,name,role='agent',password,mustChange=!password,by='cli'}){
+  async function createUser({email,name,role='agent',teamSlug,password,passwordHash,mustChange=!password&&!passwordHash,by='cli',extra={}}){
     email=clean(email,200).toLowerCase(); name=clean(name,100);
     if(!EMAIL.test(email)) throw new HttpError('Enter a valid email address.');
     if(!name) throw new HttpError('Enter the person’s name.');
-    if(!['agent','staff'].includes(role)) throw new HttpError('Unknown role.');
-    const a=loadAccounts();
-    if(a.users.some(u=>u.email===email)) throw new HttpError('There’s already an account for that email.',409);
-    const temp=password?null:tempPassword();
+    if(!ROLES.includes(role)) throw new HttpError('Unknown role.');
+    if(role==='lo'&&!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(teamSlug||''))) throw new HttpError('Link the LO account to a team page.');
+    const temp=password||passwordHash?null:tempPassword();
     if(password){const p=passwordProblem(password,email);if(p)throw new HttpError(p);}
-    const user={id:randomBytes(12).toString('hex'),email,name,role,hash:await hashPassword(password||temp,{N:scryptN}),
-      mustChange,disabled:false,failed:0,lockedUntil:0,totp:null,createdAt:iso(),createdBy:by};
+    const hash=passwordHash||await hashPassword(password||temp,{N:scryptN});
+    const a=loadAccounts(); // read after the slow hash, so two accounts made at once can't overwrite each other
+    if(a.users.some(u=>u.email===email)) throw new HttpError('There’s already an account for that email.',409);
+    const user={id:randomBytes(12).toString('hex'),email,name,role,hash,
+      mustChange,disabled:false,failed:0,lockedUntil:0,totp:null,createdAt:iso(),createdBy:by,...(role==='lo'?{teamSlug}:{}),...extra};
     a.users.push(user);saveAccounts(a);
-    audit({actor:by,action:'account.create',target:user.id,detail:role+' '+email});
+    audit({actor:by,action:'account.create',target:user.id,detail:role+' '+email+(teamSlug&&role==='lo'?' '+teamSlug:'')});
     return {user:publicUser(user),tempPassword:temp};
   }
 
   // ---- Audit log: append-only JSON lines, each entry chained to the previous by hash ----
-  let lastHash=(()=>{try{const lines=readFileSync(files.audit,'utf8').trim().split('\n');return JSON.parse(lines.at(-1)).hash;}catch{return '0'.repeat(64);}})();
+  // When old entries are deleted, the last deleted entry's hash is kept so the check can start from there.
+  const chainStartFile=join(dataDir,'audit-start.json');
+  const chainStart=()=>readJson(chainStartFile,{}).hash||'0'.repeat(64);
+  let lastHash=(()=>{try{const lines=readFileSync(files.audit,'utf8').trim().split('\n');return JSON.parse(lines.at(-1)).hash;}catch{return chainStart();}})();
   function audit({actor,action,target='',detail='',ip=''}){
     const entry={at:iso(),actor,action,target,detail,ip,prev:lastHash};
     entry.hash=sha256(JSON.stringify(entry)).toString('hex');
@@ -182,7 +204,7 @@ export function createPortal({
     try{return readFileSync(files.audit,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)).slice(-limit).reverse();}catch{return [];}
   }
   function verifyAuditChain(){
-    let prev='0'.repeat(64);
+    let prev=chainStart();
     for(const e of readAudit(Infinity).reverse()){
       const {hash,...rest}=e;
       if(rest.prev!==prev||sha256(JSON.stringify(rest)).toString('hex')!==hash) return false;
@@ -191,12 +213,22 @@ export function createPortal({
     return true;
   }
 
+  function purgeAudit(){
+    if(!auditDays) return 0;
+    const entries=readAudit(Infinity).reverse(), cutoff=nowMs()-auditDays*DAY;
+    let n=0;while(n<entries.length&&Date.parse(entries[n].at)<=cutoff) n++;
+    if(!n||!verifyAuditChain()) return 0; // a failed integrity check needs a person to look first
+    writeFileAtomic(chainStartFile,JSON.stringify({hash:entries[n-1].hash,at:iso()}));
+    writeFileAtomic(files.audit,entries.slice(n).map(e=>JSON.stringify(e)+'\n').join(''));
+    return n;
+  }
+
   // ---- Sessions ----
   const setCookie=(res,t,s)=>res.setHeader('Set-Cookie',`${cookieName}=${t}; Path=/; HttpOnly; SameSite=Strict${secureCookies?'; Secure':''}; Max-Age=${Math.max(1,Math.floor((s.created+absoluteMs-nowMs())/1000))}`);
   function startSession(user,res){
     const t=token();
     const s={userId:user.id,role:user.role,csrf:token(),created:nowMs(),seen:nowMs(),
-      stage:user.mustChange?'password':(user.role==='staff'&&requireStaffMfa&&!user.totp?.enabled)?'mfa':'full'};
+      stage:user.mustChange?'password':(mustMfa(user.role)&&!user.totp?.enabled)?'mfa':'full'};
     sessions.set(sha256(t).toString('hex'),s);
     setCookie(res,t,s);
     return s;
@@ -350,10 +382,12 @@ export function createPortal({
       const need=(role)=>{
         if(!session) throw new HttpError('Sign in first.',401);
         if(session.stage!=='full') throw new HttpError(session.stage==='password'?'Choose a new password first.':'Set up two-step sign-in first.',403,{stage:session.stage});
-        if(role&&session.user.role!==role) throw new HttpError('Not found.',404);
+        if(role&&![].concat(role).includes(session.user.role)) throw new HttpError('Not found.',404);
         if(isWrite) needCsrf();
         return session;
       };
+
+      if(agentsOnly&&/^\/(?:upload|lo|lo-admin|api\/uploads|api\/lo|api\/admin)(?:\/|$)/.test(path)) throw new HttpError('Not found.',404);
 
       // Pages and assets
       if(req.method==='GET'&&pages.has(path)){
@@ -368,7 +402,9 @@ export function createPortal({
         if(!session||session.stage!=='full'||session.user.role!=='agent'){res.writeHead(303,{Location:'/'});res.end();return;}
         // The public tool, plus the portal's "save to my account" panel. The portal's own CSP header still applies.
         const html=readFileSync(join(distDir,'realtors/appraisal-prep/index.html'),'utf8')
+          .replace(/<!-- agent-accounts -->[\s\S]*?<!-- \/agent-accounts -->/g,'') // the public page's "sign in to save" line
           .replace("connect-src 'none'","connect-src 'self'")
+          .replace('It runs in your browser and sends nothing anywhere.','Nothing is sent to Summit until you choose “Save to my account.”')
           .replace('</head>','<link rel="stylesheet" href="/portal-assets/ap-account.css"><script type="module" src="/portal-assets/ap-account.mjs"></script></head>');
         send(200,html,{'Content-Type':'text/html; charset=utf-8'});return;
       }
@@ -385,9 +421,11 @@ export function createPortal({
 
       // ---- Session API ----
       if(req.method==='GET'&&path==='/api/session'){
-        if(!session){send(200,{signedIn:false});return;}
-        send(200,{signedIn:true,stage:session.stage,csrf:session.csrf,user:publicUser(session.user),
-          idleMinutes:idleMs/MIN,ariveAgentUrl:ARIVE_AGENT_URL,siteOrigin});return;
+        const features={mfaRequired:!!session&&mustMfa(session.user.role),signUp:!!agentAccounts,upload:!agentsOnly,local:!publicOrigin};
+        if(!session){send(200,{signedIn:false,features});return;}
+        send(200,{signedIn:true,features,stage:session.stage,csrf:session.csrf,user:publicUser(session.user),
+          idleMinutes:idleMs/MIN,ariveAgentUrl:ARIVE_AGENT_URL,siteOrigin,
+          ...(session.user.role==='agent'&&session.stage==='full'?{tools:agentTools.links(session.user)}:{})});return;
       }
       if(req.method==='POST'&&path==='/api/login'){
         if(!loginLimit(ip)) throw new HttpError('Too many sign-in attempts from this connection. Wait 15 minutes and try again.',429);
@@ -417,7 +455,7 @@ export function createPortal({
               detail:hardLockAfter+' wrong tries in a row; sign-in paused '+Math.round(hardLockMs/MIN)+' minutes. Staff: check the IPs, call the account holder, unlock when safe.'});
           }
           audit({actor:email||'(blank)',action:'login.fail',detail:why,ip});
-          throw new HttpError('That email and password didn’t work.',401);
+          throw new HttpError(b?.code?'That email, password or code didn’t work.':'That email and password didn’t work.',401);
         };
         if(!user) fail('unknown');
         if(user.disabled) fail('disabled');
@@ -482,7 +520,7 @@ export function createPortal({
       if(req.method==='POST'&&path==='/api/totp/disable'){
         const s=need();
         if(!s.user.totp?.enabled) throw new HttpError('Two-step sign-in is already off.');
-        if(s.user.role==='staff'&&requireStaffMfa) throw new HttpError('Summit team accounts must keep two-step sign-in on. To move it to a new phone, set it up again.',403);
+        if(mustMfa(s.user.role)) throw new HttpError('This account must keep two-step sign-in on. To move it to a new phone, set it up again.',403);
         const b=await readJsonBody(req);
         await checkPassword(b);
         checkCurrentCode(b);
@@ -491,6 +529,12 @@ export function createPortal({
         rotateSession(s,res);
         audit({actor:s.user.email,action:'mfa.disable',target:s.userId,ip});
         send(200,{ok:true});return;
+      }
+
+      // ---- Agent self-service accounts (portal/lib/agent-accounts.mjs) ----
+      if(path.startsWith('/api/agent/')){
+        if(await agents.handle({req,path,origin,send,ip,need,checkPassword,checkCurrentCode,clearCookie:()=>clearCookie(res)})) return;
+        throw new HttpError('Not found.',404);
       }
 
       // ---- Public secure upload ----
@@ -554,6 +598,12 @@ export function createPortal({
         throw new HttpError('Not found.',404);
       }
 
+      // ---- Loan officer area (portal/lib/lo-area.mjs) ----
+      if(path.startsWith('/api/lo/')||path.startsWith('/api/admin/')){
+        if(await loArea.handle({req,path,url,need,send,ip})) return;
+        throw new HttpError('Not found.',404);
+      }
+
       // ---- Staff API ----
       if(path.startsWith('/api/staff/')){
         const s=need('staff');
@@ -581,7 +631,7 @@ export function createPortal({
         if(req.method==='GET'&&path==='/api/staff/audit'){send(200,{entries:readAudit(500),chainOk:verifyAuditChain()});return;}
         if(req.method==='GET'&&path==='/api/staff/purge'){send(200,purge({dryRun:true}));return;}
         if(req.method==='POST'&&path==='/api/staff/purge'){send(200,purge({dryRun:false,actor}));return;}
-        if(req.method==='GET'&&path==='/api/staff/accounts'){send(200,{accounts:loadAccounts().users.map(publicUser)});return;}
+        if(req.method==='GET'&&path==='/api/staff/accounts'){send(200,{accounts:loadAccounts().users.map(u=>({...publicUser(u),...(u.role==='agent'?{tools:agentTools.settings(u)}:{})}))});return;}
         if(req.method==='POST'&&path==='/api/staff/accounts'){
           const b=await readJsonBody(req);
           const r=await createUser({email:b?.email,name:b?.name,role:b?.role==='staff'?'staff':'agent',by:actor});
@@ -602,6 +652,11 @@ export function createPortal({
             if(act==='disable') endUserSessions(id);
             audit({actor,action:'account.'+act,target:id,detail:u.email,ip});send(200,{ok:true});return;
           }
+          if(act==='license-checked'){
+            const u=updateUser(id,x=>{if(!x.license)throw new HttpError('That account has no license number.');x.license.checkedAt=iso();});
+            audit({actor,action:'account.license-checked',target:id,ip});send(200,{ok:true,license:u.license});return;
+          }
+          if(act==='tools'){send(200,{ok:true,tools:agentTools.save(id,await readJsonBody(req),{actor,ip})});return;}
           if(act==='unlock'){const u=updateUser(id,x=>{x.failed=0;x.lockedUntil=0;});throttleClear(u.email);audit({actor,action:'account.unlock',target:id,detail:u.email,ip});send(200,{ok:true});return;}
         }
         throw new HttpError('Not found.',404);
@@ -612,9 +667,17 @@ export function createPortal({
       send(500,{error:'Something went wrong. Nothing was changed.'});
     }
   });
+  const loArea=createLoArea({HttpError,readBody,readJsonBody,parseMultipart:(b,ct)=>parseMultipart(b,ct,{maxField:6000}),
+    writeFileAtomic,readJson,audit,createUser,loadAccounts,updateUser,endUserSessions,publicUser,tempPassword,hashPassword,scryptN,
+    now,dataDir,distDir,contentDir,env,fetchImpl,rebuild:rebuildTeamPages});
+  const agentTools=createAgentTools({HttpError,loadAccounts,updateUser,audit,highLevelOrigin:agentHighLevelOrigin,summitLocationIds:[env.HIGHLEVEL_LOCATION_ID].filter(Boolean)});
+  const agents=createAgentAccounts({HttpError,readJsonBody,readJson,writeFileAtomic,audit,clean,EMAIL,limiter,loadAccounts,saveAccounts,updateUser,
+    createUser,endUserSessions,throttleClear,packetFile,enabled:!!agentAccounts,now,dataDir,scryptN,...agentLimits,
+    // On a public address real email is required; only the local portal may use the outbox folder.
+    mailer:agentMailer||(agentAccounts&&publicOrigin?highLevelMailer({env,fetchImpl}):outboxMailer({dataDir,writeFileAtomic,now,onMessage:onMail}))});
   server.requestTimeout=120_000;
   server.headersTimeout=15_000;
-  server.portal={createUser,purge,audit,readAudit,verifyAuditChain,sessions,files,ring,storeUpload,readUpload,listUploads};
+  server.portal={loArea,agents,createUser,purge,purgeAudit,audit,readAudit,verifyAuditChain,sessions,files,ring,storeUpload,readUpload,listUploads};
   return server;
 }
 
@@ -627,12 +690,16 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     retentionDays:Number(process.env.PORTAL_RETENTION_DAYS||30),
     siteOrigin:process.env.PORTAL_SITE_ORIGIN||'http://127.0.0.1:4175',
     trustProxy:process.env.PORTAL_TRUST_PROXY||'',
+    publicOrigin:process.env.PORTAL_PUBLIC_ORIGIN||'',secureCookies:!!process.env.PORTAL_PUBLIC_ORIGIN,
+    agentAccounts:process.env.AGENT_ACCOUNTS_ENABLED==='true',agentsOnly:process.env.PORTAL_AGENTS_ONLY==='true',
+    onMail:m=>console.log('\n[Not sent: local email] To: '+m.to+'\n'+m.subject+'\n\n'+m.text+'\n'),
   };
   let portal;
-  try{portal=createPortal(opts);}catch(e){if(/TRUST_PROXY/.test(e.message)){console.error(e.message);process.exit(1);}console.error(e.message+'\nCreate one with: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'base64\'))"\nThen set PORTAL_ENC_KEY in your shell (never in a file in this folder).');process.exit(1);}
-  if(cmd==='create-staff'||cmd==='create-agent'){
-    const [email,...name]=args;
-    portal.portal.createUser({email,name:name.join(' '),role:cmd==='create-staff'?'staff':'agent',by:'cli'})
+  try{portal=createPortal(opts);}catch(e){if(!/^PORTAL_ENC_KEY/.test(e.message)){console.error(e.message);process.exit(1);}console.error(e.message+'\nCreate one with: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'base64\'))"\nThen set PORTAL_ENC_KEY in your shell (never in a file in this folder).');process.exit(1);}
+  if(cmd==='create-staff'||cmd==='create-agent'||cmd==='create-admin'||cmd==='create-lo'){
+    const [email,...rest]=args;
+    const teamSlug=cmd==='create-lo'?rest.shift():undefined;
+    portal.portal.createUser({email,name:rest.join(' '),role:cmd.slice(7),teamSlug,by:'cli'})
       .then(r=>{console.log('Created '+r.user.role+' '+r.user.email+'.\nTemporary password (shown once, must be changed at first sign-in): '+r.tempPassword);})
       .catch(e=>{console.error(e.message);process.exit(1);});
   }else if(cmd==='purge'){
@@ -641,10 +708,12 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     for(const d of r.due) console.log('  '+d.id+'  received '+d.receivedAt);
   }else if(!cmd){
     const port=Number(process.env.PORTAL_PORT||4185);
-    portal.listen(port,'127.0.0.1',()=>console.log('Summit portal prototype: http://127.0.0.1:'+port+'/  (upload: /upload/, staff: /staff/)'));
-    const tick=()=>{try{const r=portal.portal.purge({dryRun:false});if(r.due.length)console.log('Purged '+r.due.length+' upload(s).');}catch(e){console.error('Purge failed:',e.message);}};
+    portal.listen(port,'127.0.0.1',()=>console.log('Summit portal prototype: http://127.0.0.1:'+port+'/  (upload: /upload/, staff: /staff/, loan officers: /lo/, LO admin: /lo-admin/)'));
+    const tick=()=>{try{const r=portal.portal.purge({dryRun:false});if(r.due.length)console.log('Purged '+r.due.length+' upload(s).');
+      portal.portal.purgeAudit();
+      const a=portal.portal.agents.purgeAgents({dryRun:false});if(a.due.length)console.log('Closed '+a.due.length+' unused agent account(s).');}catch(e){console.error('Purge failed:',e.message);}};
     tick();setInterval(tick,HOUR).unref();
   }else{
-    console.error('Usage: node portal/server.mjs [create-staff|create-agent <email> <name> | purge [--dry-run]]');process.exit(1);
+    console.error('Usage: node portal/server.mjs [create-staff|create-agent|create-admin <email> <name> | create-lo <email> <team-slug> <name> | purge [--dry-run]]');process.exit(1);
   }
 }

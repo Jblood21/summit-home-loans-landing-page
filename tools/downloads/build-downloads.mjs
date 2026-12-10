@@ -32,13 +32,13 @@ const lines = (label, n = 2) => `<div class="lines">${label ? `<strong>${esc(lab
 
 const docs = [
   {
-    file: 'refinance-checklist.pdf', title: 'Is it worth refinancing?', source: CFPB,
+    file: 'refinance-checklist.pdf', title: 'Is it worth refinancing?', source: CFPB, compact: true,
     lede: 'Use this worksheet to compare what you have now with what you’d get next.',
     body: [
       h2('What do you want to change?'),
       inline(['Lower my payment', 'Pay off the loan sooner', 'Take cash out', 'Switch to a fixed rate']),
       h2('Write down your current loan'),
-      fields(['Remaining balance', 'Current interest rate', 'Principal and interest each month', 'Years left on the loan', 'Total payment, including any escrow', 'How long I expect to keep the home']),
+      fields(['Remaining balance', 'Current interest rate', 'Principal and interest each month', 'Years left on the loan', 'Total payment, including any escrow', 'How long I expect to keep the home'], 3),
       h2('Compare the new loan'),
       fields(['New loan balance', 'New interest rate and term', 'New monthly payment'], 3),
       fields(['Closing costs, even if financed', 'Cash due at closing']),
@@ -89,7 +89,7 @@ const docs = [
     ],
   },
   {
-    file: 'compare-loan-estimates-worksheet.pdf', title: 'Compare two Loan Estimates', source: CFPB,
+    file: 'compare-loan-estimates-worksheet.pdf', title: 'Compare two Loan Estimates', source: CFPB, compact: true,
     lede: 'Start with the same loan amount, term and rate type. Check the quote date and whether each rate is locked.',
     body: [
       `<table><thead><tr><th>What to compare</th><th>Estimate A</th><th>Estimate B</th></tr></thead><tbody>${[
@@ -116,18 +116,18 @@ const footer = (doc) => `<footer>
 </footer>`;
 
 const css = `
-@font-face{font-family:"P052";src:url("${fileUrl('dist/fonts/P052-Roman.otf')}")}
-@font-face{font-family:"Inter";src:url("${fileUrl('dist/fonts/inter-latin.woff2')}")}
+@font-face{font-family:"Oswald";font-weight:200 700;src:url("${fileUrl('dist/fonts/oswald.woff2')}")}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;src:url("${fileUrl('dist/fonts/source-sans-3.woff2')}")}
 @page{size:Letter;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font:10.5pt/1.4 Inter,Arial,sans-serif;color:#2c4257;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10.5pt/1.4 "Source Sans 3",Arial,sans-serif;color:#2c4257;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:8.5in;height:11in;overflow:hidden;padding:.45in .75in 0;display:flex;flex-direction:column}
 .brand{border-bottom:2px solid #286cb5;padding-bottom:9pt;margin-bottom:12pt}
 .brand img{height:46pt;display:block}
-h1{font:400 27pt/1.1 P052,Georgia,serif;color:#12304a;margin:0 0 6pt}
+h1{font:500 27pt/1.15 Oswald,"Arial Narrow",sans-serif;color:#12304a;margin:0 0 6pt}
 .lede{font-size:11.5pt;color:#4a5f72;margin:0 0 6pt}
-h2{font:400 17pt/1.2 P052,Georgia,serif;color:#12304a;margin:10pt 0 5pt}
+h2{font:500 15.5pt/1.25 Oswald,"Arial Narrow",sans-serif;color:#12304a;margin:10pt 0 5pt}
 p{margin:0 0 6pt}
 .indent{margin-left:18pt}
 .small{font-size:9pt}
@@ -152,6 +152,7 @@ th{background:#12304a;color:#fff;text-align:left;padding:7pt 10pt}
 td{padding:8pt 10pt;border-bottom:.6pt solid #d7e0e8}
 td+td{border-left:.6pt solid #d7e0e8;width:24%}
 tbody tr:nth-child(odd){background:#f6f3ee}
+.compact h2{margin:7pt 0 3pt}.compact .checks li{margin-bottom:4pt}.compact .note{margin:5pt 0;padding:7pt 12pt}.compact .field{padding-bottom:15pt;margin-bottom:5pt}.compact .lines{margin-top:6pt}
 footer{margin-top:auto;border-top:.8pt solid #c8d4de;padding:7pt 0 .35in;font-size:8.5pt;color:#2c4257}
 footer .row{display:flex;justify-content:space-between;gap:12pt;margin-bottom:2pt}
 footer .row strong{color:#12304a}
@@ -165,13 +166,25 @@ footer .links{justify-content:flex-start;gap:16pt;margin-top:3pt}
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'summit-downloads-'));
 for (const doc of docs) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(doc.title)} | Summit Home Loans</title><style>${css}</style></head>
-<body><div class="page"><header class="brand"><img src="${fileUrl('dist/images/summit-logo.svg')}" alt="Summit Home Loans"></header>
+<body><div class="page${doc.compact ? ' compact' : ''}"><header class="brand"><img src="${fileUrl('dist/images/summit-logo.svg')}" alt="Summit Home Loans"></header>
 <h1>${esc(doc.title)}</h1><p class="lede">${esc(doc.lede)}</p>
 ${doc.body.join('\n')}
-${footer(doc)}</div></body></html>`;
+${footer(doc)}</div><script>
+Promise.all([document.fonts.load('500 20px Oswald'), document.fonts.load('400 14px "Source Sans 3"')]).then((sets) => {
+  const page = document.querySelector('.page'), root = document.documentElement;
+  root.setAttribute('data-over', Math.ceil(document.querySelector('footer').getBoundingClientRect().bottom - page.getBoundingClientRect().bottom));
+  root.setAttribute('data-fonts', sets.every((s) => s.length > 0));
+});
+</script></body></html>`;
   const src = path.join(tmp, doc.file.replace('.pdf', '.html'));
   fs.writeFileSync(src, html);
   const target = path.join(out, doc.file);
+  // Each sheet is one page with hidden overflow, so extra content would cut off the footer (it did once). Measure first and stop.
+  const dom = execFileSync(browser, ['--headless=new', '--disable-gpu', `--user-data-dir=${path.join(tmp, 'profile')}`,
+    '--virtual-time-budget=5000', '--dump-dom', pathToFileURL(src).href], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const [, over, fonts] = dom.match(/data-over="(-?\d+)" data-fonts="(\w+)"/) || [];
+  if (fonts !== 'true') throw new Error(`${doc.file}: couldn't measure the page or load its fonts.`);
+  if (Number(over) > 0) throw new Error(`${doc.file} is ${over}px too tall for one page. Shorten it; the footer would be cut off.`);
   fs.rmSync(target, { force: true });
   execFileSync(browser, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--user-data-dir=${path.join(tmp, 'profile')}`,
     `--print-to-pdf=${target}`, pathToFileURL(src).href], { stdio: 'ignore' });

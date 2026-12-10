@@ -78,7 +78,10 @@ function crumbs(route, names) {
   let at = '/';
   for (const part of parts) {
     at += part + '/';
-    list.push({ name: names.get(at) ?? part.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), item: ORIGIN + at });
+    // Only addresses that have a page. Team profiles sit under the team page, which has its own address.
+    if (at === '/team_member/') { list.push({ name: names.get('/about-us/team/'), item: ORIGIN + '/about-us/team/' }); continue; }
+    if (!names.has(at)) continue;
+    list.push({ name: names.get(at), item: ORIGIN + at });
   }
   return { '@type': 'BreadcrumbList', '@id': ORIGIN + route + '#breadcrumb', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) };
 }

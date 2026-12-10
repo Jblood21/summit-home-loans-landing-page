@@ -17,7 +17,7 @@ NMLS #1882507
 
 ### Ask a question
 
-Email McKenzie with your mortgage question.
+Send your question straight to McKenzie.
 - [Email McKenzie](mailto:kenzie@summithomeloans.com?subject=Mortgage%20question%20for%20McKenzie%20Fredrickson)
 
 ### Meet with McKenzie

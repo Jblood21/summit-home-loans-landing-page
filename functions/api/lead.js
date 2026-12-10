@@ -9,6 +9,6 @@ export async function onRequestPost({request, env}) {
 
 export async function onRequest() {
   return new Response(JSON.stringify({ok: false, code: 'method'}), {
-    status: 405, headers: {allow: 'POST', 'content-type': 'application/json; charset=utf-8'},
+    status: 405, headers: {allow: 'POST', 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow'},
   });
 }

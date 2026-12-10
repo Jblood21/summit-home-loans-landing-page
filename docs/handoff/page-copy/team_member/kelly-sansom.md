@@ -17,7 +17,7 @@ NMLS #2510508
 
 ### Ask a question
 
-Email the Summit team with your question for Kelly.
+Email your question for Kelly to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Kelly%20Sansom)
 
 ### Meet with Kelly

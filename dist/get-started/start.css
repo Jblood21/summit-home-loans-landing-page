@@ -1,0 +1,7 @@
+/* The question card holds the contact form, so it takes the wide column and the two short cards stack beside it. */
+@media(min-width:701px){
+ .summit-start-page .summit-start-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto 1fr;align-items:start}
+ .summit-start-page #question{grid-column:2;grid-row:1/span 2}
+ .summit-start-page :is(#apply,#advisor){grid-column:1}
+}
+.summit-start-page #question .lead-form{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid #c8d6e0}

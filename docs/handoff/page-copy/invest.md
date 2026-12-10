@@ -8,8 +8,8 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Does the rental still work after you count the costs?
 
-Whether it’s your first rental or your next one, run the property numbers before you talk loan terms. Check what’s left after mortgage payments and operating costs, then ask what rent a lender can use to qualify you.
-- Run through the numbers
+Before you look at loan terms, check what’s left each month after the mortgage and operating costs.
+- Run my numbers
 - [Call Summit](tel:+18018558535)
 
 ### A rental at $2,300 a month
@@ -26,14 +26,14 @@ An example, not a projection. One vacant month can erase several months of surpl
 
 ### Check the deal before you make an offer
 
-Put the seller’s rent and expense figures next to what you can verify. Then run the numbers again with a vacancy or a repair.
+Put the seller’s rent and expense figures next to what you can verify. Then check it again with a vacancy or a repair.
 - Monthly rent ($)
 - Payment, tax and insurance ($)
 - Vacancy, upkeep and other costs ($)
 Estimated cash flow before income taxes and major repairs. Change any of the example amounts.
 - Separate rent from cash flowSubtract financing, taxes, insurance, utilities you pay, HOA dues, management, vacancy and upkeep. Keep a separate reserve for larger repairs such as a roof or HVAC replacement.
 - Ask what rent counts for financingYour projected rent and the rent a lender can use are different numbers. Depending on the loan and the property, the lender may need a lease, an appraisal rent schedule or tax returns.
-- Discuss how you plan to use the propertyTell your lender whether you’ll occupy one unit or rent out the whole property, and whether it’s a long-term rental or a short-term rental. That helps them identify what financing to compare.
+- Tell us how you’ll use the propertyLet us know whether you’ll live in one unit or rent out the whole property, and whether it’s a long-term or short-term rental. That tells us which financing to compare. Living upstairs and renting the basement? See [how lenders count basement apartment rent](/learn/basement-apartment-income-to-qualify/).
 See how Fannie Mae documents rental income
 
 ### What to have handy
@@ -53,6 +53,6 @@ For an apartment building, mixed-use property or other commercial deal, ask Summ
 
 ### Bring us a property to look at
 
-For a one- to four-unit rental, start with the price, expected rent and how you plan to use the property. We’ll talk through what we need to check before you rely on the numbers.
+Call with the price and expected rent on a one- to four-unit rental. We’ll tell you what we’d need to verify before you count on that rent.
 - [Talk through a rental deal](tel:+18018558535)
 - [801-855-8535](tel:+18018558535)

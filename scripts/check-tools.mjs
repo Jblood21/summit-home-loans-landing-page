@@ -15,15 +15,15 @@ assert.equal(overlap(1800,3200,37),null);
 const fields=new Map(), outputs=new Map(), handlers={};
 global.document={querySelector:()=>({addEventListener:(key,fn)=>handlers[key]=fn,elements:{namedItem:key=>fields.get(key)},querySelector:key=>outputs.get(key.split('"')[1])})};
 for(const [key,a,b] of [['payment',2500,2580],['fees',800,300],['cash',51000,51000]]){
- fields.set(key+'-a',{valueAsNumber:a,validity:{valid:true}});
- fields.set(key+'-b',{valueAsNumber:b,validity:{valid:true}});
+ fields.set(key+'-a',{value:String(a)});
+ fields.set(key+'-b',{value:String(b)});
  outputs.set(key,{textContent:''});
 }
 await import('../dist/quote.mjs');
 assert.equal(outputs.get('payment').textContent,'Quote A is $80 lower');
 assert.equal(outputs.get('fees').textContent,'Quote B is $500 lower');
 assert.equal(outputs.get('cash').textContent,'Same amount');
-fields.get('cash-a').valueAsNumber=NaN;
+fields.get('cash-a').value='';
 handlers.input();
 assert.equal(outputs.get('cash').textContent,'Enter both amounts');
 console.log('Payment, two-home overlap and quote comparison checks passed.');

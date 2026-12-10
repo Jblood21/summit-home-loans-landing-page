@@ -52,10 +52,11 @@ if (form) {
       buyFirst: { overlap: v.saleMonths ? `${money(P.buyFirst.overlapMonthly)} for ${months(v.saleMonths)}` : 'No overlap planned', borrowed: money(P.buyFirst.borrowed) },
       keepRent: { overlap: `${money(P.keepRent.overlapMonthly)} in year one`, borrowed: money(P.keepRent.borrowed) }
     };
+    const gap = r.saleShortfall, gapNote = `Includes ${money(gap)} your sale wouldn’t cover for your loan payoff and selling costs.`;
     const notes = {
-      sellFirst: P.sellFirst.leftFromSale > 0 ? `About ${money(P.sellFirst.leftFromSale)} of your sale money left after closing.` : 'Your sale money doesn’t cover the whole closing; savings make up the rest.',
-      contingent: v.contingentExtra > 0 ? `Includes ${money(v.contingentExtra)} extra offered to the seller.` : 'Assumes the seller accepts your sale contingency at this price.',
-      buyFirst: P.buyFirst.leftFromSale < 0 ? `Your sale may not cover what you borrowed. You’d be ${money(-P.buyFirst.leftFromSale)} short.` : `About ${money(P.buyFirst.leftFromSale)} from your sale once anything borrowed is repaid.`,
+      sellFirst: gap > 0 ? gapNote : P.sellFirst.leftFromSale > 0 ? `About ${money(P.sellFirst.leftFromSale)} of your sale money left after closing.` : 'Your sale money doesn’t cover the whole closing; savings make up the rest.',
+      contingent: (gap > 0 ? gapNote + ' ' : '') + (v.contingentExtra > 0 ? `Includes ${money(v.contingentExtra)} extra offered to the seller.` : 'Assumes the seller accepts your sale contingency at this price.'),
+      buyFirst: P.buyFirst.leftFromSale < 0 ? `Your sale wouldn’t cover your loan payoff${P.buyFirst.borrowed > 0 ? ', selling costs and what you borrowed' : ' and selling costs'}. You’d need ${money(-P.buyFirst.leftFromSale)} more when it closes.` : `About ${money(P.buyFirst.leftFromSale)} from your sale once anything borrowed is repaid.`,
       keepRent: `Rental cash flow in year one: ${signed(P.keepRent.rentalMonthly.cashFlow)} a month.`
     };
     for (const [name, p] of Object.entries(P)) {
@@ -87,7 +88,7 @@ if (form) {
     const tips = [
       `${lowest[0]} spends the least over ${months(H)} in this estimate, before you count convenience, stress or the chance of losing the home you want.`,
       v.saleMonths && extraBuyFirst > 0 ? `Buying first costs about ${money(extraBuyFirst)} more than a contingent offer over ${months(H)}, mostly from carrying both homes. Change “Months until your sale closes” to see what a slower sale does.` : 'With no months until the sale closes, buying first and a contingent offer look close. Try a slower sale before relying on it.',
-      `Selling first lets you use your sale money at closing without carrying two payments, but you move twice and pay ${money(P.sellFirst.overlapMonthly)} a month for temporary housing and storage.`,
+      `Selling first ${gap > 0 ? 'avoids' : 'lets you use your sale money at closing without'} carrying two payments, but you move twice and pay ${money(P.sellFirst.overlapMonthly)} a month for temporary housing and storage.`,
       'A contingent offer avoids two payments, but sellers can turn it down or ask for more, and you’ll have deadlines to meet.',
       P.keepRent.rentalMonthly.cashFlow < 0 ? `Keeping the home as a rental costs you about ${money(-P.keepRent.rentalMonthly.cashFlow)} a month in year one, after the house payment and costs. You keep the equity, but you also keep the risk.` : `Keeping the home as a rental brings in about ${money(P.keepRent.rentalMonthly.cashFlow)} a month in year one after costs. Repairs and empty months can turn that negative quickly.`,
       'Expect a lender to count both house payments when you buy first or keep the home, unless the rules for your loan let rent offset the old one. Summit will confirm what applies to you.'
@@ -105,9 +106,33 @@ if (form) {
 
   let timer;
   const schedule = () => { clearTimeout(timer); timer = setTimeout(render, 250); };
-  form.addEventListener('input', schedule);
+  const goError = $('move-go-error');
+  const clearGoError = () => {
+    goError.hidden = true;
+    const marked = form.querySelector('[aria-invalid]');
+    if (marked) { marked.removeAttribute('aria-invalid'); marked.removeAttribute('aria-describedby'); }
+  };
+  form.addEventListener('input', () => { clearGoError(); schedule(); });
   form.addEventListener('change', schedule);
-  form.addEventListener('submit', e => { e.preventDefault(); render(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    clearTimeout(timer);
+    render();
+    clearGoError();
+    if (output.hidden) {
+      const el = field(compare(read()).errors[0]);
+      el.closest('label').after(goError);
+      goError.textContent = status.textContent;
+      goError.hidden = false;
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', 'move-go-error');
+      el.focus();
+      return;
+    }
+    const title = $('move-results-title');
+    title.setAttribute('tabindex', '-1');
+    title.focus();
+  });
 
   // Browser-only save, same pattern as the Home Plan.
   const save = $('move-save'), resume = $('move-resume'), remove = $('move-delete'), say = t => { $('move-store-status').textContent = t; };
@@ -132,6 +157,7 @@ if (form) {
     for (const key of Object.keys(FIELDS)) field(key).value = snap.fields[key];
     for (const key of Object.keys(CHOICES)) { const r = form.querySelector(`input[name="${key}"][value="${snap.fields[key]}"]`); if (r) r.checked = true; }
     $('move-example').hidden = true;
+    clearGoError();
     render();
     say('Saved numbers restored.');
   });

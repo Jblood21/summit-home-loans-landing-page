@@ -23,7 +23,7 @@ Watch more mortgage videos
 
 ### Run the numbers
 
-- What can I afford each month?Start with take-home pay and what you spend, then estimate the costs of owning a home.Open the affordability calculator
+- What can I afford each month?Start with take-home pay and what you spend, then estimate the costs of owning a home.Set my budget
 
 #### What can I afford each month?
 
@@ -31,7 +31,7 @@ Watch more mortgage videos
 
 #### How much cash will I need at closing?
 
-- What if I’m buying before I sell?Compare selling first, making a contingent offer, and carrying both homes.Compare move-up options
+- What if I’m buying before I sell?Compare selling first, making a contingent offer, and carrying both homes.Compare ways to move
 
 #### What if I’m buying before I sell?
 
@@ -42,15 +42,15 @@ Watch more mortgage videos
 
 ### Checklists and worksheets
 
-- First-home checklistWhat to do before you tour, before you make an offer, and between an accepted offer and closing.Download checklist (PDF)
+- First-home checklistWhat to do before you tour, before you make an offer, and between an accepted offer and closing.Download first-home checklist (PDF)
 
 #### First-home checklist
 
-- Move-up planning worksheetPut your two closing dates, expected cash from selling, and potential overlap in one place.Download worksheet (PDF)
+- Move-up planning worksheetPut your two closing dates, expected cash from selling, and potential overlap in one place.Download move-up worksheet (PDF)
 
 #### Move-up planning worksheet
 
-- Compare Loan Estimates worksheetPut two estimates side by side and see what changes in the rate, payment, points, and cash to close.Download comparison (PDF)
+- Compare Loan Estimates worksheetPut two estimates side by side and see what changes in the rate, payment, points, and cash to close.Download comparison worksheet (PDF)
 
 #### Compare Loan Estimates worksheet
 
@@ -78,4 +78,4 @@ Watch more mortgage videos
 #### Common mortgage questions
 
 
-Under each PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent, optional newsletter box). The PDF link itself needs no email. Copy and consent wording live in dist/lead-capture.mjs and dist/lead-consent.mjs.
+Under each PDF link: "Email it to me instead" (optional form from /lead-capture.mjs: first name, email, required email consent). The PDF link itself needs no email. Copy and consent wording live in dist/lead-capture.mjs and dist/lead-consent.mjs.

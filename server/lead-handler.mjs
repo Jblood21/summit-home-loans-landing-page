@@ -12,10 +12,14 @@
 //   POST /contacts/{contactId}/tags       contacts/add-tags.md            (scope contacts.write)
 //   POST /opportunities/                  opportunities/create-opportunity.md (scope opportunities.write)
 //   POST /contacts/{contactId}/notes      contacts/create-note.md         (scope contacts.write)
-// All four document the header "Version: v3" and "Authorization: Bearer <Private Integration Token>".
+// Checked Dec 9 2026, for text consent on contacts that already exist:
+//   GET /contacts/{contactId}             contacts/get-contact.md         (scope contacts.readonly)
+//   PUT /contacts/{contactId}             contacts/update-contact.md      (scope contacts.write)
+//   DELETE /contacts/{contactId}/tags     contacts/remove-tags.md         (scope contacts.write)
+// All document the header "Version: v3" and "Authorization: Bearer <Private Integration Token>".
 // Turnstile: developers.cloudflare.com/turnstile/get-started/server-side-validation/ (checked Dec 7 2026).
 
-import {FORMS, FIELDS, DOWNLOADS} from '../dist/lead-forms.mjs';
+import {FORMS, FIELDS, DOWNLOADS, EVENTS, TRAININGS} from '../dist/lead-forms.mjs';
 import {CONSENTS, consentText} from '../dist/lead-consent.mjs';
 
 const HL_BASE = 'https://services.leadconnectorhq.com';
@@ -24,6 +28,10 @@ const MAX_BODY = 16 * 1024;
 const MIN_ELAPSED_MS = 3000;
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
+const TEXT_CONSENT_TIMEOUT_MS = 5000;
+// First-touch keys the browser may send (dist/lead-capture.mjs). Each click key maps to custom field sh_<key>.
+const CLICK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'msclkid'];
+export const ATTRIBUTION_KEYS = ['landingPage', 'referrer', ...CLICK_KEYS];
 
 // ---------- rate limiting ----------
 // Default store is per-instance memory: a soft limit only. Add a host-level rule
@@ -76,12 +84,14 @@ function checkField(name, value) {
       return typeof value === 'string' && /^\d{5}$/.test(value.trim()) ? {value: value.trim()} : {error: 'invalid'};
     case 'money': {
       const n = Number(value);
-      return Number.isFinite(n) && n > 0 && n <= 100000000 ? {value: Math.round(n)} : {error: 'invalid'};
+      return Number.isFinite(n) && (n > 0 || (f.allowZero && n === 0)) && n <= 100000000 ? {value: Math.round(n)} : {error: 'invalid'};
     }
     case 'month':
       return typeof value === 'string' && /^20\d\d-(0[1-9]|1[0-2])$/.test(value) ? {value} : {error: 'invalid'};
     case 'enum':
       return typeof value === 'string' && f.options.includes(value) ? {value} : {error: 'invalid'};
+    case 'catalog':
+      return typeof value === 'string' && Object.hasOwn(f.catalog, value) ? {value} : {error: 'invalid'};
     case 'list': {
       if (!Array.isArray(value) || value.length > f.max) return {error: 'invalid'};
       if (!value.every(v => typeof v === 'string' && f.options.includes(v))) return {error: 'invalid'};
@@ -93,8 +103,17 @@ function checkField(name, value) {
   }
 }
 
+// Each text box is its own consent, with its own tag and fields (47 CFR 64.1200(a)(1)(iii)). A workflow may text
+// only people with the tag for that kind of text. sms_marketing is on no form, so it has no entry.
+const TEXT_CONSENTS = {
+  sms_question: {tag: 'consent-sms', field: 'sh_consent_sms'},
+  sms_loan_updates: {tag: 'consent-sms-loan', field: 'sh_consent_sms_loan'},
+  sms_event_reminder: {tag: 'consent-sms-event-reminders', field: 'sh_consent_sms_event'},
+};
+const textConsents = consents => consents.filter(k => Object.hasOwn(TEXT_CONSENTS, k));
+
 // Returns {ok:true, lead} or {ok:false, status, code, fields?}
-export function validateLead(body) {
+export function validateLead(body, {now = Date.now()} = {}) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return {ok: false, status: 400, code: 'bad_request'};
   const form = FORMS[body.formId];
   if (!form) return {ok: false, status: 400, code: 'unknown_form'};
@@ -121,15 +140,21 @@ export function validateLead(body) {
   }
   for (const key of form.consents.required) if (!consents.includes(key)) errors['consent:' + key] ||= 'required';
   if (consents.some(k => k.startsWith('sms_')) && !values.phone) errors.phone = 'required_for_sms';
+  // Realtor events: no registrations for sample events or events that have ended. Sample trainings take no downloads.
+  const event = values.eventSlug && EVENTS[values.eventSlug];
+  if (event?.sample) errors.eventSlug = 'sample_event';
+  else if (event && Date.parse(event.end) <= now) errors.eventSlug = 'event_closed';
+  if (values.trainingSlug && TRAININGS[values.trainingSlug]?.sample) errors.trainingSlug = 'sample_training';
   if (Object.keys(errors).length) return {ok: false, status: 422, code: 'invalid', fields: errors};
 
   const page = typeof body.page === 'string' && /^\/[\w\-./]*$/.test(body.page) && body.page.length <= 200 ? body.page : '/';
   const attribution = {};
   const a = body.attribution && typeof body.attribution === 'object' ? body.attribution : {};
-  for (const k of ['landingPage', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid']) {
+  for (const k of ATTRIBUTION_KEYS) {
     if (typeof a[k] === 'string' && a[k].length <= 300) {
       const v = clean(a[k]);
-      if (v) attribution[k] = v;
+      // Never store something that looks like an email address in attribution fields.
+      if (v && !v.includes('@')) attribution[k] = v;
     }
   }
   return {ok: true, lead: {formId: body.formId, form, values, consents, page, attribution}};
@@ -140,6 +165,11 @@ function textVars(lead) {
   const asset = DOWNLOADS[lead.values.asset];
   return asset ? {item: asset.item} : {};
 }
+
+const toCustomFields = (custom, fieldIds) => Object.entries(custom).map(([key, value]) => {
+  const fieldValue = Array.isArray(value) ? value : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value);
+  return fieldIds[key] ? {id: fieldIds[key], fieldValue} : {key, fieldValue};
+});
 
 export function buildContact(lead, {locationId, consentAt, ip, fieldIds = {}}) {
   const {form, values, consents, page, attribution} = lead;
@@ -156,10 +186,20 @@ export function buildContact(lead, {locationId, consentAt, ip, fieldIds = {}}) {
   custom.sh_contact_role = form.role;
   const asset = DOWNLOADS[values.asset];
   if (asset && asset.purpose && !custom.sh_loan_purpose) custom.sh_loan_purpose = asset.purpose;
+  // Event and training details come from the catalog, never from the browser.
+  const event = EVENTS[values.eventSlug];
+  if (event) {
+    custom.sh_event_title = event.title;
+    custom.sh_event_start = event.start; // ISO time, UTC
+    custom.sh_event_date = event.date; // YYYY-MM-DD, Mountain
+    custom.sh_event_when = event.when; // as shown on the page
+  }
+  const training = TRAININGS[values.trainingSlug];
+  if (training) custom.sh_training_title = training.title;
   // First-touch attribution
   if (attribution.landingPage) custom.sh_landing_page = attribution.landingPage;
   if (attribution.referrer) custom.sh_referrer = attribution.referrer;
-  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'])
+  for (const k of CLICK_KEYS)
     if (attribution[k]) custom['sh_' + k] = attribution[k];
   // Consent record (server time, page, ip, version)
   const versions = consents.map(k => CONSENTS[k].version);
@@ -172,18 +212,13 @@ export function buildContact(lead, {locationId, consentAt, ip, fieldIds = {}}) {
     custom.sh_consent_email = true;
     custom.sh_consent_email_at = consentAt;
   }
-  const sms = consents.find(k => k.startsWith('sms_'));
-  if (sms) {
-    custom.sh_consent_sms = true;
-    custom.sh_consent_sms_at = consentAt;
-  } else if (values.phone) {
-    // Phone given without SMS consent: block texts for this contact.
-    contact.dndSettings = {sms: {status: 'active'}};
+  for (const k of textConsents(consents)) {
+    custom[TEXT_CONSENTS[k].field] = true;
+    custom[TEXT_CONSENTS[k].field + '_at'] = consentAt;
   }
-  contact.customFields = Object.entries(custom).map(([key, value]) => {
-    const fieldValue = Array.isArray(value) ? value : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value);
-    return fieldIds[key] ? {id: fieldIds[key], fieldValue} : {key, fieldValue};
-  });
+  // No dndSettings here: HighLevel refuses the whole upsert (401) when the person once texted STOP
+  // (status "permanent"). syncTextConsent() handles text blocking after the lead is saved.
+  contact.customFields = toCustomFields(custom, fieldIds);
   return contact;
 }
 
@@ -197,7 +232,11 @@ export function buildTags(lead) {
   if (purpose === 'refinance' || purpose === 'cash-out') tags.add('refinance');
   if (values.firstTime === 'yes') tags.add('first-time-buyer');
   if (consents.includes('newsletter')) tags.add('sh_newsletter');
-  if (consents.some(k => k.startsWith('sms_'))) { tags.add('consent-sms'); tags.delete('consent-email-only'); }
+  for (const k of textConsents(consents)) tags.add(TEXT_CONSENTS[k].tag);
+  // Starts the new-request alert (W6), which removes it, so a repeat request alerts someone too.
+  if (lead.form.opportunity) tags.add('sh_new_request');
+  if (EVENTS[values.eventSlug]) tags.add('event:' + values.eventSlug);
+  if (TRAININGS[values.trainingSlug]) tags.add('training:' + values.trainingSlug);
   return [...tags];
 }
 
@@ -207,9 +246,10 @@ export function buildNote(lead, {consentAt, requestId}) {
   for (const [name, v] of Object.entries(values)) {
     const f = FIELDS[name];
     if (['firstName', 'lastName', 'email', 'phone'].includes(name)) continue;
-    const shown = name === 'asset' ? DOWNLOADS[v].title : f.map ? f.map(v) : v;
+    const shown = name === 'asset' ? DOWNLOADS[v].title : f.type === 'catalog' ? `${f.catalog[v].title} (${v})` : f.map ? f.map(v) : v;
     lines.push(`${f.label}: ${Array.isArray(shown) ? shown.join(', ') : shown}`);
   }
+  if (EVENTS[values.eventSlug]) lines.push(`Event time: ${EVENTS[values.eventSlug].when}`);
   if (form === FORMS.email_comparison) lines.push('', 'The comparison was a hypothetical sample. No live pricing was quoted.');
   lines.push('', 'Consent shown and accepted:');
   for (const k of consents) lines.push(`- [${CONSENTS[k].version}] "${consentText(k, textVars(lead))}"`);
@@ -222,7 +262,7 @@ export function buildNote(lead, {consentAt, requestId}) {
 
 // ---------- HTTP ----------
 const json = (status, data, extra = {}) =>
-  new Response(JSON.stringify(data), {status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra}});
+  new Response(JSON.stringify(data), {status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', ...extra}});
 
 function hlHeaders(env) {
   return {
@@ -233,11 +273,51 @@ function hlHeaders(env) {
   };
 }
 
-async function hl(fetchImpl, env, path, body) {
-  const res = await fetchImpl(HL_BASE + path, {method: 'POST', headers: hlHeaders(env), body: JSON.stringify(body)});
+async function hl(fetchImpl, env, path, body, {method = 'POST', signal} = {}) {
+  const init = {method, headers: hlHeaders(env)};
+  if (body) init.body = JSON.stringify(body);
+  if (signal) init.signal = signal;
+  const res = await fetchImpl(HL_BASE + path, init);
   let data = null;
   try { data = await res.json(); } catch { data = null; }
   return {status: res.status, ok: res.ok, data};
+}
+
+// Text blocking for a contact who gave a phone number. Runs after the lead is saved and never fails it.
+// - "permanent" (HighLevel's mark for someone who texted STOP): change nothing. The API refuses it anyway.
+// - A box ticked now while texts are blocked: only the ticked consents come back. The others are set to "No" and
+//   their tags removed first, because STOP ended them (47 CFR 64.1200(a)(10)). Texts are unblocked last, so a
+//   failed step leaves them blocked.
+// - No box ticked, no earlier text consent, texts not blocked: block them.
+async function syncTextConsent(fetchImpl, env, lead, {contactId, isNew, fieldIds}) {
+  const path = `/contacts/${encodeURIComponent(contactId)}`;
+  const call = async (step, p, body, method) => {
+    const res = await hl(fetchImpl, env, p, body, {method, signal: AbortSignal.timeout(TEXT_CONSENT_TIMEOUT_MS)});
+    if (!res.ok) throw Object.assign(new Error(step), {step, status: res.status});
+    return res.data;
+  };
+  let contact = {};
+  if (!isNew) {
+    contact = (await call('read', path, null, 'GET'))?.contact;
+    if (!contact) throw Object.assign(new Error('read'), {step: 'read'});
+  }
+  const status = contact.dndSettings?.sms?.status || 'inactive';
+  if (status === 'permanent') return 'opted_out';
+  const blocked = status === 'active' || contact.dnd === true;
+  const ticked = textConsents(lead.consents);
+  if (ticked.length) {
+    if (!blocked) return 'unchanged';
+    const ended = Object.keys(TEXT_CONSENTS).filter(k => !ticked.includes(k)).map(k => TEXT_CONSENTS[k]);
+    await call('end_tags', path + '/tags', {tags: ended.map(c => c.tag)}, 'DELETE');
+    const update = {customFields: toCustomFields(Object.fromEntries(ended.map(c => [c.field, false])), fieldIds)};
+    if (status === 'active') update.dndSettings = {sms: {status: 'inactive'}};
+    await call('unblock', path, update, 'PUT');
+    return 'unblocked';
+  }
+  const tags = (contact.tags || []).map(t => String(t).toLowerCase());
+  if (blocked || Object.values(TEXT_CONSENTS).some(c => tags.includes(c.tag))) return 'unchanged';
+  await call('block', path, {dndSettings: {sms: {status: 'active'}}}, 'PUT');
+  return 'blocked';
 }
 
 async function verifyTurnstile(fetchImpl, env, token, ip) {
@@ -303,14 +383,15 @@ export async function handleLead(request, env = {}, opts = {}) {
     if (!passed) { say('lead_turnstile_failed'); return json(403, {ok: false, code: 'verification'}); }
   }
 
-  const v = validateLead(body);
+  const v = validateLead(body, {now: now()});
   if (!v.ok) { say('lead_invalid', {formId: FORMS[body.formId] ? body.formId : 'unknown', fields: v.fields ? Object.keys(v.fields) : []}); return json(v.status, {ok: false, code: v.code, fields: v.fields}); }
   const lead = v.lead;
   const consentAt = new Date(now()).toISOString();
+  const fieldIds = parseFieldIds(env);
 
   try {
     // 1. Upsert contact. No tags here: on update, upsert replaces every existing tag.
-    const contactBody = buildContact(lead, {locationId: env.HIGHLEVEL_LOCATION_ID, consentAt, ip, fieldIds: parseFieldIds(env)});
+    const contactBody = buildContact(lead, {locationId: env.HIGHLEVEL_LOCATION_ID, consentAt, ip, fieldIds});
     const up = await hl(fetchImpl, env, '/contacts/upsert', contactBody);
     const contactId = up.data?.contact?.id;
     if (!up.ok || !contactId) { say('hl_upsert_failed', {formId: lead.formId, status: up.status}); return json(502, {ok: false, code: 'upstream'}); }
@@ -339,6 +420,16 @@ export async function handleLead(request, env = {}, opts = {}) {
     // 4. Note with the details and the exact consent text.
     const note = await hl(fetchImpl, env, `/contacts/${encodeURIComponent(contactId)}/notes`, {body: buildNote(lead, {consentAt, requestId})});
     say(note.ok ? 'hl_note_ok' : 'hl_note_failed', {formId: lead.formId, status: note.status});
+
+    // 5. Text blocking. The lead is already saved, so a failure here is only logged.
+    if (lead.values.phone) {
+      try {
+        const result = await syncTextConsent(fetchImpl, env, lead, {contactId, isNew: up.data?.new === true, fieldIds});
+        say('hl_text_consent_ok', {formId: lead.formId, result});
+      } catch (e) {
+        say('hl_text_consent_failed', {formId: lead.formId, step: e?.step || 'network', status: e?.status});
+      }
+    }
 
     return json(200, {ok: true});
   } catch (e) {

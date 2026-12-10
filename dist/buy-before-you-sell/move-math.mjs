@@ -62,6 +62,8 @@ export function compare(v) {
   const sellingCosts = v.value * v.sellPct / 100;
   const proceeds = v.value - sellingCosts - balanceAtSale;
   const usable = Math.max(0, proceeds);
+  // A sale that doesn't cover the payoff and selling costs needs this much cash before it can close.
+  const saleShortfall = Math.max(0, -proceeds);
   const borrowed = v.downSource === 'borrow' ? down : 0;
   const borrowInterest = borrowed * v.borrowRate / 1200;
   const borrowFees = v.downSource === 'borrow' ? v.borrowFees : 0;
@@ -74,7 +76,7 @@ export function compare(v) {
   const sellFirst = {
     cashToClose: sfToClose, fromSale: sfFromSale, fromSavings: sfFromSavings,
     oneTime: 2 * v.moveCost,
-    upFront: sfFromSavings + 2 * v.moveCost,
+    upFront: sfFromSavings + saleShortfall + 2 * v.moveCost,
     overlapMonthly: v.tempRent + v.storage, overlapMonths: v.tempMonths,
     leftFromSale: usable - sfFromSale,
     total: currentMonthly * S + sellingCosts + 2 * v.moveCost + (v.tempRent + v.storage) * t + closing + newMonthly * Math.max(0, H - S - v.tempMonths)
@@ -87,13 +89,14 @@ export function compare(v) {
   const contingent = {
     cashToClose: ctToClose, fromSale: ctFromSale, fromSavings: ctFromSavings,
     oneTime: v.moveCost,
-    upFront: ctFromSavings + v.moveCost,
+    upFront: ctFromSavings + saleShortfall + v.moveCost,
     overlapMonthly: 0, overlapMonths: 0,
     leftFromSale: usable - ctFromSale,
     total: currentMonthly * S + sellingCosts + v.moveCost + closing + v.contingentExtra + newMonthly * (H - S)
   };
 
-  // Buy first: close on the new home now, carry both until the sale closes.
+  // Buy first: close on the new home now, carry both until the sale closes. A sale shortfall comes due
+  // at that later closing, so it shows as a negative leftFromSale, not in upFront.
   const bfFromSavings = down + closing - borrowed;
   const bfOverlap = currentMonthly + newMonthly + v.utilities + v.upkeep + borrowInterest;
   const buyFirst = {
@@ -131,7 +134,7 @@ export function compare(v) {
     addedToDebts: Math.max(0, currentMonthly - counted) };
 
   for (const p of [sellFirst, contingent, buyFirst, keepRent]) p.shortBy = Math.max(0, p.upFront - v.cash);
-  return { errors: [], down, closing, newLoan, newPI, newMonthly, currentMonthly, balanceAtSale, sellingCosts, proceeds,
+  return { errors: [], down, closing, newLoan, newPI, newMonthly, currentMonthly, balanceAtSale, sellingCosts, proceeds, saleShortfall,
     borrowInterest, paths: { sellFirst, contingent, buyFirst, keepRent }, lenderExample };
 }
 

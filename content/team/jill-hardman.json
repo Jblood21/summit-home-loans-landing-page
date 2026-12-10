@@ -1,0 +1,28 @@
+{
+  "slug": "jill-hardman",
+  "name": "Jill Hardman",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "1998082",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team/jill-hardman.webp",
+  "photoAlt": "",
+  "initials": "JH",
+  "phone": "",
+  "email": "jill@summithomeloans.com",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Jill",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

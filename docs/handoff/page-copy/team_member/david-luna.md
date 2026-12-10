@@ -17,7 +17,7 @@ NMLS #187667
 
 ### Ask a question
 
-Email the Summit team with your question for David Luna.
+Email your question for David Luna to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20David%20Luna)
 
 ### Meet with David Luna

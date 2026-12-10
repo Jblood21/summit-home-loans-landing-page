@@ -1,6 +1,7 @@
 // Security and crawler policy for the production build. One source for _headers, robots.txt, ai.txt,
 // security.txt and the host-level bot rules in docs/security/host/. tools/build-production.mjs calls this;
-// tools/tests/security.test.mjs checks the output. Nothing here turns on a vendor or a third-party script.
+// tools/tests/security.test.mjs checks the output. Nothing here turns on a vendor or a third-party script
+// (the analytics origins below are used only when an ID is set in dist/analytics-config.mjs).
 //
 // Write the host config files:  node tools/security/site-policy.mjs --write-host-config
 import fs from 'node:fs';
@@ -109,22 +110,99 @@ export function securityTxt({now = new Date(), days = 180} = {}) {
 
 // ---- HTTP headers -----------------------------------------------------------------------------------------
 export const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
-export const FRAME_HOSTS = ['https://www.youtube-nocookie.com'];
+export const FRAME_HOSTS = ['https://www.youtube-nocookie.com', 'https://reputationhub.site']; // reputationhub.site: Google reviews carousel (dist/reviews-widget.config.mjs)
+
+// Analytics and ad tags (dist/analytics-config.mjs, dist/consent.mjs). These origins go into the CSP only when
+// tools/build-production.mjs finds the matching ID set; the preview in dist/ never allows them. Lists follow
+// Google's "Use Google Tag with a Content Security Policy" guide and Meta's pixel docs; check the browser
+// console for blocked requests after switch-on (docs/analytics-setup.md).
+export const ANALYTICS_SOURCES = {
+  ga4: {
+    'script-src': ['https://www.googletagmanager.com'],
+    'connect-src': ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com'],
+    'img-src': ['https://*.google-analytics.com', 'https://www.googletagmanager.com'],
+  },
+  ads: {
+    'script-src': ['https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com'],
+    // ad.doubleclick.net: the Ads tag's /ccm/collect hit (seen blocked in a QA browser run 2026-12-09).
+    'connect-src': ['https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://ad.doubleclick.net', 'https://www.google.com', 'https://google.com', 'https://pagead2.googlesyndication.com'],
+    'img-src': ['https://www.googletagmanager.com', 'https://googleads.g.doubleclick.net', 'https://ad.doubleclick.net', 'https://www.google.com'],
+    'frame-src': ['https://www.googletagmanager.com', 'https://td.doubleclick.net'],
+  },
+  meta: {
+    'script-src': ['https://connect.facebook.net'],
+    'connect-src': ['https://connect.facebook.net', 'https://www.facebook.com'],
+    'img-src': ['https://www.facebook.com'],
+  },
+  // Google Tag Manager container (GTM_ID). Tags inside it add the ga4/ads/meta/clarity/linkedin/uet sets.
+  // The container blocks Custom HTML and Custom JavaScript, so no 'unsafe-inline' or 'unsafe-eval' is needed.
+  gtm: {
+    'script-src': ['https://www.googletagmanager.com'],
+    'connect-src': ['https://www.googletagmanager.com'],
+    'img-src': ['https://www.googletagmanager.com'],
+  },
+  // Microsoft Clarity (CLARITY_ID, through GTM). Check the console for blocked requests at switch-on.
+  clarity: {
+    'script-src': ['https://www.clarity.ms', 'https://*.clarity.ms'],
+    'connect-src': ['https://*.clarity.ms', 'https://c.bing.com'],
+    'img-src': ['https://*.clarity.ms', 'https://c.bing.com'],
+  },
+  // LinkedIn Insight Tag (LINKEDIN_PARTNER_ID, through GTM, Realtor pages only).
+  linkedin: {
+    'script-src': ['https://snap.licdn.com'],
+    'connect-src': ['https://px.ads.linkedin.com'],
+    'img-src': ['https://px.ads.linkedin.com'],
+  },
+  // Microsoft Advertising UET (MS_UET_ID, through GTM).
+  uet: {
+    'script-src': ['https://bat.bing.com'],
+    'connect-src': ['https://bat.bing.com'],
+    'img-src': ['https://bat.bing.com'],
+  },
+  // GTM Preview / Tag Assistant, for a test copy only: node tools/build-production.mjs <out> --gtm-preview.
+  gtmPreview: {
+    'script-src': ['https://tagmanager.google.com'],
+    'style-src': ['https://tagmanager.google.com', 'https://fonts.googleapis.com'],
+    'img-src': ['https://ssl.gstatic.com', 'https://www.gstatic.com'],
+    'font-src': ['https://fonts.gstatic.com'],
+  },
+};
+// {ga4, ads, meta, gtm, clarity, linkedin, uet, gtmPreview} booleans, plus callTracking (the call-tracking script
+// URL, or '') -> {directive: [origins]} with no repeats. The call-tracking origin is read from its URL.
+export function analyticsSources({ga4 = false, ads = false, meta = false, gtm = false, clarity = false, linkedin = false,
+  uet = false, gtmPreview = false, callTracking = ''} = {}) {
+  const out = {};
+  const sets = [[ga4, ANALYTICS_SOURCES.ga4], [ads, ANALYTICS_SOURCES.ads], [meta, ANALYTICS_SOURCES.meta],
+    [gtm, ANALYTICS_SOURCES.gtm], [clarity, ANALYTICS_SOURCES.clarity], [linkedin, ANALYTICS_SOURCES.linkedin],
+    [uet, ANALYTICS_SOURCES.uet], [gtmPreview, ANALYTICS_SOURCES.gtmPreview]];
+  if (callTracking) {
+    const origin = new URL(callTracking).origin;
+    if (!origin.startsWith('https://')) throw new Error('Call-tracking script must be https: ' + callTracking);
+    sets.push([true, {'script-src': [origin], 'connect-src': [origin]}]);
+  }
+  for (const [on, set] of sets) {
+    if (!on) continue;
+    for (const [d, list] of Object.entries(set)) out[d] = [...new Set([...(out[d] || []), ...list])];
+  }
+  return out;
+}
 
 // The site-wide header CSP. Browsers enforce it together with each page's own meta CSP, so a page can only be
 // stricter. It adds what a meta tag can't carry: frame-ancestors. connect-src and form-action allow 'self'
 // here so the same-origin /api/lead function can work once a page's own CSP allows it.
-export function contentSecurityPolicy({turnstile = false} = {}) {
+export function contentSecurityPolicy({turnstile = false, analytics = {}} = {}) {
   const extra = turnstile ? [TURNSTILE_ORIGIN] : [];
+  const tags = analyticsSources(analytics);
+  const add = (d) => tags[d] || [];
   return [
     "default-src 'none'",
-    ["script-src 'self'", ...extra].join(' '),
-    "style-src 'self'",
-    "font-src 'self'",
-    "img-src 'self'",
+    ["script-src 'self'", ...extra, ...add('script-src')].join(' '),
+    ["style-src 'self'", ...add('style-src')].join(' '),
+    ["font-src 'self'", ...add('font-src')].join(' '),
+    ["img-src 'self'", ...add('img-src')].join(' '),
     "media-src 'self'",
-    "connect-src 'self'",
-    ['frame-src', ...FRAME_HOSTS, ...extra].join(' '),
+    ["connect-src 'self'", ...add('connect-src')].join(' '),
+    ['frame-src', ...FRAME_HOSTS, ...extra, ...add('frame-src')].join(' '),
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",
@@ -137,6 +215,7 @@ export function contentSecurityPolicy({turnstile = false} = {}) {
 // HSTS in stages (docs/launch-plan.md: raise max-age after two weeks). Preload is a one-way door: every
 // subdomain must serve HTTPS for years, and removal from browser lists takes months.
 export const HSTS = {
+  off: '', // default: no header until HTTPS is confirmed on every subdomain (docs/launch/host-headers.md)
   launch: 'max-age=86400; includeSubDomains',
   full: 'max-age=31536000; includeSubDomains',
   preload: 'max-age=63072000; includeSubDomains; preload',
@@ -147,11 +226,11 @@ export const HSTS = {
 export const PERMISSIONS_POLICY = ['accelerometer', 'browsing-topics', 'camera', 'display-capture', 'geolocation',
   'gyroscope', 'hid', 'magnetometer', 'microphone', 'midi', 'payment', 'serial', 'usb'].map((f) => f + '=()').join(', ');
 
-export function securityHeaders({hsts = 'launch', turnstile = false} = {}) {
-  if (!HSTS[hsts]) throw new Error('hsts must be one of ' + Object.keys(HSTS).join(', '));
+export function securityHeaders({hsts = 'off', turnstile = false, analytics = {}} = {}) {
+  if (!Object.hasOwn(HSTS, hsts)) throw new Error('hsts must be one of ' + Object.keys(HSTS).join(', '));
   return {
-    'Content-Security-Policy': contentSecurityPolicy({turnstile}),
-    'Strict-Transport-Security': HSTS[hsts],
+    'Content-Security-Policy': contentSecurityPolicy({turnstile, analytics}),
+    ...(HSTS[hsts] ? {'Strict-Transport-Security': HSTS[hsts]} : {}),
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': PERMISSIONS_POLICY,
@@ -164,14 +243,18 @@ export function securityHeaders({hsts = 'launch', turnstile = false} = {}) {
 
 export function headersFile(opts = {}) {
   const block = (pattern, headers) => [pattern, ...Object.entries(headers).map(([k, v]) => `  ${k}: ${v}`)].join('\n');
+  // CSS and scripts are checked on every visit, so a returning visitor never runs an old form script against a new
+  // server. Cloudflare joins repeated headers with a comma, so no path may match two Cache-Control rules.
+  const recheck = {'Cache-Control': 'public, max-age=0, must-revalidate'};
   return [
-    '# Generated by tools/build-production.mjs (Netlify and Cloudflare Pages _headers format).',
+    '# Generated by tools/build-production.mjs (Cloudflare Pages _headers format; Netlify reads it too).',
     block('/*', securityHeaders(opts)),
     block('/api/*', {'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow'}),
     block('/fonts/*', {'Cache-Control': 'public, max-age=31536000, immutable'}),
     block('/images/*', {'Cache-Control': 'public, max-age=2592000'}),
-    block('/*.css', {'Cache-Control': 'public, max-age=86400'}),
-    block('/*.mjs', {'Cache-Control': 'public, max-age=86400'}),
+    block('/*.css', recheck),
+    block('/*.mjs', recheck),
+    block('/*.js', recheck),
     block('/llms.txt', {'Content-Type': 'text/plain; charset=utf-8'}),
     block('/ai.txt', {'Content-Type': 'text/plain; charset=utf-8'}),
     block('/.well-known/security.txt', {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400'}),

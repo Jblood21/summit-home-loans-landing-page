@@ -19,9 +19,5 @@
 .study-grid a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.18em;color:#214e6f;font-weight:700}
 @media(max-width:840px){.study-watch{grid-template-columns:1fr}.study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.study-grid{grid-template-columns:1fr}}
-@font-face{font-family:"Summit Preview Oswald";src:url("/fonts/oswald-preview.woff") format("woff");font-style:normal;font-weight:200 700;font-display:swap}
-@font-face{font-family:"Summit Preview Work Sans";src:url("/fonts/worksans-preview.woff") format("woff");font-style:normal;font-weight:100 900;font-display:swap}
-body.atlas.summit-resource-type{--summit-display:"Summit Preview Oswald","Arial Narrow",Arial,sans-serif;--summit-body:"Summit Preview Work Sans",system-ui,sans-serif}
-body.atlas.summit-resource-type .study-hero h1{text-transform:uppercase;letter-spacing:-.015em;font-weight:550}
 body.atlas.summit-resource-type .study-section h2{font-weight:520;letter-spacing:-.012em}
 body.atlas.summit-resource-type .study-section h3{font-weight:545;letter-spacing:0}

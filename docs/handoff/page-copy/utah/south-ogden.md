@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in South Ogden, Utah
 
-South Ogden is a separate city immediately south of Ogden. Its municipal parks include nature trails and neighborhood recreation facilities.
+South Ogden is its own city, just south of Ogden, with nature trails in its city parks.
 
 ### Setting up utilities in South Ogden
 

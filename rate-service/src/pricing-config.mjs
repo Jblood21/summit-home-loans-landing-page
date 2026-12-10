@@ -24,10 +24,21 @@ export const AUTO_PUBLISH = false;
 /** Lock period quoted, in days. */
 export const DEFAULT_LOCK_DAYS = 30;
 
-/** Loan purposes priced. */
+/** What the tool prices: a one-unit, single-family primary home being bought. Anything else is refused, never approximated. */
 export const SUPPORTED_PURPOSES = Object.freeze(['purchase']);
+export const SUPPORTED_OCCUPANCIES = Object.freeze(['primary']);
+export const SUPPORTED_UNITS = Object.freeze([1]);
+export const SUPPORTED_PROPERTY_TYPES = Object.freeze(['single-family']);
+
+/** Above this loan-to-value, the standard conventional loan (3% down) is for first-time buyers only. */
+export const STANDARD_97_FIRST_TIME_LTV = 95;
+/** No mortgage insurance on a conventional loan at or below this loan-to-value. */
+export const NO_MI_LTV = 80;
+/** Conventional mortgage insurance ends when the scheduled balance reaches this share of the price (12 U.S.C. 4901(18), 4902(b)). */
+export const MI_END_LTV = 78;
 
 /** Headline selection targets, in points (design §5). */
 export const HEADLINE_TARGET_PCT = 1;
 export const LOWER_RATE_TARGET_PCT = 2;
+/** No option costs more than this: not "lower rate", and not "balanced" (headline). */
 export const LOWER_RATE_MAX_PCT = 2.25;

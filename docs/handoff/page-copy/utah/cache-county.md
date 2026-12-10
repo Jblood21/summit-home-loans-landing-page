@@ -1,23 +1,23 @@
-# Cache County homebuyer guides | Summit Home Loans
+# Buying a home in Cache County, Utah | Summit Home Loans
 
 Route: `/utah/cache-county/`
 Filed under: Local guides. In proposed production sitemap: yes.
 
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling.
 
-- [Northern Utah city guides](/utah/)
+- [Northern Utah homebuying guides](/utah/)
 
-## Cache County homebuyer guides
+## Buying a home in Cache County, Utah
 
-Logan and nearby Cache Valley communities. Find the city you’re considering for local utility contacts, schools, and places to visit.
+Cache County centers on Logan and Utah State University, with cities north and south of it in Cache Valley. Choose a city for its utility office, school lookup and places worth a stop.
 
 ### Explore the cities
 
-- Hyde ParkHyde Park is in northern Cache Valley. If you’re comparing it with North Logan and Smithfield, drive the routes you’ll use most often before you decide between them.
+- Hyde ParkHyde Park is in northern Cache Valley, with pickleball and basketball courts and a playground by the city offices.
 
 #### Hyde Park
 
-- HyrumHyrum is in southern Cache Valley. Take a drive to the reservoir as well as the places you’ll go every week to see how the location works for you.
+- HyrumHyrum is in southern Cache Valley. Its reservoir is a local stop for boating, fishing and time by the water.
 
 #### Hyrum
 
@@ -29,11 +29,11 @@ Logan and nearby Cache Valley communities. Find the city you’re considering fo
 
 #### Nibley
 
-- North LoganNorth Logan sits just north of Logan. Elk Ridge Park gives you a useful stop when you’re trying out the routes between the homes you’re seeing, work, and everyday errands.
+- North LoganNorth Logan sits just north of Logan. The city handles water, sewer and garbage, and Elk Ridge Park has a playground worth a stop.
 
 #### North Logan
 
-- ProvidenceProvidence is southeast of Logan on the Cache Valley side of the mountains. Visit Von Baer Park and drive to the errands and appointments that matter to you.
+- ProvidenceProvidence is southeast of Logan on the Cache Valley side of the mountains. Von Baer Park is one of its city parks.
 
 #### Providence
 

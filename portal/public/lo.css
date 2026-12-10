@@ -1,0 +1,42 @@
+/* Loan officer tools and LO admin */
+textarea{font:inherit;padding:.6rem .7rem;border:1px solid #8a99a8;border-radius:5px;background:#fff;width:100%;max-width:46rem}
+.profile-form{display:grid;gap:.9rem;max-width:46rem;margin-top:1rem}
+fieldset{border:1px solid var(--rule);border-radius:6px;padding:.75rem 1rem;display:grid;gap:.6rem}
+legend{font-weight:700;padding:0 .3rem}
+.county-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.35rem .8rem}
+.social-row{display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr) auto;gap:.6rem;align-items:end}
+@media(max-width:560px){.social-row{grid-template-columns:1fr}}
+.locked{background:#f2f6f9;border-radius:6px;padding:.75rem 1rem;max-width:46rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.5rem 1rem;margin:.3rem 0}
+.facts dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700}
+.facts dd{margin:0;font-weight:600}
+.photo-row{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start}
+.photo-now{margin:0}
+.photo-frame{width:176px;height:200px;border-radius:6px;overflow:hidden;background:#e6edf3;display:grid;place-items:center}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.initials{font:800 2.4rem "Summit Manrope",sans-serif;color:var(--deep)}
+.photo-edit{flex:1 1 14rem;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+.photo-edit input[type=file]{max-width:100%}
+#crop{width:min(100%,265px);height:auto;aspect-ratio:353/401;border:2px solid var(--azure);border-radius:6px;cursor:grab;touch-action:none;background:#fff}
+.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.8rem}
+.post-card{display:flex;flex-direction:column;align-items:stretch;gap:.35rem;text-align:left;padding:.5rem;min-height:0;font-weight:500}
+.post-card img,.post-card .no-thumb{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;background:#e6edf3;display:grid;place-items:center;color:var(--muted)}
+.post-card[aria-checked=true]{border-width:3px;border-color:var(--azure);background:#eef5fc}
+.post-card small{color:var(--muted)}
+.template-pick{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:1rem}
+.previews{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:1rem;align-items:start;max-width:52rem}
+.previews figure{margin:0}
+.previews canvas{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+@media(max-width:560px){.previews{grid-template-columns:1fr}}
+.actions-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
+.help.inline{margin:0}
+.check .ok{color:var(--ok);font-weight:650}.check .bad{color:var(--bad);font-weight:650}
+.findings{padding-left:1.1rem;max-width:52rem}
+.findings li{margin:.3rem 0}.findings li.hard strong{color:var(--bad)}.findings li.soft strong{color:#8a5a00}
+.findings .match{color:var(--muted)}
+.caption-pre{white-space:pre-wrap;font:inherit;font-size:.9rem;max-width:40rem}
+.diff td,.diff th{font-size:.9rem}.diff tr.changed td{background:#fff7e0}
+.diff .val{white-space:pre-wrap}
+.draft{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1rem}
+.draft-photo{max-width:176px;height:auto;border-radius:6px;border:1px solid var(--rule)}
+.hash{font:.78rem ui-monospace,Consolas,monospace;word-break:break-all}

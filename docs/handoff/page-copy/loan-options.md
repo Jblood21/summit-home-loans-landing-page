@@ -9,61 +9,61 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Mortgage loan options
 
-Compare the loan options Summit can help you explore. See who each may fit, what to bring, and which costs to compare before you decide.
+Match a loan to your down payment, your credit and the property. Each page shows what the loan is for, what it costs up front and each month, and what to bring when you call.
 
 ### Buying a home
 
-- Conventional home loansYou don’t need 20% down to look at a conventional mortgage. The more useful question is whether putting down more saves enough each month to justify tying up more cash.
+- Conventional home loansA baseline to compare other loans against. You don’t need 20% down; the question is how much to put down.
 
 #### Conventional home loans
 
-- FHA home loansFHA is worth comparing if a bigger down payment is holding you back or your credit makes a conventional loan harder to qualify for. FHA allows a smaller down payment than many buyers expect, and HUD sets the minimum based on your credit score.
+- FHA home loansFor a smaller down payment, or credit that makes conventional harder. You don’t have to be a first-time buyer.
 
 #### FHA home loans
 
-- VA home loansIf you’ve served or may qualify as a surviving spouse, check your VA benefit before choosing a loan. A VA-backed purchase can often work with no down payment and no monthly mortgage insurance.
+- VA home loansFor buyers who qualify through military service or as an eligible surviving spouse. Often no down payment.
 
 #### VA home loans
 
-- USDA guaranteed home loansIf you’re looking beyond the city, check the exact address before assuming you need a big down payment. USDA’s guaranteed loan program can offer no-down-payment financing for eligible households and homes.
+- USDA guaranteed home loansFor a home in a USDA-eligible area when your household income fits. Can mean no down payment.
 
 #### USDA guaranteed home loans
 
-- High-balance home loansIf you need to borrow more than the national baseline, you may still be able to use a conforming loan. The county, number of units and amount you’ll borrow determine where to start.
+- High-balance home loansFor a loan above the national baseline but within your county’s higher conforming limit.
 
 #### High-balance home loans
 
-- Jumbo home loansWhen you need to borrow more than the conforming limit for the property, you’re in jumbo territory. The differences between lenders can matter as much as the headline rate.
+- Jumbo home loansFor a loan above the conforming limit for the property. Compare lenders, not just the rate.
 
 #### Jumbo home loans
 
 
 ### Building or financing a different kind of property
 
-- Construction loansIf you’re buying a lot and hiring a builder, work out how the build gets paid for and what the mortgage looks like when you move in. The two stages have different costs and deadlines.
+- Construction loansFor building on a lot with a builder: how the build gets paid for, then the mortgage after you move in.
 
 #### Construction loans
 
-- Doctor and physician mortgagesStarting residency, moving for a new role, or buying before the first paycheck? Some lenders have a physician mortgage. Ask how your start date and student loans affect both that option and a conventional mortgage.
+- Doctor and physician mortgagesFor residents, fellows and practicing clinicians, especially with a new contract or student loans.
 
 #### Doctor and physician mortgages
 
-- Commercial real estate financingBuying a building for your business and buying one for its rental income are different deals. Start with who will occupy the property, how it will be paid for, and when the money needs to be in place.
+- Commercial real estate financingFor business, mixed-use and five-plus-unit properties, through our commercial partner BluRidge Funding.
 
 #### Commercial real estate financing
 
-- Other ways to finance a propertyBuying a rental, changing homes before a sale, or qualifying with income from your own business each calls for a different conversation. Start with the situation so you can compare the financing that addresses it.
+- Other ways to finance a propertyFor rentals, self-employed income and short-term loans with a clear plan to repay.
 
 #### Other ways to finance a property
 
 
 ### Already own a home
 
-- Refinance your mortgageStart with what you want to change: your monthly payment, how soon you’ll be done paying, or how much equity you need to use. Then compare the new loan with keeping the one you have.
+- Refinance your mortgageChange your payment, your payoff date or how much equity you use, measured against keeping your current loan.
 
 #### Refinance your mortgage
 
-- Reverse mortgages for homeowners 62 and olderIf you want to stay in your home but need room in your monthly budget, a reverse mortgage is one way to use equity. Start by looking at what it costs, which bills you’d still pay and the effect on your equity over time.
+- Reverse mortgages for homeowners 62 and olderFor homeowners 62 and older who want to stay in their home and use equity. See the costs, the bills you keep and how the balance grows.
 
 #### Reverse mortgages for homeowners 62 and older
 
@@ -72,4 +72,4 @@ Compare the loan options Summit can help you explore. See who each may fit, what
 
 Start with what you want to do and what fits your monthly budget. We can help you narrow the options.
 - [Talk to a Summit advisor](tel:+18018558535)
-- [Build a Home Plan](/home-plan/)
+- [Build my Home Plan](/home-plan/)

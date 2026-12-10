@@ -17,7 +17,7 @@
       {
         "label": "Logan City School District",
         "detail": "Start with the district’s address-based boundary and bus-stop information for the home you’re considering. Confirm the school and enrollment year directly with the district.",
-        "url": "https://loganschools.org/boundariesandbusstops"
+        "url": "https://loganschools.org/school-boundariesbus-routes"
       },
       {
         "label": "Logan High School",
@@ -44,7 +44,7 @@
       },
       {
         "label": "Logan City School District",
-        "url": "https://loganschools.org/boundariesandbusstops"
+        "url": "https://loganschools.org/school-boundariesbus-routes"
       },
       {
         "label": "Logan parks and trails",

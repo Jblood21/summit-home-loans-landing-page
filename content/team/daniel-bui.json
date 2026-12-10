@@ -1,0 +1,28 @@
+{
+  "slug": "daniel-bui",
+  "name": "Daniel Bui",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "2673773",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team/daniel-bui.webp",
+  "photoAlt": "",
+  "initials": "DB",
+  "phone": "",
+  "email": "",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Daniel",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

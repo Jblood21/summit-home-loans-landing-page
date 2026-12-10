@@ -17,7 +17,7 @@ NMLS #209908
 
 ### Ask a question
 
-Email the Summit team with your question for Colleen.
+Email your question for Colleen to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Colleen%20Ford)
 
 ### Meet with Colleen

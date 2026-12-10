@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Huntsville, Utah
 
-Huntsville Town was founded in 1860 and incorporated in 1924. It sits on the east side of Pineview Reservoir and is a separate municipality from Ogden Valley City.
+Huntsville Town sits on the east side of Pineview Reservoir and is separate from Ogden Valley City, so confirm which one a home is in.
 
 ### Setting up utilities in Huntsville
 

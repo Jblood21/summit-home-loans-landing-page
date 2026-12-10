@@ -5,7 +5,7 @@ import { validateLenderSheet } from '../src/lender-sheet.mjs';
 import { NOW, ficoLtvGrid } from './pricing-fixtures.mjs';
 
 const entry = (over = {}) => ({
-  lenderId: 'lender-test-b', enteredBy: 'test-fixture',
+  lenderId: 'lender-test-b', states: ['UT'], enteredBy: 'test-fixture',
   effectiveAt: '2026-12-08T09:00:00-07:00', expiresAt: '2026-12-08T17:00:00-07:00',
   priceConvention: 'price-100',
   products: [{
@@ -27,7 +27,7 @@ test('a keyed table becomes a valid normalized sheet in points, UTC times and ma
   assert.deepEqual(sheet.parser, MANUAL_ADAPTER);
   assert.deepEqual(sheet.intake, { channel: 'manual', enteredBy: 'test-fixture', senderAuthenticated: null });
   assert.equal(sheet.priceConvention, 'points');
-  assert.deepEqual(sheet.lenderLimits, { maxLpcPct: 2.75, maxLpcDollars: null, maxRebatePct: null });
+  assert.deepEqual(sheet.lenderLimits, { maxLpcPct: 2.75, maxLpcDollars: 'unknown', maxRebatePct: null }, 'a limit nobody entered is unknown, not "no limit"');
   const thirty = sheet.products[0].ladder.filter((r) => r.lockDays === 30);
   assert.deepEqual(thirty.map((r) => [r.ratePct, r.price]), [[6, 0.75], [6.125, 0.375], [6.25, 0], [6.375, -0.375], [6.5, -0.75], [6.625, -1.125], [6.75, -1.5]]);
   // A blank 45-day cell is skipped, not invented.

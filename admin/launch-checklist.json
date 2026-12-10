@@ -13,7 +13,11 @@
         {
           "id": "D2",
           "text": "Choose launch quote mode: sample, phone-only, or live pricing",
-          "owner": "Alan"
+          "owner": "Alan",
+          "done": true,
+          "by": "Alan",
+          "at": "2026-12-08",
+          "note": "Live rate quotes. The site does not launch without them."
         },
         {
           "id": "D3",
@@ -186,11 +190,35 @@
         {
           "id": "P1",
           "text": "Choose the pricing source",
+          "owner": "Alan",
+          "done": true,
+          "by": "Alan",
+          "at": "2026-12-08",
+          "note": "Provident and AmWest. Conventional compares both; everything else uses AmWest."
+        },
+        {
+          "id": "P8",
+          "text": "Get each lender’s compensation limit (Provident and AmWest) and record it on the lender sheets screen",
+          "owner": "Alan"
+        },
+        {
+          "id": "P9",
+          "text": "Get the conventional mortgage insurance rate card and record it on the lender sheets screen (needed below 20% down)",
+          "owner": "Alan"
+        },
+        {
+          "id": "P10",
+          "text": "Confirm the lender fee printed on AmWest’s sheet is its whole lender fee",
+          "owner": "Alan"
+        },
+        {
+          "id": "P11",
+          "text": "Confirm with Provident and AmWest that Summit may show consumer quotes built from their sheets (both say not for public distribution)",
           "owner": "Alan"
         },
         {
           "id": "P2",
-          "text": "Enter a real sheet as a draft and preview scenarios"
+          "text": "Read a current Provident and AmWest sheet into drafts and review them on the lender sheets screen"
         },
         {
           "id": "P3",
@@ -202,7 +230,11 @@
         },
         {
           "id": "P5",
-          "text": "Production hosting for the pricing service with staff sign-in and audit log"
+          "text": "Production hosting: the public quote endpoint separate from the pricing admin, staff sign-in, audit log and sheet pickup on a schedule"
+        },
+        {
+          "id": "P12",
+          "text": "Name the person who approves each new lender sheet, every business day, and a backup"
         },
         {
           "id": "P6",

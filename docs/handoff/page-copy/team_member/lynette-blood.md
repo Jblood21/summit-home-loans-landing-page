@@ -17,7 +17,7 @@ NMLS #317269
 
 ### Ask a question
 
-Email the Summit team with your question for Lynette.
+Email your question for Lynette to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Lynette%20Blood)
 
 ### Meet with Lynette

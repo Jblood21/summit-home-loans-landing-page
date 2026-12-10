@@ -30,7 +30,7 @@ Use the school district’s address tool to confirm the assigned school for a sp
 ### Places to get to know
 
 - Washington Terrace city parksDetails
-Official city list of parks and recreation facilities.
+See the city’s parks and recreation facilities.
 - [Official information (opens in a new tab)](https://washingtonterrace.gov/?SEC=416D4D64-BCBB-4FD2-95BA-146CC49146FB)
 - Close
 - Official information (opens in a new tab)

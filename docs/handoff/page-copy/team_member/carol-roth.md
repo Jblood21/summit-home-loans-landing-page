@@ -17,7 +17,7 @@ NMLS #404694
 
 ### Ask a question
 
-Email the Summit team with your question for Carol.
+Email your question for Carol to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Carol%20Roth)
 
 ### Meet with Carol

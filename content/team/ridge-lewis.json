@@ -1,0 +1,28 @@
+{
+  "slug": "ridge-lewis",
+  "name": "Ridge Lewis",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "1982653",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": "/images/team-ridge.webp",
+  "photoAlt": "",
+  "initials": "RL",
+  "phone": "",
+  "email": "ridge@summithomeloans.com",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Ridge",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

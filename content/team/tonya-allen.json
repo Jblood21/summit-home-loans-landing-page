@@ -1,0 +1,28 @@
+{
+  "slug": "tonya-allen",
+  "name": "Tonya Allen",
+  "title": "Mortgage Advisor",
+  "highlights": [],
+  "nmls": "2218462",
+  "licensed": true,
+  "bookingAllowed": true,
+  "photo": null,
+  "photoAlt": "",
+  "initials": "TA",
+  "phone": "",
+  "email": "",
+  "social": [],
+  "languages": [],
+  "specialties": [],
+  "counties": [],
+  "bio": [],
+  "bioHeading": "Meet Tonya",
+  "bioPlacement": "section",
+  "company": {
+    "name": "Summit Home Loans LLC",
+    "nmls": "1790749"
+  },
+  "preserved": {
+    "actionsHtml": "<div class=\"roster-contact advisor-actions\"><a class=\"atlas-button\" href=\"tel:+18018558535\">Call to set a time</a></div>"
+  }
+}

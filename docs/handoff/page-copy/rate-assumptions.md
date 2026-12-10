@@ -1,4 +1,4 @@
-# Rate Assumptions | Summit Home Loans
+# Rate assumptions | Summit Home Loans
 
 Route: `/rate-assumptions/`
 Filed under: Policies and disclosures. In proposed production sitemap: no.
@@ -8,20 +8,21 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Rate assumptions
 
-Updated December 7, 2026
+Updated December 9, 2026
 Here’s what goes into a Summit quote and what can change between checking a rate and closing.
-The private preview returns a sample comparison and a downloadable PDF. It uses hypothetical rates, APRs and fees, not available loan terms. The date on a sample PDF is when you made it, not when any rates became effective.
+The comparison on this site is a sample, with a PDF you can download. It uses hypothetical rates and APRs, not available loan terms. The “Rates as of” time on a sample is when you made it.
 
-### The loans we’re testing
+### What the comparison covers
 
-The first comparison covers 30-year fixed purchase loans on a one-unit, single-family primary home in Davis or Weber County, Utah. We use the home price, property location, estimated credit score and other details you enter to look for a match.
-- FHA: 3.5% down if the program requirements are met. The estimate separates upfront mortgage insurance, including any amount added to the loan, from the monthly premium.
-- Conventional: 3% down for the first-time buyer option we’re testing, or 5% down for the other option. If the loan requires private mortgage insurance, the estimate shows the initial monthly cost.
-Loan limits and eligibility can rule out an actual option. The sample is for comparison and does not validate either.
+The comparison covers purchase and refinance loans with 30-, 20-, 15- or 10-year fixed terms. It uses the price, down payment or loan amount, term and monthly costs you enter. The sample rates don’t change with your credit score, the home’s location or type, or how you’ll use it.
+- FHA, to buy a home: 3.5% down or more if the program requirements are met. The estimate separates upfront mortgage insurance, including any amount added to the loan, from the monthly premium.
+- Conventional, to buy a home: 3% down or more. Loans with 3% down can have program requirements, such as being a first-time buyer. If the loan requires private mortgage insurance, the estimate shows the initial monthly cost.
+- Each comparison: up to three sample mixes of rate and points for the loan you choose.
+Loan limits and program rules can rule out a real loan. The sample comparison doesn’t check either one.
 
 ### When the rate was effective
 
-When we can price your scenario, you’ll see the effective date and time in Mountain Time and the lock period used for that price. The rate can change until it’s locked. Checking a rate doesn’t lock it or mean you’re approved.
+When we can price your scenario, you’ll see the date and time of the rates in Mountain Time. The rate can change until it’s locked. Rates could change or may not be available at commitment or closing. Checking a rate doesn’t lock it or mean you’re approved.
 
 ### Interest rate, APR and points
 
@@ -30,11 +31,11 @@ Discount points, when charged, are listed separately. The estimated APR uses reg
 
 ### What the payment includes
 
-Principal and interest are shown separately from mortgage insurance, property taxes, homeowners insurance and HOA dues. An amount labeled principal and interest doesn’t include those other costs. Your total payment may be higher. The first-month housing estimate uses the amounts entered for taxes, homeowners insurance and dues. Those costs and mortgage insurance can change.
+Principal and interest are shown separately from mortgage insurance, property taxes, homeowners insurance and HOA dues. An amount labeled principal and interest doesn’t include those other costs. Your total payment may be higher. The first-month housing estimate uses the amounts entered for taxes, homeowners insurance and dues. Those costs and mortgage insurance can change. For an FHA loan, the monthly payment shown leaves out mortgage insurance. The first-year amount is on its own row.
 
 ### What you’d need at closing
 
-The cash estimate adds your down payment, any points, and the title, lender, recording, prepaid and escrow charges included in the comparison. It includes upfront FHA mortgage insurance only to the extent you pay it at closing rather than finance it. The online comparison doesn’t subtract earnest money or seller credits.
+The online comparison shows your down payment and any points, but not closing costs or cash to close. We’ll give you those when we talk about your loan; the APR already includes points and lender fees.
 Actual charges depend on the property, the provider, and when you close. Review the Loan Estimate for the itemized costs on your loan.
 
 ### Want to go over the numbers?

@@ -1,4 +1,4 @@
-# VA home loans | Summit Home Loans
+# VA home loans in Utah | Summit Home Loans
 
 Route: `/va-home-loans/`
 Filed under: Main site. In proposed production sitemap: yes.
@@ -7,13 +7,13 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 - [Loan options](/loan-options/)
 
-## VA home loans
+## VA home loans in Utah
 
 If you’ve served or may qualify as a surviving spouse, check your VA benefit before choosing a loan. A VA-backed purchase can often work with no down payment and no monthly mortgage insurance.
 
-### Who this loan may fit
+### Can you use your VA benefit?
 
-Ask about a VA purchase loan if you’ll live in the home and may qualify through your service or as an eligible surviving spouse. If you’ve used the benefit before, the amount you have left matters. A Certificate of Eligibility confirms your VA benefit; the lender still has to approve the loan.
+Ask about a VA purchase loan if you’ll live in the home and may qualify through your service or as an eligible surviving spouse. If you’ve used the benefit before, the amount you have left matters. A Certificate of Eligibility confirms your VA benefit; the lender still has to approve the loan. Buying near Hill Air Force Base? See [how VA loans work for Hill AFB buyers](/learn/va-loans-hill-air-force-base/).
 
 ### What to compare
 
@@ -38,13 +38,12 @@ Last checked December 7, 2026.
 - VA: Funding fee and closing costs
 - VA: Entitlement and loan limits
 
-### How Summit can help
+### What we’ll check for you
 
 We’ll help you work through the certificate and prior-use questions, check whether the funding fee applies, and compare what you’d bring to closing with a VA option and another loan where it makes sense.
 
 #### What to have ready
 
 Tell us whether you’ve used a VA loan before, whether it’s still open and whether you have your Certificate of Eligibility. If you’ve picked a home, bring the address and expected price.
-- [Talk to a Summit advisor](tel:+18018558535)
-- [Prepare a rate quote](/#rate-quote)
+- [Call Summit](tel:+18018558535)
 Request a VA Certificate of Eligibility

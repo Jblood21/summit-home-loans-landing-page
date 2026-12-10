@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in North Logan, Utah
 
-North Logan sits just north of Logan. Elk Ridge Park gives you a useful stop when you’re trying out the routes between the homes you’re seeing, work, and everyday errands.
+North Logan sits just north of Logan. The city handles water, sewer and garbage, and Elk Ridge Park has a playground worth a stop.
 
 ### Setting up utilities in North Logan
 

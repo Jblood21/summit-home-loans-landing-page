@@ -17,7 +17,7 @@ NMLS #2360473
 
 ### Ask a question
 
-Email the Summit team with your question for Christian.
+Email your question for Christian to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Christian%20Hall)
 
 ### Meet with Christian

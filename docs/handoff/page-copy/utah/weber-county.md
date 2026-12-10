@@ -1,15 +1,15 @@
-# Weber County homebuyer guides | Summit Home Loans
+# Buying a home in Weber County, Utah | Summit Home Loans
 
 Route: `/utah/weber-county/`
 Filed under: Local guides. In proposed production sitemap: yes.
 
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling.
 
-- [Northern Utah city guides](/utah/)
+- [Northern Utah homebuying guides](/utah/)
 
-## Weber County homebuyer guides
+## Buying a home in Weber County, Utah
 
-From Ogden and the valley to the Great Salt Lake side of the county. Find the city you’re considering for local utility contacts, schools, and places to visit.
+Weber County runs from Ogden east to Huntsville and Ogden Valley around Pineview Reservoir, and west to Hooper and Plain City. Open a city to see who supplies water and bills utilities at an address.
 
 ### Explore the cities
 
@@ -17,15 +17,15 @@ From Ogden and the valley to the Great Salt Lake side of the county. Find the ci
 
 #### Farr West
 
-- HarrisvilleHarrisville is just north of Ogden. Its municipal history traces the community back to early Weber County settlements.
+- HarrisvilleHarrisville is just north of Ogden. Bona Vista Water Improvement District handles its drinking water and utility billing.
 
 #### Harrisville
 
-- HooperHooper began as a farming community west of Ogden and incorporated as a city in 2000.
+- HooperIn Hooper, west of Ogden, the city bills sewer and garbage for the addresses it covers, and Hooper Water Improvement District handles drinking water.
 
 #### Hooper
 
-- HuntsvilleHuntsville Town was founded in 1860 and incorporated in 1924. It sits on the east side of Pineview Reservoir and is a separate municipality from Ogden Valley City.
+- HuntsvilleHuntsville Town sits on the east side of Pineview Reservoir and is separate from Ogden Valley City.
 
 #### Huntsville
 
@@ -33,7 +33,7 @@ From Ogden and the valley to the Great Salt Lake side of the county. Find the ci
 
 #### Marriott-Slaterville
 
-- North OgdenNorth Ogden lies north of Ogden at the foot of the Wasatch Mountains. Its city parks include the Barker Park area.
+- North OgdenNorth Ogden sits at the foot of the Wasatch Mountains, north of Ogden, and the city handles water, sewer and garbage billing.
 
 #### North Ogden
 
@@ -45,7 +45,7 @@ From Ogden and the valley to the Great Salt Lake side of the county. Find the ci
 
 #### Ogden Valley
 
-- Plain CityPlain City developed on the western side of Weber County. The city maintains a local history archive and publishes the records of its incorporation and town boards.
+- Plain CityPlain City is on the western side of Weber County, and sewer charges there depend on which system serves the address.
 
 #### Plain City
 
@@ -61,11 +61,11 @@ From Ogden and the valley to the Great Salt Lake side of the county. Find the ci
 
 #### Roy
 
-- South OgdenSouth Ogden is a separate city immediately south of Ogden. Its municipal parks include nature trails and neighborhood recreation facilities.
+- South OgdenSouth Ogden is its own city, just south of Ogden, with nature trails in its city parks.
 
 #### South Ogden
 
-- UintahUintah is a small city in southern Weber County. Its city history follows the community’s development around the Weber River and the railroad.
+- UintahUintah is a small city in southern Weber County near the Weber River. The city handles the utility account, including drinking water.
 
 #### Uintah
 
@@ -73,7 +73,7 @@ From Ogden and the valley to the Great Salt Lake side of the county. Find the ci
 
 #### Washington Terrace
 
-- West HavenWest Haven sits west of Ogden in the Weber River area. The city has neighborhood parks, a trail network and a community arena.
+- West HavenWest Haven sits west of Ogden in the Weber River area. Its parks, trail network and community arena are worth a look on a visit.
 
 #### West Haven
 

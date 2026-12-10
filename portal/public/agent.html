@@ -8,37 +8,42 @@
 <link rel="stylesheet" href="/portal-assets/portal.css">
 <script type="module" src="/portal-assets/agent.mjs"></script>
 </head>
-<body>
+<body class="agents">
 <header class="top"><div class="wrap">
   <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
   <div class="acct"><span>Signed in as <strong id="who">…</strong></span><button class="link" id="sign-out" type="button">Sign out</button></div>
 </div></header>
 <main class="wrap" id="main">
   <h1>Your Summit agent account</h1>
-  <p class="lede">Your saved work from Summit’s agent tools, and the way into your buyers’ loan files.</p>
 
-  <div class="cards">
-    <section class="panel" aria-labelledby="h-arive">
-      <h2 id="h-arive">Your buyers’ loan status</h2>
-      <p>Loan status and documents for buyers you’re working with are in the <strong>ARIVE agent portal</strong>. It’s a separate service with its own sign-in. Your Summit account here doesn’t sign you in to ARIVE, so use the ARIVE password from your email invitation.</p>
-      <p class="help">You’ll see only the loans a Summit loan officer has shared with you, with the buyer’s permission. No invitation yet? Call <a href="tel:+18018558535">801-855-8535</a>.</p>
-      <a class="button primary" id="arive-link" href="https://1790749.myagentloans.com/" target="_blank" rel="noopener noreferrer">Open the ARIVE agent portal (new tab)</a>
-    </section>
-    <section class="panel" aria-labelledby="h-tools">
-      <h2 id="h-tools">Agent tools</h2>
-      <ul class="plain">
-        <li><a href="/agent/appraisal-prep/">Appraisal prep tool</a>, with “Save to my account”</li>
-        <li><a href="/realtors/">Realtor resources</a> to share with buyers</li>
-        <li><a href="/first-time-buyers/">How much cash will I need?</a></li>
-        <li><a href="/buy-before-you-sell/">Can I buy before I sell?</a></li>
-        <li><a href="/compare-loan-estimates/">Compare loan estimates</a></li>
-      </ul>
-    </section>
-  </div>
+  <section aria-labelledby="h-tools">
+    <h2 id="h-tools">Your tools</h2>
+    <p class="lede">Each tool that opens in a new tab has its own sign-in, so your Summit account password won’t work there.</p>
+    <div class="cards" id="tools">
+      <section class="panel" aria-labelledby="h-prep">
+        <h3 id="h-prep">Appraisal packets</h3>
+        <p>List upgrades and comparable sales, then print a packet for the appraiser. <a href="#packets-panel">See your saved packets</a>.</p>
+        <a class="button primary" href="/agent/appraisal-prep/">Start a new packet</a>
+      </section>
+      <section class="panel" aria-labelledby="h-arive">
+        <h3 id="h-arive">Buyers’ loan status (ARIVE)</h3>
+        <p>See the loans a Summit advisor has shared with you, with the buyer’s permission. Use the password you set from your ARIVE email invitation.</p>
+        <p class="help">No invitation? Call <a href="tel:+18018558535">801-855-8535</a>.</p>
+        <a class="button" id="arive-link" href="https://1790749.myagentloans.com/" target="_blank" rel="noopener noreferrer">Open ARIVE (new tab)</a>
+      </section>
+      <section class="panel" aria-labelledby="h-lbc">
+        <h3 id="h-lbc">LoanBaseCamp</h3>
+        <p>Run affordability, rent-or-buy and buydown numbers with your clients, or put together a seller net sheet. Sign in with your LoanBaseCamp account.</p>
+        <p class="help">New to LoanBaseCamp? <a href="https://loanbasecamp.com/login?mode=register" target="_blank" rel="noopener noreferrer">Create an account (new tab)</a>.</p>
+        <a class="button" id="lbc-link" href="https://loanbasecamp.com/login" target="_blank" rel="noopener noreferrer">Open LoanBaseCamp (new tab)</a>
+      </section>
+    </div>
+    <p id="training-offer" class="hidden">Summit training and materials are free for any licensed agent, whether or not you send us business. To get access, call <a href="tel:+18018558535">801-855-8535</a>.</p>
+  </section>
 
-  <section class="panel" aria-labelledby="h-packets">
+  <section class="panel" id="packets-panel" aria-labelledby="h-packets">
     <h2 id="h-packets">Your saved appraisal packets</h2>
-    <p class="help">Only you can see these. Summit stores them encrypted. Don’t include owner names or anything you wouldn’t hand the appraiser.</p>
+    <p class="help">Other agents can’t see these. They’re stored encrypted. Don’t include owner names or anything you wouldn’t hand the appraiser.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Property</th><th scope="col">Your side</th><th scope="col">Last saved</th><th scope="col"><span class="hidden">Actions</span></th></tr></thead>
       <tbody id="packets"><tr><td colspan="4">Loading…</td></tr></tbody>
@@ -47,11 +52,22 @@
     <p id="packets-status" class="status" role="status" aria-live="polite"></p>
   </section>
 
+  <section class="panel" aria-labelledby="h-share">
+    <h2 id="h-share">Pages to share with buyers</h2>
+    <ul class="plain">
+      <li><a href="/first-time-buyers/">How much cash will I need?</a></li>
+      <li><a href="/buy-before-you-sell/">Can I buy before I sell?</a></li>
+      <li><a href="/compare-loan-estimates/">Compare loan estimates</a></li>
+      <li><a href="/realtors/">More Realtor resources</a></li>
+    </ul>
+  </section>
+
   <section class="panel" aria-labelledby="h-security">
     <h2 id="h-security">Sign-in security</h2>
     <p id="mfa-state">…</p>
     <div id="mfa-setup" class="hidden">
-      <p>In your authenticator app, add an account, choose to enter a setup key, and type: <span id="mfa-secret" class="secret"></span></p>
+      <p>In your authenticator app, add an account, choose to enter a setup key, and use this key: <span id="mfa-secret" class="secret"></span></p>
+      <p><span class="key-tools"><button type="button" id="mfa-copy">Copy key</button> <a class="button" id="mfa-open" href="#">Open my authenticator app</a></span></p>
       <form id="mfa" class="stack" novalidate>
         <label>6-digit code from the new setup <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
         <label>Your password <input name="current" type="password" autocomplete="current-password" required maxlength="200"></label>
@@ -66,8 +82,20 @@
       <label>6-digit code from your authenticator <input name="currentCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
       <button class="danger" type="submit">Turn off two-step sign-in</button>
     </form>
-    <p class="help">You’ll be signed out after 30 minutes without activity, and after 12 hours in any case. Need a new password? Summit resets it, and you’ll choose your own the next time you sign in.</p>
+    <p class="help">We’ll sign you out after 30 minutes without activity, or after 12 hours even if you’re still working.<span id="reset-help"> Need a new password? Sign out and choose “Forgot your password?”</span> New phone? Move two-step sign-in before you give up the old one, or call <a href="tel:+18018558535">801-855-8535</a>.</p>
     <p id="mfa-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-close">
+    <h2 id="h-close">Close your account</h2>
+    <p class="help">Closing your account deletes it and every saved packet right away. It can’t be undone. Sign-ins you have for other tools, such as LoanBaseCamp or ARIVE, stay open.</p>
+    <p class="help">We keep your email in our contact records for up to 2 years after our last contact, and each security log entry for 12 months. If you don’t sign in for 24 months, we delete your account.</p>
+    <form id="close-account" class="stack" novalidate>
+      <label>Your password <input name="current" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <label class="mfa-old hidden">6-digit code from your authenticator <input name="currentCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+      <button class="danger" type="submit">Close my account</button>
+      <p id="close-status" class="status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </main>
 <footer class="wrap foot">Summit Home Loans LLC · Company NMLS #1790749 · <a href="/client-help/">Client help</a></footer>

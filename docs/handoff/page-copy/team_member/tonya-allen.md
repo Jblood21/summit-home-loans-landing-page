@@ -17,7 +17,7 @@ NMLS #2218462
 
 ### Ask a question
 
-Email the Summit team with your question for Tonya.
+Email your question for Tonya to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Tonya%20Allen)
 
 ### Meet with Tonya

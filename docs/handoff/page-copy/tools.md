@@ -9,11 +9,12 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Mortgage tools
 
-See the numbers for yourself before you decide what to do. No form to fill out to use a calculator.
+See the numbers for yourself before you decide what to do. You don’t need to give your name or contact details to use a calculator.
+- [Get my numbers](/mortgage-rates/#summit-quote-wizard)
 
 ### Choose what you want to work out
 
-- [Get ready to buySet your budget, plan what you’ll save and see what to check before making an offer.Open the buyer checklist](/buyer-prep/)
+- [Get ready to buySet your budget, plan what you’ll save and see what to check before making an offer.See the steps](/buyer-prep/)
 
 #### Get ready to buy
 
@@ -23,11 +24,11 @@ Set your budget, plan what you’ll save and see what to check before making an 
 #### Home Plan
 
 See what to save for your next home and what buying before you sell could cost.
-- [Monthly payment and cash to closeSet the home price, down payment and estimated expenses.Enter your own numbers to seeMonthly cost payment, taxes, insurance and any mortgage insuranceCash to close down payment and closing costs, less creditsOpen payment calculator](/#estimate)
+- [Monthly housing budgetStart with what you take home and spend, then check what a home would cost each month.Enter your own numbers to seeMonthly cost mortgage, taxes, insurance, utilities and upkeepPrice range an estimated home price at that budgetEstimate my payment](/#estimate)
 
-#### Monthly payment and cash to close
+#### Monthly housing budget
 
-Set the home price, down payment and estimated expenses.
+Start with what you take home and spend, then check what a home would cost each month.
 - [First-home cash estimateSeparate the down payment from closing costs and credits.](/first-time-buyers/#cash)
 
 #### First-home cash estimate
@@ -38,13 +39,13 @@ Separate the down payment from closing costs and credits.
 #### Two-mortgage overlap
 
 See what it could cost to own both homes at the same time.
-- [Loan Estimate comparisonCheck that two quotes are based on the same terms.](/compare-loan-estimates/)
+- [Compare Loan EstimatesCheck that two quotes are based on the same terms.](/compare-loan-estimates/)
 
-#### Loan Estimate comparison
+#### Compare Loan Estimates
 
 Check that two quotes are based on the same terms.
 
-### Take a checklist with you
+### Want something to print?
 
-Find a short budget walkthrough, printable worksheets, and guides you can come back to as you shop.
-- [Explore buyer resources](/buyer-resources/)
+Buyer resources has a short budget walkthrough, printable worksheets and guides you can come back to as you shop.
+- [See buyer resources](/buyer-resources/)

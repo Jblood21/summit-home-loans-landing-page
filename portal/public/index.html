@@ -8,17 +8,17 @@
 <link rel="stylesheet" href="/portal-assets/portal.css">
 <script type="module" src="/portal-assets/sign-in.mjs"></script>
 </head>
-<body>
+<body class="agents">
 <header class="top"><div class="wrap">
   <img src="/images/summit-logo.svg" width="165" height="57" alt="Summit Home Loans">
-  <div class="acct"><a href="/upload/">Send a document</a></div>
+  <div class="acct"><a id="upload-link" class="hidden" href="/upload/">Send a document</a></div>
 </div></header>
 <main class="wrap" id="main">
-  <p class="note"><strong>Prototype.</strong> This portal runs only on this computer. Use made-up test details, never a real client’s information.</p>
+  <p id="local-note" class="note hidden"><strong>Prototype.</strong> This portal runs only on this computer. Use made-up test details, never a real client’s information.</p>
 
   <section id="step-sign-in" aria-labelledby="h-sign-in">
     <h1 id="h-sign-in">Sign in to your Summit account</h1>
-    <p class="lede">For real estate agents and the Summit team. Agent accounts are set up by Summit. There’s no self sign-up. Call <a href="tel:+18018558535">801-855-8535</a> if you need one.</p>
+    <p class="lede">For real estate agents and the Summit team.</p>
     <form id="sign-in" class="stack" novalidate>
       <label>Email <input name="email" type="email" autocomplete="username" required maxlength="200"></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
@@ -26,8 +26,59 @@
       <button class="primary" type="submit">Sign in</button>
       <p id="sign-in-status" class="status" role="status" aria-live="polite"></p>
     </form>
-    <p class="help">Forgot your password? Call Summit. Only the Summit team can reset it, after checking it’s you.</p>
+    <div id="self-service" class="hidden">
+      <p class="go"><a href="#forgot">Forgot your password?</a></p>
+      <p>Lost the phone with your authenticator app? Call <a href="tel:+18018558535">801-855-8535</a>.</p>
+      <p class="go">New here? <a href="#sign-up">Create an agent account</a></p>
+    </div>
+    <p id="call-us" class="help hidden">Need an account or a new password? Call <a href="tel:+18018558535">801-855-8535</a>.</p>
     <p class="help">Looking for your buyers’ loan files? Those are in the ARIVE agent portal, which has its own sign-in. You’ll find the link after you sign in here, or on the <a href="/realtors/sign-in/">Realtor sign-in page</a>.</p>
+  </section>
+
+  <section id="step-sign-up" class="hidden" aria-labelledby="h-sign-up">
+    <h1 id="h-sign-up">Create your agent account</h1>
+    <p class="lede">Free for any licensed real estate agent, whether or not you send us business. We’ll email you a link to choose your password.</p>
+    <p class="help">We’ll look up your license after you sign up, and turn off the account if we can’t confirm it.</p>
+    <form id="sign-up" class="stack" novalidate>
+      <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label>Real estate license number <input name="license" autocomplete="off" required maxlength="30"></label>
+      <label>License state <select name="licenseState" required><option value="">Choose a state</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option selected>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></label>
+      <div class="hidden" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input name="agree" type="checkbox" required> <span>I agree to Summit Home Loans LLC’s <a href="/terms-and-conditions/" target="_blank" rel="noopener">Terms and Conditions (new tab)</a> and <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy (new tab)</a>.</span></label>
+      <button class="primary" type="submit">Email me the link</button>
+      <p id="sign-up-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="go">Already have an account? <a href="#sign-in">Sign in</a></p>
+  </section>
+
+  <section id="step-forgot" class="hidden" aria-labelledby="h-forgot">
+    <h1 id="h-forgot">Reset your password</h1>
+    <p class="lede">Enter your agent account email. We’ll send a link that works for one hour.</p>
+    <form id="forgot" class="stack" novalidate>
+      <label>Email <input name="email" type="email" autocomplete="username" required maxlength="200"></label>
+      <button class="primary" type="submit">Email me the link</button>
+      <p id="forgot-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="go"><a href="#sign-in">Back to sign in</a></p>
+  </section>
+
+  <section id="step-sent" class="hidden" aria-labelledby="h-sent">
+    <h1 id="h-sent">Check your email</h1>
+    <p class="lede" id="sent-text"></p>
+    <p class="help">Nothing after a few minutes? Check your spam folder, or call <a href="tel:+18018558535">801-855-8535</a>.</p>
+    <p class="go"><a href="#sign-in">Back to sign in</a></p>
+  </section>
+
+  <section id="step-set-password" class="hidden" aria-labelledby="h-set-password">
+    <h1 id="h-set-password">Choose your password</h1>
+    <form id="set-password" class="stack" novalidate>
+      <label>New password <small>At least 12 characters. A short phrase works well.</small><input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></label>
+      <button class="primary" type="submit">Save password</button>
+      <p id="set-password-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="help">If you’re new, you’ll set up two-step sign-in next, with an authenticator app on your phone.</p>
+    <p class="help">Link not working? <a href="#sign-up">Sign up again</a> if you’re new, or <a href="#forgot">reset your password</a>.</p>
   </section>
 
   <section id="step-password" class="hidden" aria-labelledby="h-password">
@@ -44,10 +95,10 @@
 
   <section id="step-mfa" class="hidden" aria-labelledby="h-mfa">
     <h1 id="h-mfa">Set up two-step sign-in</h1>
-    <p class="lede">Summit team accounts need a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password) each time you sign in.</p>
+    <p class="lede">You’ll need a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password) each time you sign in.</p>
     <ol>
-      <li>In your authenticator app, add an account and choose to enter a setup key.</li>
-      <li>Type this key: <span id="mfa-secret" class="secret">…</span></li>
+      <li>On your phone, choose “Open my authenticator app” below. Or open the app yourself, add an account and choose to enter a setup key.</li>
+      <li>If the app asks for a key, use this one: <span id="mfa-secret" class="secret">…</span> <span class="key-tools"><button type="button" id="mfa-copy">Copy key</button> <a class="button" id="mfa-open" href="#">Open my authenticator app</a></span></li>
       <li>Enter the 6-digit code the app shows.</li>
     </ol>
     <form id="mfa" class="stack" novalidate>

@@ -11,7 +11,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 If you need to borrow more than the national baseline, you may still be able to use a conforming loan. The county, number of units and amount you’ll borrow determine where to start.
 
-### Who this loan may fit
+### Is your loan in the high-balance range?
 
 Ask about high-balance financing if your loan is above the national baseline but within the higher conforming limit for that county and unit count. If the loan is above the applicable county limit, ask about jumbo instead.
 
@@ -38,12 +38,12 @@ Last checked December 7, 2026.
 - Fannie Mae: High-balance eligibility and underwriting
 - CFPB: How county and unit limits work
 
-### How Summit can help
+### What we’ll check for your county
 
 We’ll check the county and unit limit for your price range. If there’s more than one way to finance it, we’ll compare what it would cost to borrow the full amount versus putting enough down to use a smaller loan.
 
 #### What to have ready
 
 Bring the property address, number of units, price and planned down payment. Ask which loan limit applies to your transaction before you change how much cash you plan to bring.
-- [Talk to a Summit advisor](tel:+18018558535)
-- [Prepare a rate quote](/#rate-quote)
+- [Call Summit](tel:+18018558535)
+- [Get my numbers](/mortgage-rates/#summit-quote-wizard)

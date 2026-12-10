@@ -68,7 +68,7 @@ Thanks,
 
 Hi {{contact.first_name}},
 
-When you compared loans on our site, did one option have a lower payment but more cash due at closing?
+When you compared loans on our site, did one option have a lower payment but more points?
 
 That trade shows up in most quotes. Points and lender fees buy a lower rate. Whether they're worth it depends on how long you'll keep the loan. Divide the extra cost by the monthly savings, and you'll see how many months it takes to come out ahead.
 

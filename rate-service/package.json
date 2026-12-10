@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "engines":{"node":">=22"},
-  "scripts":{"start":"node src/server.mjs","test":"node --test test/*.test.mjs"}
+  "scripts":{"start":"node src/server.mjs","public":"node src/public-server.mjs","load-sheets":"node src/intake/load-drafts.mjs","test":"node --test test/*.test.mjs"}
 }

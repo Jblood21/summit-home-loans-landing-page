@@ -7,7 +7,7 @@
 .summit-hybrid .cc-stage>p{max-width:34ch;font-size:clamp(1.08rem,1.65vw,1.36rem)}
 .summit-hybrid .cc-shade{background:linear-gradient(90deg,#102838f0 0%,#102838dc 28%,#10283879 52%,#10283817 83%,#1028380c)}
 .summit-hybrid .cc-proof{border-color:#e5d7c7;background:#fff;box-shadow:0 5px 18px #34291f24}
-.summit-hybrid .summit-team{background:linear-gradient(#f5f2ed36,#f5f2ed4d),url('/images/summit-brick.webp') center 48% / cover no-repeat #eee4db;border:0;padding:clamp(2rem,3.85vw,4rem) 0}
+.summit-hybrid .summit-team{background:linear-gradient(#f5f2ed36,#f5f2ed4d),url('/images/summit-brick-1400.webp') center 48% / cover no-repeat #eee4db;border:0;padding:clamp(2rem,3.85vw,4rem) 0}
 .summit-hybrid .cc-proof-rail{height:25px;overflow:visible}
 @media(max-width:700px){.summit-hybrid .cc-proof-rail{height:19px}}
 .summit-hybrid .summit-team .ed-frame{max-width:min(1200px,calc(100% - 2rem));padding:clamp(1.7rem,4.9vw,4.85rem);background:#fff;border:1px solid #e7ebed;box-shadow:0 12px 36px #31251e30;gap:clamp(1.8rem,4.2vw,4.5rem)}

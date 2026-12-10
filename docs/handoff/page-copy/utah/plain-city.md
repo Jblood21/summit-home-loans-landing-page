@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Plain City, Utah
 
-Plain City developed on the western side of Weber County. The city maintains a local history archive and publishes the records of its incorporation and town boards.
+Plain City is on the western side of Weber County, and sewer charges there depend on which system serves the address.
 
 ### Setting up utilities in Plain City
 
@@ -30,7 +30,7 @@ Use the school district’s address tool to confirm the assigned school for a sp
 ### Places to get to know
 
 - Lee Olsen ParkDetails
-A city park listed in Plain City’s official facilities guide.
+One of Plain City’s city parks.
 - [Official information (opens in a new tab)](https://www.plaincityutah.gov/departments/parks-facilities-reservations/city-parks-facilities)
 - Close
 - Official information (opens in a new tab)

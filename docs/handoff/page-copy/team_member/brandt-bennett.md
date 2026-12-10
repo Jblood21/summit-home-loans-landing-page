@@ -17,7 +17,7 @@ NMLS #2396753
 
 ### Ask a question
 
-Email the Summit team with your question for Brandt.
+Email your question for Brandt to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Brandt%20Bennett)
 
 ### Meet with Brandt

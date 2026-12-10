@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lender sheets | Summit Home Loans</title>
+<link rel="stylesheet" href="/admin.css">
+<script type="module" src="/admin/sheets.mjs"></script>
+</head>
+<body>
+<main>
+  <header><p class="brand">Summit Home Loans</p><h1>Lender sheets</h1>
+    <p>Read a saved sheet into a draft, compare it with the published one, then publish. Nothing publishes by itself.</p>
+    <p><a href="/admin">Single pricing sheet (older form)</a></p></header>
+  <section class="panel" aria-labelledby="state-title">
+    <h2 id="state-title">Status</h2>
+    <p id="overall">Checking the sheets…</p>
+    <div id="missing"></div>
+    <label class="narrow">Your name (saved with every change)<input id="name" autocomplete="name" maxlength="80"></label>
+    <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
+  </section>
+  <section class="panel" aria-labelledby="lenders-title">
+    <h2 id="lenders-title">Lenders</h2>
+    <button id="load" type="button">Read the saved sheets into drafts</button>
+    <p class="help">Uses the files already saved on this computer. It doesn’t download anything.</p>
+    <div id="lenders"></div>
+  </section>
+  <section class="panel" id="compare" aria-labelledby="compare-title" hidden>
+    <h2 id="compare-title" tabindex="-1">Compare</h2>
+    <div id="compare-body"></div>
+  </section>
+  <section class="panel" aria-labelledby="pause-title">
+    <h2 id="pause-title">Pause all quotes</h2>
+    <p id="pause-help"></p>
+    <form id="pause"><label class="narrow"><span id="pause-label"></span><input name="approval" required autocomplete="off" spellcheck="false"></label><button id="pause-button"></button></form>
+  </section>
+  <section class="panel" aria-labelledby="facts-title">
+    <h2 id="facts-title">Facts the sheets don’t print</h2>
+    <p class="help">Until these are recorded, the loans that need them aren’t priced.</p>
+    <form id="comp"><fieldset><legend>Compensation limit</legend>
+      <p id="comp-now"></p>
+      <div class="grid">
+        <label>Lender<select name="lenderId" required></select></label>
+        <label>Most the lender allows (% of loan)<input name="pct" inputmode="decimal" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="noPct"> No percent limit</label>
+        <label>Most the lender allows ($)<input name="dollars" inputmode="decimal" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="noDollars"> No dollar limit</label>
+        <label>Where this comes from<input name="source" required maxlength="200" autocomplete="off"></label>
+      </div><button>Save compensation limit</button></fieldset></form>
+    <form id="mi"><fieldset><legend>Conventional mortgage insurance card</legend>
+      <p id="mi-now"></p>
+      <label>Table<textarea name="table" rows="6" required spellcheck="false" aria-describedby="mi-help"></textarea></label>
+      <p class="help" id="mi-help">First line: LTV, then the score ranges (like 740-759). Each next line: a loan-to-value range (like 90.01-95), then the yearly percent for each score range. Separate cells with commas or tabs. Leave a cell blank if you don’t know it.</p>
+      <fieldset><legend>Programs this card covers</legend>
+        <label class="check"><input type="checkbox" name="variants" value="standard"> Standard conventional</label>
+        <label class="check"><input type="checkbox" name="variants" value="homeready"> HomeReady</label>
+        <label class="check"><input type="checkbox" name="variants" value="homepossible"> Home Possible</label></fieldset>
+      <label class="narrow">Where this comes from<input name="source" required maxlength="200" autocomplete="off"></label>
+      <button>Save mortgage insurance card</button></fieldset></form>
+  </section>
+  <section class="panel" aria-labelledby="history-title"><h2 id="history-title">Recent changes</h2><ul id="history"></ul></section>
+</main>
+</body>
+</html>

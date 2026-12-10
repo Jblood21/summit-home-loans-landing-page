@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in Hyrum, Utah
 
-Hyrum is in southern Cache Valley. Take a drive to the reservoir as well as the places you’ll go every week to see how the location works for you.
+Hyrum is in southern Cache Valley and home to Hyrum State Park. Start with the city for your utility account.
 
 ### Setting up utilities in Hyrum
 

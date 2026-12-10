@@ -8,7 +8,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Disclosures
 
-Effective December 7, 2026
+Effective December 9, 2026
 
 Summit Home Loans LLC · Company NMLS #1790749
 
@@ -16,23 +16,7 @@ Summit Home Loans LLC · Company NMLS #1790749
 
 Summit Home Loans LLC is a licensed mortgage broker, NMLS #1790749, at 375 N Main St, Suite 201, Kaysville, UT 84037. We compare loans from wholesale lenders. The lender you choose makes the final credit decision and funds the loan.
 
-Check our licenses in NMLS Consumer Access, or see licensing and how to verify an advisor.
-
-### State licenses
-
-Summit Home Loans LLC is licensed in Utah, Idaho, California, Texas and Florida. License numbers, license types and status for each state are in NMLS Consumer Access. The agency that licenses us in each state:
-
-- Utah: Utah Division of Real Estate, 160 East 300 South, Salt Lake City, UT 84111, 801-530-6747, commerce.utah.gov/realestate
-- Idaho: Idaho Department of Finance, 11341 W. Chinden Blvd., Building 4, Floor 3, Boise, ID 83714, 208-332-8000, finance.idaho.gov
-- California: the license type and the agency that issued it are listed in NMLS Consumer Access. California mortgage licenses come from the Department of Financial Protection and Innovation (1-866-275-2677) or the Department of Real Estate.
-- Texas: Texas Department of Savings and Mortgage Lending, 2601 N. Lamar, Suite 201, Austin, TX 78705, 1-877-276-5550, sml.texas.gov. See the Texas notice below.
-- Florida: Office of Financial Regulation, 200 E. Gaines Street, Tallahassee, FL 32399, 850-487-9687, flofr.gov
-
-#### Texas consumer complaint and recovery fund notice
-
-CONSUMERS WISHING TO FILE A COMPLAINT AGAINST A COMPANY OR A RESIDENTIAL MORTGAGE LOAN ORIGINATOR SHOULD COMPLETE AND SEND A COMPLAINT FORM TO THE TEXAS DEPARTMENT OF SAVINGS AND MORTGAGE LENDING, 2601 NORTH LAMAR, SUITE 201, AUSTIN, TEXAS 78705. COMPLAINT FORMS AND INSTRUCTIONS MAY BE OBTAINED FROM THE DEPARTMENT’S WEBSITE AT WWW.SML.TEXAS.GOV. A TOLL-FREE CONSUMER HOTLINE IS AVAILABLE AT 1-877-276-5550.
-
-THE DEPARTMENT MAINTAINS A RECOVERY FUND TO MAKE PAYMENTS OF CERTAIN ACTUAL OUT OF POCKET DAMAGES SUSTAINED BY BORROWERS CAUSED BY ACTS OF LICENSED RESIDENTIAL MORTGAGE LOAN ORIGINATORS. A WRITTEN APPLICATION FOR REIMBURSEMENT FROM THE RECOVERY FUND MUST BE FILED WITH AND INVESTIGATED BY THE DEPARTMENT PRIOR TO THE PAYMENT OF A CLAIM. FOR MORE INFORMATION ABOUT THE RECOVERY FUND, PLEASE CONSULT THE DEPARTMENT’S WEBSITE AT WWW.SML.TEXAS.GOV.
+We’re licensed in Utah, Idaho, California, Texas and Florida. See [our state licenses, the agency that licenses us in each state and the Texas complaint notice](/licensing/#state-licenses), or check our licenses in NMLS Consumer Access.
 
 ### Equal Housing Opportunity
 
@@ -56,7 +40,7 @@ Some links go to services we don’t run, such as the ARIVE loan portal, LoanBas
 ### Realtors and referrals
 
 - Summit doesn’t pay or accept referral fees, gifts or anything of value for sending or receiving business.
-- Our agent tools and the agent portal help agents follow shared clients’ loans and run numbers. They aren’t offered in exchange for referrals.
+- Any licensed real estate agent can use our agent tools, whether or not they send us business. The agent portal shows a loan’s status only to the agent the borrower names. Neither is offered in exchange for referrals.
 - You’re free to choose any lender, real estate agent, title company or other provider.
 - Summit doesn’t own part of, and isn’t owned by, a real estate brokerage, title company or other settlement provider.
 
@@ -70,7 +54,7 @@ Some links go to services we don’t run, such as the ARIVE loan portal, LoanBas
 
 ### Text messages
 
-When you check the box to get texts on one of our forms, you agree that Summit Home Loans LLC may text you at the number you gave about your request, your loan and, if you choose, rates and news. Texts may be sent by automated technology. Agreeing isn’t required to get a loan or any service. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help.
+When you check the box to get texts on one of our forms, you agree that Summit Home Loans LLC may text you at the number you gave about your question, your loan or an event you signed up for, depending on the box you check. Texts may be sent by automated technology. Agreeing isn’t required to get a loan or any service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.
 
 ### Email
 

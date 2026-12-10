@@ -17,7 +17,7 @@ NMLS #2673773
 
 ### Ask a question
 
-Email the Summit team with your question for Daniel.
+Email your question for Daniel to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Daniel%20Bui)
 
 ### Meet with Daniel

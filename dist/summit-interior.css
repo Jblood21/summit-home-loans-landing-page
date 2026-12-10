@@ -14,7 +14,7 @@
   color:var(--si-ink);
 }
 .summit-interior .layout,.summit-interior .plan-hero .layout {
-  width:min(1190px,calc(100% - 96px));
+  width:min(1230px,calc(100% - 96px));
 }
 .atlas.summit-interior :focus-visible {
   outline:2px solid var(--si-focus);
@@ -53,6 +53,8 @@
   border:1px solid #cfc5b9;
   background:#dddad2;
 }
+.summit-interior .summit-plan-picture figcaption{padding:.5rem .7rem;background:var(--si-paper);color:#48535c;line-height:1.4}
+.summit-interior .summit-plan-picture figcaption a{color:inherit}
 .atlas.summit-interior .plan-hero img,.summit-interior .summit-first-picture img {
   display:block;
   width:100%;

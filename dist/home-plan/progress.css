@@ -16,8 +16,8 @@
 .home-plan [data-plan-step][data-complete=true]{color:#285a61;font-weight:760}
 .home-plan .plan-store-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
 .home-plan .plan-store-actions button{min-height:44px;border:1px solid #9caaaf;padding:.38rem .65rem;border-radius:4px;background:#fff;color:#193b45;font:inherit;font-size:.91rem;font-weight:710;cursor:pointer}
-.home-plan #plan-save{background:#225789;border-color:#225789;color:#fff}
-.home-plan #plan-save:hover{background:#194571}
+.home-plan .plan-store-actions #plan-save{background:#195480;border-color:#195480;border-radius:6px;color:#fff;text-decoration:none}
+body.atlas.home-plan:not(#_) #plan-save:is(:hover,:active){background:#103c5d;border-color:#103c5d}
 .home-plan .plan-store-actions button:disabled{border-color:#ddd9d0;color:#626a70;background:#efede8;cursor:default}
 .home-plan #plan-store-status{font-size:.91rem;margin:.62rem 0 0;font-weight:630}
 .home-plan #plan-store-status:empty{display:none}
@@ -48,3 +48,7 @@
 @media(max-width:760px){.home-plan .plan-handoff-steps{grid-template-columns:1fr}}
 @media print{.home-plan .plan-handoff,.home-plan .plan-how,.home-plan .plan-privacy{display:none!important}}
 .home-plan .plan-hero .budget-hero-actions a:not(.plan-button){color:#183146;font-weight:650;text-underline-offset:.22em;min-height:44px;display:inline-flex;align-items:center}
+/* "Your numbers are in the cash plan now" moves next to the result (unified-plan.mjs); it isn't part of the printed plan. */
+.home-plan #plan-transfer-status{margin:.35rem 0 .8rem;font-weight:630;color:#30475a}
+.home-plan #plan-transfer-status:empty{display:none}
+@media print{.home-plan #plan-transfer-status{display:none!important}}

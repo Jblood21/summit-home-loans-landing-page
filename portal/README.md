@@ -1,8 +1,10 @@
 # Summit portal prototype
 
-Agent accounts, agent-saved appraisal prep packets, a secure document upload for clients and prospects, and a staff page to review uploads and manage accounts.
+Agent accounts, agent-saved appraisal prep packets, a secure document upload for clients and prospects, a staff page to review uploads and manage accounts, and a loan officer area (profile editing with admin approval, and a social media lab). The LO area is documented in [docs/portal/lo-tools.md](../docs/portal/lo-tools.md).
 
 **Status: prototype. Loopback only, off by default, not production-ready.** Use made-up test data only. Nothing here is connected to ARIVE, HighLevel, email or any other service.
+
+**Agent sign-up, password reset and closing an account** are in [docs/portal/agent-accounts.md](../docs/portal/agent-accounts.md). To try them: `npm run agents` (temporary data, emails printed and never sent).
 
 ## Run it locally
 
@@ -27,24 +29,31 @@ Data lives in `portal/var/` (git-ignored): `accounts.json`, `audit.log`, `upload
 | `PORTAL_ENC_KEY` | required | 32 random bytes, base64. AES-256-GCM key for files, contact details, packets and two-step secrets. |
 | `PORTAL_ENC_KEY_PREVIOUS` | none | Comma-separated old keys, still accepted for decrypting during a rotation. |
 | `PORTAL_PORT` | 4185 | Port on 127.0.0.1. |
+| `AGENT_ACCOUNTS_ENABLED` | off | `true` turns on agent sign-up and emailed password reset, requires two-step sign-in for agents and deletes security log entries after 12 months. |
+| `PORTAL_AGENTS_ONLY` | off | `true` closes the upload and loan officer areas. |
+| `AGENT_HIGHLEVEL_ORIGIN` | `https://app.gohighlevel.com` | The one HighLevel address used for agents’ links. https, no path. |
+| `PORTAL_PUBLIC_ORIGIN` | none | The portal’s https address when it’s behind a proxy. With agent accounts on it also needs `HIGHLEVEL_TOKEN`, `HIGHLEVEL_LOCATION_ID` and `AGENT_MAIL_FROM`. |
 | `PORTAL_RETENTION_DAYS` | 30 | Uploads older than this are deleted hourly. |
 | `PORTAL_SITE_ORIGIN` | http://127.0.0.1:4175 | Where links to public site pages go. |
 | `PORTAL_TRUST_PROXY` | off | Where the visitor’s IP comes from, for rate limits and the audit log. Off: the connection’s address, and `X-Forwarded-For` / `CF-Connecting-IP` are ignored. `cloudflare`: `CF-Connecting-IP`. `1`–`9`: the number of your own proxies in front; the IP is the right-most `X-Forwarded-For` entry they didn’t write. Set it only when every request really comes through those proxies, or visitors can fake their IP. Any other value stops the portal at start-up. |
 
-Other commands: `node portal/server.mjs create-agent <email> <name>`, `node portal/server.mjs purge --dry-run`, `node portal/server.mjs purge`. Tests: `node --test portal/test/` (also in `npm test`).
+Other commands: `node portal/server.mjs create-agent <email> <name>`, `create-admin <email> <name>`, `create-lo <email> <team-slug> <name>`, `node portal/server.mjs purge --dry-run`, `node portal/server.mjs purge`. Tests: `node --test portal/test/` (also in `npm test`).
 
 ## How it fits together
 
 - `server.mjs`: one Node HTTP server, no dependencies. Serves the portal pages, read-only public site assets (styles, fonts, images, the appraisal prep module), and a JSON API.
+- `lib/agent-tools.mjs`: the tool links each agent sees and the staff settings behind them.
+- `lib/agent-accounts.mjs`: agent sign-up, emailed links, password reset, closing an account, clean-up of unused accounts. Off without `AGENT_ACCOUNTS_ENABLED=true`.
 - `lib/security.mjs`: scrypt password hashing, TOTP, AES-256-GCM sealing, upload type detection.
-- `public/`: sign-in, agent dashboard, staff page, upload page. `ap-account.mjs` adds “Save to my account” to the appraisal prep tool when it’s opened through the portal (`/agent/appraisal-prep/`), using the `appraisalPrepApi` export in `dist/realtors/appraisal-prep/appraisal-prep.mjs`. On the public site that export is unused and the tool still sends nothing.
+- `lib/lo-area.mjs`: the loan officer area (roles `lo` and `admin`): profile drafts and approval, content library, caption check, export archive. Helpers: `lib/image.mjs` (PNG decode, JPEG re-encode, metadata stripping), `lib/social-import.mjs`, `lib/ai-caption.mjs`, `lib/highlevel-social.mjs` (all off without their environment variables).
+- `public/`: sign-in, agent dashboard, staff page, upload page, LO tools (`/lo/`) and LO admin (`/lo-admin/`). `ap-account.mjs` adds “Save to my account” to the appraisal prep tool when it’s opened through the portal (`/agent/appraisal-prep/`), using the `appraisalPrepApi` export in `dist/realtors/appraisal-prep/appraisal-prep.mjs`. On the public site that export is unused and the tool still sends nothing.
 
 ## Security controls in the prototype
 
-- **Accounts:** created by Summit staff only (staff page or CLI). No self sign-up. Temporary passwords are shown once and must be changed at first sign-in. Password resets are staff-only and sign the person out everywhere.
+- **Accounts:** created by Summit staff (staff page or CLI), or by agents themselves when `AGENT_ACCOUNTS_ENABLED=true`. Temporary passwords are shown once and must be changed at first sign-in. Password resets sign the person out everywhere. Staff do them, or agents by emailed link when agent accounts are on. Summit team accounts can’t be reset by email.
 - **Passwords:** scrypt (N=2^15, r=8, p=1) with a unique 16-byte salt, constant-time comparison, the same work done for unknown emails, minimum 12 characters.
 - **Wrong-password throttling, not lockout:** per account, 3 free tries, then each try waits 1, 2, 4 … up to 60 seconds after the last failure (HTTP 429 with `Retry-After`), even with the right password. A stranger can slow an account down but can’t lock the real user out. Only 50 wrong tries in a row (no success in between, counter resets after a day) pause sign-in for an hour; that writes a `login.locked` entry to the audit log for staff, the staff page shows the account as locked, and staff can unlock it. Unknown emails get exactly the same delays, replies and timing. Per-IP limits on top: 20 sign-in attempts per 15 minutes and 10 uploads per hour per visitor IP (see `PORTAL_TRUST_PROXY`). Login errors don’t reveal whether an account exists.
-- **Two-step sign-in:** TOTP (RFC 6238) with any authenticator app. Required for Summit team accounts before they can see uploads; optional for agents. Codes can’t be reused. Turning it on, moving it to a new phone or turning it off needs the current password, plus a code from the current authenticator when one is set; staff can’t turn it off. Changing the password needs the same.
+- **Two-step sign-in:** TOTP (RFC 6238) with any authenticator app. Required for Summit team accounts before they can see uploads; optional for staff-created agents in the local prototype, required for agents once agent accounts or a public address is on. Codes can’t be reused. Turning it on, moving it to a new phone or turning it off needs the current password, plus a code from the current authenticator when one is set; staff can’t turn it off. Changing the password needs the same.
 - **Re-checks:** five wrong passwords or codes on those changes sign the session out (`reauth.signout` in the audit log).
 - **Sessions:** random 256-bit token in an `HttpOnly; SameSite=Strict` cookie (`Secure` and the `__Host-` prefix under HTTPS). Server-side expiry: 30 minutes idle, 12 hours absolute. Only a hash of the token is kept. A new token and CSRF token are issued at sign-in and after any password or two-step change; the old token stops working, and the person’s other sessions are signed out.
 - **CSRF:** every write must come from the portal’s own origin, carry the `X-Summit-Portal: 1` header, and (when signed in) the session’s CSRF token.

@@ -9,7 +9,7 @@ Reviewed Dec 7, 2026 against the working tree (preview v43 plus other agents' in
 | File | Change |
 |---|---|
 | `tools/security/site-policy.mjs` (new) | One source for headers, CSP, HSTS stages, robots.txt, ai.txt, security.txt and the host bot rules. Holds the two decisions (`AI_TRAINING`, `SECURITY_CONTACTS`). |
-| `tools/build-production.mjs` | Writes `_headers` from the policy (site-wide CSP with `frame-ancestors 'none'` and `upgrade-insecure-requests`, staged HSTS, COOP, CORP, fuller Permissions-Policy without the dead `interest-cohort`), the new robots.txt, `ai.txt`, `/.well-known/security.txt`. `--hsts=launch\|full\|preload` (default `launch`, 1 day). Allows Turnstile's origin in CSP only if `dist/lead-config.mjs` has a site key (it's empty). Fails the build if `_redirects` points off-site. |
+| `tools/build-production.mjs` | Writes `_headers` from the policy (site-wide CSP with `frame-ancestors 'none'` and `upgrade-insecure-requests`, staged HSTS, COOP, CORP, fuller Permissions-Policy without the dead `interest-cohort`), the new robots.txt, `ai.txt`, `/.well-known/security.txt`. `--hsts=launch\|full\|preload` (default off; `launch` is 1 day). Allows Turnstile's origin in CSP only if `dist/lead-config.mjs` has a site key (it's empty). Fails the build if `_redirects` points off-site. |
 | `tools/security/form-guard.mjs` (new) | Server-side checks for `/api/lead`: Origin, JSON content type, size, honeypot, time-to-submit, link spam, field validators, Turnstile verification (skipped unless a secret is set). For the lead-capture agent to import. |
 | `tools/tests/security.test.mjs` (new) | 13 checks: page CSP baseline, no inline code, mixed content, SRI, `noopener`, no HTML/eval sinks, no secrets in browser files, servers bound to 127.0.0.1 with Host checks, and the built `_headers`, robots.txt, ai.txt/llms.txt/sitemap agreement, security.txt, redirects, host config freshness, form guard. Runs in `npm test` ("Quote report, SEO, Realtor tools" group). |
 | `docs/security/host/` (new, generated) | `cloudflare-custom-rules.json`, `cloudflare-rate-limits.json`, `netlify-bot-filter.js`. Regenerate with `node tools/security/site-policy.mjs --write-host-config`; the test fails if they drift. |
@@ -42,7 +42,7 @@ Severity is for the launched site. "Owner" is who should fix it.
 
 **M4. Upload types disagree between page and portal.** The homepage accepts WebP (`dist/home-sections.mjs:4`); the portal rejects it (`portal/lib/security.mjs`, no WebP in `UPLOAD_TYPES`/`detectType`). A WebP that passes the page fails on the server. Owner: homepage and portal agents; pick one list.
 
-**M5. HSTS went to one year on the first deploy (fixed).** The old `_headers` sent `max-age=31536000; includeSubDomains` from day one, which strands any subdomain that isn't on HTTPS yet for a year. Now `launch` (1 day) by default, `--hsts=full` after two weeks, `preload` only with approval.
+**M5. HSTS went to one year on the first deploy (fixed).** The old `_headers` sent `max-age=31536000; includeSubDomains` from day one, which strands any subdomain that isn't on HTTPS yet for a year. Now off by default; `--hsts=launch` (1 day) once HTTPS is confirmed on every subdomain, `--hsts=full` after two weeks, `preload` only with approval.
 
 **M6. No HTTP-level CSP, so no `frame-ancestors` (fixed).** Meta CSP can't carry `frame-ancestors`; clickjacking protection relied on `X-Frame-Options` alone. The header CSP now adds it plus `upgrade-insecure-requests`, and is a union of what pages need, so each page's own meta CSP still decides.
 

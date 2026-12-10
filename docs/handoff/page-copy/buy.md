@@ -7,9 +7,11 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 - [Summit Home Loans](/)
 
-## Buying a home
+## What do you need to buy a home?
 
-Find out how much you can put toward a home, what you’ll need at closing, and when you’ll want financing in place.
+Work out what you can put toward a home, what you’ll need at closing and when to have financing in place.
+- [Get my numbers](/mortgage-rates/#summit-quote-wizard)
+- [Call Summit](tel:+18018558535)
 
 ### Start with your situation
 
@@ -48,3 +50,9 @@ Explore mortgage loan options · Explore Northern Utah city guides
 
 Find a short budget walkthrough, printable worksheets, and guides you can come back to as you shop.
 - [Explore buyer resources](/buyer-resources/)
+
+### Not sure where to start?
+
+Tell us when you’d like to move and about how much you have saved. We’ll help you decide what to check first.
+- [Call Summit](tel:+18018558535)
+- [Start my application](https://summit.my1003app.com/103895/register)

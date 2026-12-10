@@ -8,17 +8,17 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Need help with your Summit loan?
 
-If you’re buying or refinancing with us now, call the person you’ve been working with. If you’re not sure who to ask, call the Summit office.
+If you’re buying or refinancing with Summit now, here’s who to call and where to send documents.
 - [Call 801-855-8535](tel:+18018558535)
 
 ### Who to contact
 
 - Check your loan status
-- Call your Summit advisor or processor for an update. If you have a financing deadline coming up, have the date handy so we know what needs attention first.
+- Call your Summit advisor or processor for an update, or the Summit office if you’re not sure who that is. If you have a financing deadline coming up, have the date handy so we know what needs attention first.
 - See your loan file online
-- If your loan officer set you up in ARIVE, Summit’s loan system, sign in there to see what’s still needed and upload documents. Use the link in your ARIVE invitation email. It has its own password. No invitation, or can’t find it? Call [801-855-8535](tel:+18018558535).
+- If your advisor set you up in ARIVE, Summit’s loan system, sign in there to see what’s still needed and upload documents. Use the link in your ARIVE invitation email. It has its own password. No invitation, or can’t find it? Call [801-855-8535](tel:+18018558535).
 - Send a requested document
-- Use the secure link your Summit team already sent, or upload it in ARIVE. If you can’t find the link or aren’t sure a message came from us, call before sending tax returns, bank statements or ID.
+- Not sure a message came from us, or can’t find the link? Call before you send tax returns, bank statements or ID. Otherwise, use the secure link your Summit team sent or upload it in ARIVE.
 
 > Placeholders in the HTML: the ARIVE borrower portal button (address not verified; pattern https://SUBDOMAIN.my1003app.com/) and the secure upload page link (portal not deployed). Footer adds “Your loan file online” and “Send a document securely”, both pointing to the sections above.
 

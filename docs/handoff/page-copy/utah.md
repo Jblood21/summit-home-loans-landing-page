@@ -1,4 +1,4 @@
-# Northern Utah city guides | Summit Home Loans
+# Northern Utah homebuying guides | Summit Home Loans
 
 Route: `/utah/`
 Filed under: Local guides. In proposed production sitemap: yes.
@@ -7,9 +7,9 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 - [Buy a home](/buy/)
 
-## Northern Utah city guides
+## Northern Utah homebuying guides
 
-Get to know the city you’re considering. Find local utility contacts, links to schools, and what to verify at a specific address before you buy.
+Get to know the city you’re considering. Each guide covers down payment help, county loan limits, property taxes, utility contacts and schools.
 
 ### Explore by county
 

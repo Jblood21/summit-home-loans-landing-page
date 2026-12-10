@@ -36,7 +36,7 @@ Pick a financing question, go straight to a tool, or reach the team.
 - Tools
 - Find the calculators and comparisons.
 - Payment estimator
-- Estimate payment and cash to close.
+- Estimate what a home would cost each month.
 - Compare Loan Estimates
 - Review two quotes side by side.
 - For Realtors
@@ -44,7 +44,7 @@ Pick a financing question, go straight to a tool, or reach the team.
 - Client help
 - Find the right contact for your existing loan.
 - Google reviews
-- Open Summit’s Google listing.
+- Read what clients say on Google.
 - About and contact
 - Meet Summit and get the office number.
 
@@ -55,7 +55,7 @@ See the steps from setting your budget through closing, with answers to common m
 
 ### Company information
 
-Privacy Policy · Terms and Conditions · Disclosures · Licensing and state notices · Document retention · Accessibility
+Privacy policy · Terms and conditions · Disclosures · Licensing and state notices · Document retention · Accessibility
 
 ### Loan options and local guides
 

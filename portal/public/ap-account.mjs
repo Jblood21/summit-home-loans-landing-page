@@ -8,10 +8,10 @@ if(anchor&&appraisalPrepApi&&s.signedIn&&s.stage==='full'){
   let currentId=new URLSearchParams(location.search).get('packet')||'';
   const status=el('p',{class:'status',role:'status','aria-live':'polite'});
   const say=(msg,kind='ok')=>{status.textContent=msg;status.className='status '+kind;};
-  const saveBtn=el('button',{type:'button',class:'ap-quiet ap-account-save',text:'Save to my account'});
+  const saveBtn=el('button',{type:'button',class:'ap-primary',text:'Save to my account'});
   const newBtn=el('button',{type:'button',class:'ap-quiet',text:'Save as a new packet'});
   const panel=el('div',{class:'ap-account'},
-    el('p',{},el('strong',{text:'Signed in as '+s.user.name+'. '}),'Packets you save here stay in your Summit account and only you can see them. ',el('a',{href:'/agent/',text:'Back to your account'})),
+    el('p',{},el('strong',{text:'Signed in as '+s.user.name+'. '}),'Packets you save here stay in your Summit account. Other agents can’t see them. ',el('a',{href:'/agent/',text:'Back to your account'})),
     el('div',{class:'ap-store-actions'},saveBtn,newBtn),status);
   anchor.before(panel);
 
@@ -22,10 +22,14 @@ if(anchor&&appraisalPrepApi&&s.signedIn&&s.stage==='full'){
       currentId=r.packet.id;
       history.replaceState(null,'','?packet='+currentId);
       say('Saved to your account as “'+r.packet.title+'”.');
-    }catch(e){say(e.message,'error');}
+    }catch(e){say(e.status===401||e.status===403?'You’ve been signed out. Choose “Save on this device” below, then sign in again, open this tool and choose “Resume saved copy.”':e.message,'error');}
   };
   saveBtn.addEventListener('click',()=>save(false));
   newBtn.addEventListener('click',()=>save(true));
+
+  // Filling in a packet counts as activity, so a long one doesn't sign the agent out before saving.
+  let pinged=Date.now();
+  document.addEventListener('input',()=>{if(Date.now()-pinged>60*1000){pinged=Date.now();session().catch(()=>{});}});
 
   if(currentId){
     try{

@@ -58,10 +58,6 @@
         "url": "https://www.daviscountyutah.gov/recorder/property-search"
       },
       {
-        "label": "Bountiful City Power",
-        "url": "https://www.bountifulutah.gov/power"
-      },
-      {
         "label": "City phone directory",
         "url": "https://www.bountiful.gov/165/Bountiful-City-Phone-Directory"
       }
@@ -740,7 +736,7 @@
         "label": "Sunset city utility billing",
         "detail": "Find city water and garbage connection information, recycling and sewer contacts, and the current fee schedule.",
         "phone": "801-825-1628",
-        "url": "https://sunsetut.gov/utilities-info/"
+        "url": "https://www.sunsetut.gov/"
       },
       {
         "label": "Rocky Mountain Power",

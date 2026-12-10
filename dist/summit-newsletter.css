@@ -12,3 +12,16 @@
 #newsletter-status{font-size:.87rem;margin:.68rem 0 0;color:#dbe3e9}
 @media(max-width:740px){.summit-newsletter-card{grid-template-columns:1fr}.summit-newsletter>img{object-position:56% 45%}}
 @media(max-width:480px){.summit-newsletter{padding:6.35rem 0 1.45rem}.summit-newsletter-entry :is(input,button){flex:1 1 100%;width:100%}}
+
+/* Lead-capture pieces inside the dark newsletter card: consent text, errors and the thank-you must read on navy. */
+.summit-newsletter .lead-check{display:flex;gap:.6rem;align-items:flex-start;margin-top:.9rem}
+.summit-newsletter .lead-check input{width:1.25rem;height:1.25rem;flex:0 0 auto;margin-top:.15rem}
+body.atlas:not(#_) .summit-newsletter label{color:#fff}
+.summit-newsletter .lead-form,.summit-newsletter .lead-error{color:#fff}
+.summit-newsletter :is(.lead-status,.lead-status a){color:#fff}
+.summit-newsletter .lead-check a{color:#fff;text-decoration:underline}
+/* The preview note and the thank-you are light boxes, so their text is ink. */
+.summit-newsletter :is(.lead-preview,.lead-success),.summit-newsletter :is(.lead-preview,.lead-success) :is(p,a){color:#183146}
+.summit-newsletter :is(.lead-preview,.lead-success) a:focus-visible{outline-color:#183146}
+.summit-newsletter .lead-summary{background:#fff;color:#183146;border-radius:6px}
+.summit-newsletter .lead-summary :is(p,h2,h3,h4,strong,span){color:#183146}

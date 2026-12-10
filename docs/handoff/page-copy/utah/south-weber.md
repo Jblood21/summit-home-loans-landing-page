@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in South Weber, Utah
 
-South Weber incorporated in 1920. Its city parks include Canyon Meadows Park on Petersen Parkway.
+South Weber’s monthly city bill includes a transportation utility fee along with water, stormwater, sewer and garbage.
 
 ### Setting up utilities in South Weber
 
@@ -23,7 +23,7 @@ South Weber incorporated in 1920. Its city parks include Canyon Meadows Park on 
 - If the home uses natural gas, confirm that Enbridge serves the address and start or transfer service with the provider.
 - Check electric and gas service by address
 For electricity, start with your current bill or the Utah electric utility directory. A municipal system or cooperative may serve the address instead of Rocky Mountain Power.
-If the address is served by Rocky Mountain Power, residential service is 888-221-7070. For a property served by Enbridge Gas, call 800-323-5517 to check service. Not every home has a gas connection.
+If the address is served by Rocky Mountain Power, residential service is 888-221-7070. Not every home has a gas connection.
 
 ### Schools and attendance boundaries
 

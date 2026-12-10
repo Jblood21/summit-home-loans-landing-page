@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateLenderSheet, normalizePrice, sheetId, SHEET_SCHEMA } from '../src/lender-sheet.mjs';
+import { validateLenderSheet, splitLadder, normalizePrice, sheetId, SHEET_SCHEMA } from '../src/lender-sheet.mjs';
 import { NOW, sheetA, ladder, ficoLtvGrid } from './pricing-fixtures.mjs';
 
 const errorsOf = (sheet, opts = {}) => validateLenderSheet(sheet, { now: NOW, ...opts }).errors;
@@ -22,6 +22,8 @@ test('schema, identity, intake and time checks are hard failures', () => {
   fails(sheetA({ schema: 'summit.pricing.sheet/2' }), /^schema/);
   fails(sheetA({ lenderId: 'Lender A' }), /^lenderId/);
   fails(sheetA({ rawSha256: 'abc' }), /^rawSha256/);
+  for (const states of [undefined, [], ['Utah'], ['UT', 'UT'], 'UT', ['ut']]) fails(sheetA({ states }), /^states/);
+  fails(sheetA({ intake: { channel: 'lender-site', sourceUrl: 'http://lender.example/' }, parser: { kind: 'pdf', adapter: 'x', version: '1' } }), /sourceUrl/);
   fails(sheetA({ extra: 1 }), /extra: unknown field/);
   fails(sheetA({ intake: { channel: 'email', senderAuthenticated: false } }), /senderAuthenticated/);
   fails(sheetA({ intake: { channel: 'manual', enteredBy: ' ' } }), /enteredBy/);
@@ -47,6 +49,18 @@ test('ladder: price strictly falls as rate rises, 0.125 steps, at least 6 rows, 
   fails(dup, /listed twice/);
   fails(withProduct({ ladder: ladder(6.25) }), /outside -6…6 points/);
   fails(withProduct({ ladder: [{ ratePct: 6, lockDays: 30, price: '0.5' }] }), /ratePct, lockDays, price/);
+});
+
+test('a higher rate that pays less credit is dropped with a warning; the same reversal on the cost side still fails', () => {
+  const prices = (list) => withProduct({ ladder: list.map((price, k) => ({ ratePct: 6 + k * 0.125, lockDays: 30, price })) });
+  const credit = validateLenderSheet(prices([0.5, 0.1, -0.4, -0.9, -1.4, -1.2, -1.4, -1.9]), { now: NOW });
+  assert.deepEqual([credit.errors, credit.warnings.map((w) => w.id)], [[], ['credit-reversal:CONV30-FIXED@standard:6.625%, 6.75%']]);
+  // 6.625% pays less than 6.500%, and 6.750% only matches it: both are dropped. 6.875% pays more and stays.
+  const { kept, dropped, errors } = splitLadder(prices([0.5, 0.1, -0.4, -0.9, -1.4, -1.2, -1.4, -1.9]).products[0].ladder);
+  assert.deepEqual([kept.map((r) => r.ratePct), dropped.map((r) => r.ratePct), errors], [[6, 6.125, 6.25, 6.375, 6.5, 6.875], [6.625, 6.75], []]);
+  fails(prices([0.5, 0.6, -0.4, -0.9, -1.4, -1.5, -1.6]), /price must fall as rate rises \(6% → 6\.125%\)/);
+  fails(prices([0.5, 0.1, -0.4, 0.2, -1.4, -1.5, -1.6]), /price must fall/); // credit back to a cost
+  fails(prices([0.5, 0.1, -0.4, -0.9, -1.4, -1.2]), /at least 6 rates required, found 5/); // dropped rows don't count
 });
 
 test('a longer lock is never cheaper than a shorter one at the same rate', () => {

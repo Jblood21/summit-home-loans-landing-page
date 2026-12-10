@@ -31,7 +31,7 @@ const product = (variant, start, extra = {}) => ({
 /** lender-test-a: wider ladder (to 7.25%), a flat 0.125 adjustment, comp cap 2.75%, standard + HomeReady. */
 export function sheetA(override = {}) {
   return {
-    schema: SHEET_SCHEMA, lenderId: 'lender-test-a', rawSha256: 'a'.repeat(64),
+    schema: SHEET_SCHEMA, lenderId: 'lender-test-a', states: ['UT'], rawSha256: 'a'.repeat(64),
     intake: { channel: 'manual', enteredBy: 'test-fixture', senderAuthenticated: null },
     parser: { kind: 'manual', adapter: 'manual-entry', version: '1' },
     effectiveAt: '2026-12-08T15:00:00Z', expiresAt: '2026-12-09T00:00:00Z', priceConvention: 'points',
@@ -61,12 +61,15 @@ export const profiles = () => ({
 });
 
 export const scenario = (override = {}) => ({
-  option: 'CONV5', productId: 'CONV30-FIXED', purpose: 'purchase', price: 400000, fico: 760,
+  option: 'CONV5', productId: 'CONV30-FIXED', purpose: 'purchase', occupancy: 'primary', units: 1, propertyType: 'single-family', state: 'UT',
+  firstTimeBuyer: true, price: 400000, fico: 760,
   annualTax: 2400, annualInsurance: 1200, monthlyHoa: 25,
   mi: { annualPct: 0.5, months: 96, basis: 'original-base', upfrontPct: 0, financeUpfront: false },
-  fees: [
-    { label: 'Test title services', category: 'title', amount: 650, aprCharge: false },
-    { label: 'Test recording', category: 'recording', amount: 40, aprCharge: false },
-  ],
   ...override,
 });
+
+export const testFees = () => [
+  { label: 'Test title services', category: 'title', amount: 650, aprCharge: false },
+  { label: 'Test recording', category: 'recording', amount: 40, aprCharge: false },
+];
+export const feeTables = () => ({ UT: testFees });

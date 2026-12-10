@@ -9,7 +9,7 @@ Text extracted from authored HTML. The source page controls structure, runtime c
 
 ## Buying a home in West Haven, Utah
 
-West Haven sits west of Ogden in the Weber River area. The city has neighborhood parks, a trail network and a community arena.
+West Haven sits west of Ogden in the Weber River area. Its parks, trail network and community arena are worth a look on a visit.
 
 ### Setting up utilities in West Haven
 

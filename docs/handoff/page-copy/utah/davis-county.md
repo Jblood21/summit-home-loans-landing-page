@@ -1,75 +1,75 @@
-# Davis County homebuyer guides | Summit Home Loans
+# Buying a home in Davis County, Utah | Summit Home Loans
 
 Route: `/utah/davis-county/`
 Filed under: Local guides. In proposed production sitemap: yes.
 
 Text extracted from authored HTML. The source page controls structure, runtime content, links and styling.
 
-- [Northern Utah city guides](/utah/)
+- [Northern Utah homebuying guides](/utah/)
 
-## Davis County homebuyer guides
+## Buying a home in Davis County, Utah
 
-From North Salt Lake to the Wasatch foothills. Find the city you’re considering for local utility contacts, schools, and places to visit.
+Bountiful and Kaysville run their own power, and Woods Cross, Farmington, Layton and Clearfield each have a FrontRunner stop. Pick a city for its utility contacts, schools and places to visit.
 
 ### Explore the cities
 
-- BountifulBountiful incorporated in 1892. The city runs its own electric utility, so setting up power here looks different from setting it up in many nearby cities.
+- BountifulBountiful runs its own electric utility, so power, water and garbage all start with the city.
 
 #### Bountiful
 
-- CentervilleCenterville incorporated in 1915. The city’s trail network includes sections of the Legacy Parkway Trail along the valley floor and the Bonneville Shoreline Trail toward the foothills.
+- CentervilleCenterville’s trails run from the Legacy Parkway Trail on the valley floor to the Bonneville Shoreline Trail in the foothills.
 
 #### Centerville
 
-- ClearfieldClearfield incorporated in 1922. It has its own FrontRunner stop and public recreation sites such as Steed Park and Steed Pond.
+- ClearfieldClearfield has its own FrontRunner stop, plus Steed Park and Steed Pond.
 
 #### Clearfield
 
-- ClintonClinton became an incorporated city in 1936. Meadows Park and Trail Side Park are among the places the city maintains.
+- ClintonClinton’s utility office has setup forms for drinking water, sewer, garbage and secondary water.
 
 #### Clinton
 
-- FarmingtonFarmington incorporated in 1892 and is the Davis County seat. Farmington’s FrontRunner station and the Main Street county offices are two distinct landmarks.
+- FarmingtonFarmington is the Davis County seat, with county offices on Main Street and its own FrontRunner station.
 
 #### Farmington
 
-- Fruit HeightsFruit Heights incorporated in 1939. The city traces its name to orchards along Old Mountain Road, where its offices are now located.
+- Fruit HeightsIn Fruit Heights, the city bills drinking water, sewer and garbage, and green waste pickup is optional.
 
 #### Fruit Heights
 
-- KaysvilleKaysville incorporated in 1868. Its city parks include Wilderness Park, where foothill trails and picnic areas are a short trip from town.
+- KaysvilleKaysville runs its own power, water and garbage, and Wilderness Park’s foothill trails are a short trip from town.
 
 #### Kaysville
 
-- LaytonLayton incorporated in 1937. The city has its own FrontRunner station and public parks including Ellison Park on the west side.
+- LaytonLayton has its own FrontRunner station, and Ellison Park sits on the west side.
 
 #### Layton
 
-- North Salt LakeNorth Salt Lake incorporated in 1946. The city maintains trails in its foothills as well as parks on the valley floor.
+- North Salt LakeNorth Salt Lake keeps trails in its foothills and parks on the valley floor.
 
 #### North Salt Lake
 
-- South WeberSouth Weber incorporated in 1920. Its city parks include Canyon Meadows Park on Petersen Parkway.
+- South WeberSouth Weber’s city bill includes a transportation utility fee, and Canyon Meadows Park is on Petersen Parkway.
 
 #### South Weber
 
-- SunsetSunset incorporated in 1938. At Central Park on 1800 North, the city rents picnic shelters and other park space.
+- SunsetSunset publishes its utility fee schedule, and Central Park on 1800 North has picnic shelters the city rents out.
 
 #### Sunset
 
-- SyracuseSyracuse incorporated in 1935. Jensen Nature Park provides a neighborhood walk, and the city is the gateway to the Antelope Island causeway.
+- SyracuseSyracuse is the gateway to the Antelope Island causeway, and Jensen Nature Park is an easy neighborhood walk.
 
 #### Syracuse
 
-- West BountifulWest Bountiful incorporated in 1948. City Park sits by Pages Lane next to I‑15.
+- West BountifulWest Bountiful’s City Park sits on Pages Lane next to I-15.
 
 #### West Bountiful
 
-- West PointWest Point incorporated in 1935. Loy F. Blake Park is one of three city parks and is on North 3500 West.
+- West PointWest Point bills secondary water where it applies, and Loy F. Blake Park on North 3500 West is one of three city parks.
 
 #### West Point
 
-- Woods CrossWoods Cross incorporated in 1930. It has its own FrontRunner station and access to the Legacy Parkway Trail.
+- Woods CrossWoods Cross has a FrontRunner station and access to the Legacy Parkway Trail.
 
 #### Woods Cross
 

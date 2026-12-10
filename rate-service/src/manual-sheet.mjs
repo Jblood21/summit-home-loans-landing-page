@@ -1,6 +1,6 @@
 // Manual-entry adapter: a person keys a lender sheet as a plain object (or JSON text) before parsers exist.
 // Output is a normalized `summit.pricing.sheet/1`; run validateLenderSheet() on it before saving a draft.
-import { SHEET_SCHEMA, normalizePrice, canonicalSha256 } from './lender-sheet.mjs';
+import { SHEET_SCHEMA, UNKNOWN, normalizePrice, canonicalSha256 } from './lender-sheet.mjs';
 
 export const MANUAL_ADAPTER = Object.freeze({ kind: 'manual', adapter: 'manual-entry', version: '1' });
 
@@ -52,12 +52,13 @@ export function manualSheetFromEntry(entry) {
       termMonths: p.termMonths ?? 360, amortization: p.amortization ?? 'fixed',
       loanAmount: p.loanAmount, maxLtv: p.maxLtv, ladder: ladderRows(p, convention, `products[${i}]`),
     };
-    if (p.rateStep !== undefined) out.rateStep = p.rateStep;
+    for (const k of ['rateStep', 'maxRebatePct', 'lenderFee']) if (p[k] !== undefined) out[k] = p[k];
     return out;
   });
   const sheet = {
     schema: SHEET_SCHEMA,
     lenderId: entry.lenderId,
+    states: entry.states,
     rawSha256: canonicalSha256(entry),
     intake: { channel: 'manual', enteredBy: entry.enteredBy, senderAuthenticated: null },
     parser: { ...MANUAL_ADAPTER },
@@ -66,7 +67,8 @@ export function manualSheetFromEntry(entry) {
     priceConvention: 'points',
     products,
     adjustments: entry.adjustments ?? [],
-    lenderLimits: { maxLpcPct: null, maxLpcDollars: null, maxRebatePct: null, ...(entry.lenderLimits ?? {}) },
+    // A compensation limit left out is unknown, never "no limit".
+    lenderLimits: { maxLpcPct: UNKNOWN, maxLpcDollars: UNKNOWN, maxRebatePct: null, ...(entry.lenderLimits ?? {}) },
   };
   if (entry.notes !== undefined) sheet.notes = entry.notes;
   return sheet;

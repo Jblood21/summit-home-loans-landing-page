@@ -18,7 +18,7 @@ async function start(t){
   const dir=mkdtempSync(join(tmpdir(),'summit-admin-'));
   const pricingStore=join(dir,'pricing.json'), stateFile=join(dir,'checklist.json');
   writeFileSync(pricingStore,JSON.stringify({active:null,draft:sheet,paused:true,history:[]}));
-  const server=createAdmin({password,pricingStore,stateFile,now:()=>new Date('2026-12-07T20:00:00Z'),
+  const server=createAdmin({password,pricingStore,stateFile,sheetStore:join(dir,'sheets.json'),lenderFacts:join(dir,'facts.json'),now:()=>new Date('2026-12-07T20:00:00Z'),
     checkCommand:[process.execPath,['-e','console.log("fixture checks ok")']]});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const origin='http://127.0.0.1:'+server.address().port;
@@ -46,15 +46,22 @@ test('requires sign-in, serves pages, and lists every route',async t=>{
 
 test('checklist saves with a timestamp and rejects other windows and unknown items',async t=>{
   const {get,post,stateFile}=await start(t);
+  const before=(await (await get('/api/overview')).json()).checklist;
+  // Decided by Alan on 2026-12-08, so they start ticked.
+  assert.ok(!before.openDecisions.some(d=>['D2','P1'].includes(d.id)));
   assert.equal((await post('/api/checklist',{id:'D1',done:true},{Origin:'https://untrusted.example'})).status,403);
   assert.equal((await post('/api/checklist',{id:'nope',done:true})).status,400);
   assert.equal((await post('/api/checklist',{id:'D1',done:true,note:'Cloudflare Pages',by:'QA'})).status,200);
   const saved=JSON.parse(readFileSync(stateFile,'utf8')).items.D1;
   assert.deepEqual(saved,{done:true,note:'Cloudflare Pages',by:'QA',at:'2026-12-07T20:00:00.000Z'});
   const o=await (await get('/api/overview')).json();
-  assert.equal(o.checklist.done,1);
+  assert.equal(o.checklist.done,before.done+1);
+  assert.equal((await post('/api/checklist',{id:'D2',done:false})).status,200);
+  assert.equal((await (await get('/api/overview')).json()).checklist.done,before.done);
   assert.ok(!o.checklist.openDecisions.some(d=>d.id==='D1'));
   assert.equal(o.pricing.draft.id,'fixture-draft');
+  assert.deepEqual(o.lenderSheets.lenders[0],{name:'AmWest Funding',suspended:false,drafts:[],ready:[]});
+  assert.equal(o.lenderSheets.missing.length,3);
 });
 
 test('pricing preview runs the draft sheet and accepts scenario numbers only',async t=>{

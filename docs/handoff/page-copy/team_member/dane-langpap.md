@@ -17,7 +17,7 @@ NMLS #2504806
 
 ### Ask a question
 
-Email the Summit team with your question for Dane.
+Email your question for Dane to the Summit team.
 - [Email Summit](mailto:myloanteam@summithomeloans.com?subject=Mortgage%20question%20for%20Dane%20Langpap)
 
 ### Meet with Dane
