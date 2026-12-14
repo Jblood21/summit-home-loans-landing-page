@@ -35,3 +35,20 @@ Always-on rules for AI agents working in this folder. Claude Code reads this thr
 - Content gate: every wording change goes through the content team process in `docs/content/review-process.md` and needs the editor-in-chief's APPROVE before it ships.
 - Social gate: social strategy, the social assistant design, post templates and post programs go through the social team process in `docs/social/review-process.md` and need the social director's APPROVE before they are built, scheduled or published.
 - Ask Alan only for decisions that can't be inferred or safely deferred. Never commit or push unless asked.
+
+## Plans and open items
+
+- Each workstream has a plan in `docs/plans/` with a "done when", what it waits on, and the reviews it needs. Start a session from the plan, not from chat history, and update it when a step finishes.
+- Everything waiting on Alan (access, logins, IDs, decisions) is in `docs/waiting-on-alan.md`. Add new items there and check them off when done; don't scatter them across docs.
+- Save each workstream on its own branch when Alan says to save it. Side sessions get their own copy of the folder where the app allows it.
+
+## Answering
+
+Alan reads answers between other work. Write so the one line that matters can't be missed:
+
+- Lead with the answer or the result in one or two sentences, then only what Alan needs to act. Say what you found, not how you checked. Paragraphs of three lines at most; facts in bullets.
+- Plain words, named the way Alan sees them on screen. Ids, commands and file names only when he needs them to act.
+- Decide what isn't Alan's to decide; say the choice in one line and keep going. Ask only about what he wants, money, publishing, consent and anything that can't be undone. Ask with the question tool, one standalone question.
+- When a topic needs detail (why an access item is needed, how something works), give it the first time rather than waiting to be asked.
+- Anything not checked in this session (a cause, an absence, a "done", a side session's claim) goes in a last list, **Not verified**, one line each with what would check it.
+- Under a draft for someone else (an email, a message), list the facts in it you did not check.

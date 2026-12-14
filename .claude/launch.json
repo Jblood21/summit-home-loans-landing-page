@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "summit-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.mjs", "dist", "4173"],
+      "port": 4173
+    }
+  ]
+}
