@@ -1,0 +1,23 @@
+.study-hero{color:#183146;background:#f4f2ee;border-bottom:1px solid #dad4ca;padding:clamp(2.65rem,7vw,5.8rem) 0}
+.study-hero h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:1;letter-spacing:-.045em;margin:.6rem 0}
+.study-hero p{font-size:clamp(1rem,1.8vw,1.26rem)}
+.study-hero nav{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.35rem}
+.study-hero nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .85rem;color:#183146;background:#fff;border:1px solid #c8beb2;border-radius:5px;text-decoration:underline;text-underline-offset:.18em}
+.study-section{scroll-margin-top:5rem;padding:clamp(2.35rem,5.3vw,4.5rem) 0;background:#fff;color:#183146}
+.study-section:nth-child(odd){background:#f8f6f2}
+.study-section h2{font-size:clamp(1.8rem,3.9vw,3.3rem);letter-spacing:-.035em;line-height:1.08;margin:0 0 .95rem}
+.study-section p{color:#3e5161;max-width:58ch}
+.study-watch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(1rem,4.5vw,4rem)}
+.study-video{display:block;width:100%;aspect-ratio:16/9;border-radius:5px;background:#183146;border:1px solid #28475e}
+.study-transcript{margin-top:.8rem;color:#183146}
+.study-transcript summary{cursor:pointer;min-height:44px;padding:.5rem 0;font-weight:750}
+.study-transcript li{margin-bottom:.45rem}
+.study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.05rem;list-style:none;margin:0;padding:0}
+.study-grid li{display:flex;flex-direction:column;align-items:flex-start;background:#fff;padding:1.15rem;border:1px solid #dad4ca;border-top:2px solid #aa8e76}
+.study-grid h3{font-size:1.2rem;line-height:1.19;margin:0 0 .45rem}
+.study-grid p{margin:0 0 .6rem;flex:1}
+.study-grid a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.18em;color:#214e6f;font-weight:700}
+@media(max-width:840px){.study-watch{grid-template-columns:1fr}.study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.study-grid{grid-template-columns:1fr}}
+body.atlas.summit-resource-type .study-section h2{font-weight:520;letter-spacing:-.012em}
+body.atlas.summit-resource-type .study-section h3{font-weight:545;letter-spacing:0}

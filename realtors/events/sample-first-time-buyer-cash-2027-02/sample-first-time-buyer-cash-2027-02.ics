@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Summit Home Loans//Realtor events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-first-time-buyer-cash-2027-02@summithomeloans.com
+DTSTAMP:20261208T000000Z
+DTSTART:20270211T190000Z
+DTEND:20270211T194500Z
+SUMMARY:SAMPLE: First-time buyers: cash to close and down payment help
+DESCRIPTION:Where first-time buyers’ cash to close goes and how Utah down
+  payment programs fit in. Online\, 45 minutes.\nPresenter: A Summit adviso
+ r\nNo CE credit for this session.\nDetails: https://summithomeloans.com/re
+ altors/events/sample-first-time-buyer-cash-2027-02/\nQuestions: 801-855-85
+ 35
+LOCATION:Online (link emailed after you register)
+URL:https://summithomeloans.com/realtors/events/sample-first-time-buyer-cas
+ h-2027-02/
+END:VEVENT
+END:VCALENDAR

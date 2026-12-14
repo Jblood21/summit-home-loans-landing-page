@@ -1,0 +1,84 @@
+/* Appraisal prep tool. Screen layout first, then the printed packet. */
+.realtor-tools .ap-section{padding:clamp(1.8rem,5vw,3.6rem) 0}
+.realtor-tools .ap-section .layout{max-width:860px}
+.realtor-tools .ap-store{background:#fff;border:1px solid var(--summit-rule,#dad4ca);border-top:4px solid #7a776d;border-radius:5px;padding:1rem 1.1rem;margin-bottom:1.6rem}
+.realtor-tools .ap-store p{margin:0 0 .5rem;color:#48535c}
+.realtor-tools .ap-store-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.realtor-tools #ap-store-status{margin:.6rem 0 0;font-weight:630;color:#183146}
+.realtor-tools #ap-store-status:empty,.realtor-tools .ap-row-status:empty{display:none}
+.realtor-tools .ap-row-status{margin:0 0 1rem;font-weight:630}
+.realtor-tools .ap-warning{padding:.8rem 1rem;background:#fff;border:1px solid #b35b3c;border-radius:5px}
+
+.realtor-tools .ap-form button,.realtor-tools .ap-store button{min-height:44px;padding:.45rem .8rem;border-radius:4px;border:1px solid #9caaaf;background:#fff;color:#193b45;font:inherit;font-size:.93rem;font-weight:700;cursor:pointer;width:auto}
+.realtor-tools button.ap-primary{background:#195480;border-color:#195480;color:#fff}
+.realtor-tools button.ap-primary:hover{background:#103c5d}
+.realtor-tools button.ap-quiet:hover{background:#eeeae3}
+.realtor-tools .ap-form button:disabled,.realtor-tools .ap-store button:disabled{border-color:#ddd9d0;color:#626a70;background:#efede8;cursor:default}
+
+.realtor-tools .ap-block{border:0;border-top:1px solid var(--summit-rule,#dad4ca);margin:0 0 1.4rem;padding:1.2rem 0 0;min-width:0}
+.realtor-tools .ap-block legend{padding:0;float:left;width:100%}
+.realtor-tools .ap-block legend h2{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0 0 .7rem}
+.realtor-tools .ap-block legend+*{clear:both}
+.realtor-tools .ap-block h3{font-size:1.1rem;margin:1rem 0 .4rem}
+.realtor-tools .ap-help{margin:0 0 .8rem;color:#48535c;max-width:62ch}
+
+.realtor-tools .ap-roles{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}
+.realtor-tools .ap-radio,.realtor-tools .ap-check{display:flex;align-items:flex-start;gap:.6rem;min-height:44px;padding:.55rem 0;font-weight:600;font-size:1rem;cursor:pointer}
+.realtor-tools .ap-radio input,.realtor-tools .ap-check input{flex:none;width:1.2rem;height:1.2rem;min-height:0;margin:.15rem 0 0;padding:0;accent-color:#195480}
+.realtor-tools .ap-check{font-weight:450}
+.realtor-tools .ap-checklist{list-style:none;margin:0;padding:0}
+.realtor-tools .ap-checklist li{border-bottom:1px solid #ebe6de}
+
+.realtor-tools .ap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.realtor-tools .ap-wide{grid-column:1/-1}
+.realtor-tools .ap-field{display:flex;flex-direction:column;min-width:0;font-size:.9rem;font-weight:650}
+.realtor-tools .ap-field small{font-weight:400;color:#48535c;font-size:.86rem}
+.realtor-tools .ap-field input,.realtor-tools .ap-field textarea{width:100%;min-width:0;font:inherit;font-size:1rem;font-weight:400;color:#183146;background:#fff;border:1px solid #819099;border-radius:5px;margin-top:.3rem}
+.realtor-tools .ap-field input{min-height:48px;padding:.4rem .65rem}
+.realtor-tools .ap-field textarea{min-height:5.5rem;padding:.55rem .65rem;resize:vertical}
+.realtor-tools :is(input,textarea,button):focus-visible{outline:3px solid #296b81;outline-offset:3px}
+
+.realtor-tools .ap-rows{list-style:none;margin:0 0 .8rem;padding:0;counter-reset:aprow}
+.realtor-tools .ap-row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) minmax(0,1.1fr) auto;gap:.7rem;align-items:end;padding:.8rem;margin-bottom:.6rem;background:#fff;border:1px solid #e3ddd3;border-radius:5px}
+.realtor-tools .ap-row-comp{grid-template-columns:minmax(0,1.8fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr) auto}
+.realtor-tools .ap-notes{display:grid;gap:.9rem}
+.realtor-tools .ap-print-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding-top:1rem;border-top:1px solid var(--summit-rule,#dad4ca)}
+.realtor-tools .ap-print-row p{margin:0;max-width:46ch;color:#48535c;font-size:.95rem}
+.realtor-tools .ap-packet{display:none}
+
+@media(max-width:760px){
+  .realtor-tools .ap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .realtor-tools .ap-row,.realtor-tools .ap-row-comp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .realtor-tools .ap-row .ap-field:first-child,.realtor-tools .ap-row-comp .ap-field:nth-child(4){grid-column:1/-1}
+  .realtor-tools .ap-remove{justify-self:start}
+}
+@media(max-width:400px){
+  .realtor-tools .ap-grid,.realtor-tools .ap-row,.realtor-tools .ap-row-comp{grid-template-columns:minmax(0,1fr)}
+  .realtor-tools .ap-store-actions button{flex:1 1 100%}
+}
+
+@media print{
+  @page{size:letter;margin:.55in .6in}
+  .realtor-tools .skip,.realtor-tools .masthead,.realtor-tools .atlas-footer,.realtor-tools .ap-screen{display:none!important}
+  body.realtor-tools{background:#fff!important;color:#111;font-size:10.5pt;line-height:1.35}
+  .realtor-tools .ap-packet{display:block;color:#111}
+  .ap-packet h2{font-size:17pt;line-height:1.15;margin:0 0 .04in;letter-spacing:-.01em}
+  .ap-packet h3{font-size:12pt;margin:.18in 0 .06in}
+  .ap-packet h4{font-size:10.5pt;margin:0 0 .02in}
+  .ap-packet p{margin:0 0 .06in}
+  .ap-packet-meta{color:#444;font-size:9.5pt}
+  .ap-packet-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.04in .2in;margin:0}
+  .ap-packet-facts div{border-bottom:1px solid #ccc;padding:.03in 0}
+  .ap-packet-facts dt{font-size:8.5pt;color:#555}
+  .ap-packet-facts dd{margin:0;font-weight:600}
+  .ap-packet table{width:100%;border-collapse:collapse;margin:.16in 0 0;font-size:9.5pt;page-break-inside:auto}
+  .ap-packet caption{text-align:left;font-weight:700;font-size:12pt;padding-bottom:.05in}
+  .ap-packet th,.ap-packet td{border-bottom:1px solid #bbb;padding:.04in .06in .04in 0;text-align:left;vertical-align:top}
+  .ap-packet th{font-size:8.5pt;color:#333;border-bottom:1.5px solid #333}
+  .ap-packet tr{break-inside:avoid}
+  .ap-packet td{font-variant-numeric:tabular-nums}
+  .ap-packet-note{break-inside:avoid;margin-bottom:.08in;white-space:pre-line}
+  .ap-packet footer{margin-top:.2in;padding-top:.08in;border-top:1px solid #333;font-size:9pt;break-inside:avoid}
+  .ap-packet-independence{font-weight:700}
+}
+.realtor-tools button.ap-danger{color:#9a4a2e}

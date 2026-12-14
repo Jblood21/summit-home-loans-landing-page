@@ -1,0 +1,28 @@
+.atlas .buyer-process,.atlas .buyer-faq{padding-block:clamp(2.8rem,6vw,5.5rem);color:#183146}
+.atlas .buyer-process{background:white}
+.atlas .buyer-faq{background:#f4f2ee}
+.buyer-process h2,.buyer-faq h2{margin:0 0 .6rem;font:500 clamp(1.95rem,4.5vw,3.8rem)/1.04 var(--display,Georgia,serif);letter-spacing:-.033em}
+.buyer-process>.layout>p{max-width:58ch}
+.buyer-steps{list-style:none;counter-reset:buyer-step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin:1.65rem 0;padding:0}
+.buyer-steps li{counter-increment:buyer-step;border-top:1px solid #c8b4a2;padding:1.15rem 0 .8rem;display:flex;flex-direction:column;align-items:start}
+.buyer-steps li::before{content:counter(buyer-step,decimal-leading-zero);font:500 1.8rem/1 var(--display,Georgia,serif);color:#856147}
+.buyer-steps h3{font-size:1.15rem;line-height:1.22;margin:.7rem 0 .45rem}
+.buyer-steps p{margin:0 0 .75rem;flex:1}
+.buyer-steps a,.buyer-answers a{text-decoration:underline;text-underline-offset:.2em;font-weight:700;color:#214d6a}
+.buyer-answers{max-width:48rem;margin:1.3rem 0 1.4rem}
+.buyer-answers details{border-bottom:1px solid #d4cbc0;scroll-margin-top:6rem}
+.buyer-answers details:first-child{border-top:1px solid #d4cbc0}
+.buyer-answers summary{cursor:pointer;padding:.95rem .3rem;font-weight:750}
+.buyer-answers details>div{padding:0 .3rem 1rem 1.5rem;max-width:63ch}
+.buyer-answers details p{margin:0 0 .5rem}
+.buyer-guide-next{margin-top:1.5rem}
+.buyer-guide-next a{margin-left:.5rem}
+#team,#faqs,#steps{scroll-margin-top:6rem}
+@media(max-width:900px){.buyer-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.buyer-steps{grid-template-columns:1fr;gap:.4rem}}
+.summit-simple-process .buyer-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2.25vw,1.7rem)}
+.summit-simple-process .buyer-steps li{padding:clamp(1rem,2.5vw,1.8rem);background:#f4f2ee;border-top:2px solid #b99b7c;color:#183146}
+.summit-simple-process .buyer-steps li::before{color:#77563c}
+.summit-simple-process .buyer-steps h3{font:600 clamp(1.35rem,2.05vw,1.7rem)/1.12 var(--display,Georgia,serif);color:#183146}
+.summit-simple-process .buyer-steps p{margin-bottom:0}
+@media(max-width:650px){.summit-simple-process .buyer-steps{grid-template-columns:1fr}}

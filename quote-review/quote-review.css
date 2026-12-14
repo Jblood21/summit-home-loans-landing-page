@@ -1,0 +1,27 @@
+.summit-quote-review{--qr-ink:#102a41;--qr-navy:#143047;--qr-muted:#435965;--qr-paper:#f8f7f2;--qr-sage:#e5ebe0;--qr-rule:#d2dcd5;background:var(--qr-paper);color:var(--qr-ink)}
+.summit-quote-review .qr-hero{padding-block:clamp(2.5rem,5.35vw,5rem);background:var(--qr-navy);color:#fff}
+.summit-quote-review .qr-hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(1.5rem,6vw,5.7rem);align-items:center}
+.summit-quote-review h1{color:inherit;font-size:clamp(3rem,5.5vw,5.45rem);line-height:.97;margin:0 0 .32em;letter-spacing:-.045em}
+.summit-quote-review h1 em{color:#e0e8ba;font-weight:400}
+.summit-quote-review .qr-intro p{color:#e2eaf0;font-size:clamp(1.02rem,1.4vw,1.18rem);max-width:46ch;margin:0}
+.summit-quote-review .qr-photo{margin:0;padding:.55rem;border:1px solid #688091;background:#223f54}
+.summit-quote-review .qr-photo img{display:block;width:100%;height:auto;aspect-ratio:1.95;object-fit:cover;object-position:52% center}
+.summit-quote-review .qr-paths{padding-block:clamp(1.8rem,4.75vw,4rem);background:#f4f2ee}
+.summit-quote-review .qr-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.9rem,2.3vw,1.8rem)}
+.summit-quote-review .qr-card{padding:clamp(1.2rem,3vw,2.5rem);border:1px solid var(--qr-rule);border-top:4px solid #5d7e6c;display:flex;align-items:flex-start;flex-direction:column;min-width:0;background:var(--qr-sage)}
+.summit-quote-review .qr-card-talk{background:#fff;border-top-color:#3f6689}
+.summit-quote-review .qr-card h2{font-size:clamp(2.05rem,3.55vw,3.1rem);line-height:1.07;margin:0 0 .33em}
+.summit-quote-review .qr-card p{color:var(--qr-muted);max-width:42ch;margin:0 0 1.15rem}
+.summit-quote-review .qr-card .whole-action{margin-top:auto;min-height:48px}
+.summit-quote-review .qr-share-action{background:#225a91;border-color:#225a91;color:#fff}
+.summit-quote-review .qr-share-action:hover{background:#194773;border-color:#194773}
+.summit-quote-review .qr-talk-action{background:#fff;border-color:#365d7e;color:#143a58}
+.summit-quote-review .qr-talk-action:hover{background:#eaf1f7;border-color:#365d7e}
+.summit-quote-review .qr-self{display:flex;align-items:center;flex-wrap:wrap;gap:0 .65rem;padding-block:1.2rem 0}
+.summit-quote-review .qr-self p{margin:0;color:var(--qr-muted)}
+@media (max-width:740px){.summit-quote-review .qr-hero-grid,.summit-quote-review .qr-path-grid{grid-template-columns:1fr}.summit-quote-review .qr-photo{width:min(100%,35rem)}}
+@media (max-width:425px){.summit-quote-review .qr-card .whole-action{width:100%;justify-content:center}.summit-quote-review h1{font-size:clamp(2.6rem,11.1vw,3.6rem)}}
+.summit-quote-review .qr-self .lead-slot{flex-basis:100%}
+.summit-quote-review .qr-request{padding-block:clamp(1.8rem,4.75vw,4rem);background:#fff;border-top:1px solid var(--qr-rule)}
+.summit-quote-review .qr-request h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.07;margin:0 0 .4em}
+.summit-quote-review .qr-request .layout>p{color:var(--qr-muted);max-width:56ch;margin:0}

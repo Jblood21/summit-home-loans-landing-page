@@ -1,0 +1,21 @@
+.summit-hybrid .home-quote{scroll-margin-top:5rem;background:#f4f2ee;padding:clamp(3.35rem,7vw,6rem) 0 clamp(2.5rem,5.3vw,5rem)}
+.home-quote-intro{margin:0 0 clamp(1.2rem,3vw,2.25rem);max-width:48rem}
+.summit-hybrid .home-quote-intro h2{max-width:18ch;color:#183146;font:500 clamp(2.2rem,4.8vw,4.1rem)/1.04 var(--display);letter-spacing:-.042em;margin:0 0 .55rem}
+.home-quote-intro p{max-width:61ch;color:#374e60;font-size:clamp(1rem,1.45vw,1.15rem);margin:0}
+.summit-hybrid .home-quote .rates-work-grid{grid-template-columns:minmax(0,1.36fr) minmax(0,.82fr)}
+.summit-hybrid .home-quote .rates-sheet{border-color:#d7cfc3}
+.summit-hybrid .home-quote .rates-sheet h2{color:#183146;font:600 clamp(1.45rem,2.6vw,2.15rem)/1.14 var(--display)}
+.summit-hybrid .home-quote .rates-outline{background:#fcfaf6;border:1px solid #d7cfc3;border-top:3px solid #b49576}
+.home-quote-help h3{margin:0 0 .6rem;font:600 clamp(1.35rem,2.55vw,2.05rem)/1.12 var(--display);color:#183146}
+.home-quote-help p{margin:0 0 .85rem;color:#374e60}
+.home-quote-help-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1.2rem}
+.home-quote-help-actions .whole-text-link{margin-top:0}
+@media(max-width:825px){.summit-hybrid .home-quote .rates-work-grid{grid-template-columns:1fr}}
+@media print{
+ .summit-hybrid:has(.home-quote #rates-summary:not([hidden])) .masthead,
+ .summit-hybrid:has(.home-quote #rates-summary:not([hidden])) .skip,
+ .summit-hybrid:has(.home-quote #rates-summary:not([hidden])) .atlas-footer,
+ .summit-hybrid:has(.home-quote #rates-summary:not([hidden])) #main>:not(.home-quote),
+ .summit-hybrid .home-quote .home-quote-intro{display:none!important}
+ .summit-hybrid .home-quote{padding:0;background:#fff}
+}

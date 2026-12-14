@@ -1,0 +1,33 @@
+/* Consent bar (dist/consent.mjs). Slim, at the bottom so it never covers the sticky top bar and call button
+   on phones, and it doesn't block the page. Accept and Decline look the same: neither is pushed. */
+.summit-consent{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;
+  padding:.5rem max(1rem,env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));
+  background:var(--surf-ink,#183146);color:var(--surf-on-dark,#fcfaf6);
+  font-family:var(--summit-body,"Source Sans 3",system-ui,sans-serif);font-size:var(--fs-small,.9375rem);line-height:1.4;
+  box-shadow:0 -1px 0 rgba(0,0,0,.2);
+  animation:summit-consent-in var(--motion-standard,200ms) var(--ease-out,ease-out)
+}
+.summit-consent-open{padding-bottom:4.5rem}
+.summit-consent-text{margin:0;max-width:60ch}
+.summit-consent-text a{color:var(--surf-on-dark-link,#edc89f);text-decoration:underline;text-underline-offset:.17em;white-space:nowrap}
+.summit-consent-actions{display:flex;gap:.5rem}
+.summit-consent button{
+  min-height:44px;min-width:96px;padding:0 1rem;border-radius:var(--r-md,6px);
+  border:2px solid var(--surf-on-dark,#fcfaf6);background:transparent;color:var(--surf-on-dark,#fcfaf6);
+  font:inherit;font-weight:600;cursor:pointer;
+  transition:background-color var(--motion-micro,120ms) var(--ease-standard,ease-in-out),transform var(--motion-instant,60ms) var(--ease-standard,ease-in-out)
+}
+.summit-consent button:active{transform:scale(var(--motion-press-scale,.98))}
+.summit-consent :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.summit-cookie-settings{cursor:pointer}
+@media (hover:hover){.summit-consent button:hover{background:rgba(255,255,255,.14)}}
+@media (max-width:520px){
+  .summit-consent{justify-content:stretch}
+  .summit-consent-actions{width:100%}
+  .summit-consent button{flex:1}
+  .summit-consent-open{padding-bottom:9rem}
+}
+@keyframes summit-consent-in{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.summit-consent{animation:none}.summit-consent button{transition:none}}

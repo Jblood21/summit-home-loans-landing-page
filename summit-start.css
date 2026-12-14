@@ -1,0 +1,23 @@
+.summit-hybrid .cc-stage:has(.summit-start-actions)>p{max-width:42ch}
+.summit-start-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;max-width:49rem;margin:1.35rem 0 0}
+.summit-start-choice{display:grid;align-content:start;gap:.24rem;padding:.85rem .9rem;text-decoration:none;color:#fff;background:#195480;border:1px solid #7eabc9;border-radius:.6rem;min-height:5.25rem}
+.summit-start-choice:hover{background:#103c5d;border-color:#82a7c4;color:#fff}
+.summit-start-choice span{font-weight:750;font-size:1rem;line-height:1.24}
+.summit-start-choice small{font-size:.875rem;line-height:1.35;color:inherit}
+.summit-start-wrap{padding-block:clamp(2rem,6vw,5rem);min-height:55vh}
+.summit-start-wrap h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:0 0 1.5rem}
+.summit-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.summit-start-grid section{background:#fff;border:1px solid #c8d6e0;border-radius:.65rem;padding:1.25rem;scroll-margin-top:6rem}
+.summit-start-grid section:target{border-color:#195480;box-shadow:0 0 0 2px #195480}
+.summit-start-grid h2{margin:0;font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.2}
+.summit-start-grid a{max-width:100%;white-space:normal}
+.summit-start-grid .whole-action{background:#195480;color:#fff;border-color:#195480}
+.summit-start-grid .whole-action:hover{background:#103c5d;border-color:#103c5d}
+.summit-start-link{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:.65rem;color:#195480;font-weight:650}
+@media(max-width:700px){
+ .summit-start-actions,.summit-start-grid{grid-template-columns:1fr}
+ .summit-start-choice{min-height:0;padding:.72rem .88rem}
+}
+/* Main hero action (Alan, 2026-12-08): lime, ink text; one per screen. */
+.summit-start-choice.is-main{background:#d3e65d;border-color:#d3e65d;color:#16263a}
+.summit-start-choice.is-main:hover{background:#e1f17d;border-color:#e1f17d;color:#16263a}

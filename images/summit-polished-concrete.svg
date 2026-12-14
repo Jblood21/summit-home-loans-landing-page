@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="base" x2="1" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#e6e0d7"/><stop offset=".4" stop-color="#cfcbc2"/><stop offset="1" stop-color="#e8e3db"/>
+  </linearGradient>
+  <radialGradient id="light" cx=".2" cy=".17" r=".84">
+   <stop stop-color="#fffaf0" stop-opacity=".9"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="stone" x="0%" y="0%" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".014 .020" numOctaves="4" seed="14"/>
+   <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="3" seed="31"/>
+   <feColorMatrix type="saturate" values="0"/>
+  </filter>
+ </defs>
+ <path fill="url(#base)" d="M0 0h1440v760H0z"/>
+ <path fill="url(#light)" d="M0 0h1440v760H0z"/>
+ <path d="M0 0h1440v760H0z" filter="url(#stone)" opacity=".13"/>
+ <path d="M0 0h1440v760H0z" filter="url(#grain)" opacity=".16"/>
+</svg>

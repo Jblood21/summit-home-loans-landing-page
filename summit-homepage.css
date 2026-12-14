@@ -1,0 +1,96 @@
+.atlas.summit-hybrid{background:#fff;--home-paper:#fff;--home-stone:#f4f2ee;--home-rule:#d9d2c9;--home-carbon:#242320;--home-ink:#183146;--home-button:#d3e65d;--home-button-hover:#e1f17d}
+.summit-hybrid #main{display:flow-root;background:var(--home-paper)}
+.summit-hybrid .cc-hero{min-height:clamp(31rem,45vw,44rem)}
+.summit-hybrid .cc-stage{padding-block:clamp(5.6rem,10vw,9rem) 5.6rem}
+.summit-hybrid .cc-stage h1{font-family:var(--display);font-size:clamp(3.25rem,6.25vw,6.15rem);line-height:.99;letter-spacing:-.049em;font-weight:600;margin:0 0 .27em;color:#fff}
+.summit-hybrid .cc-stage h1 em{color:#edf5cc;font-weight:400}
+.summit-hybrid .cc-stage>p{max-width:34ch;font-size:clamp(1.08rem,1.65vw,1.36rem)}
+.summit-hybrid .cc-shade{background:linear-gradient(90deg,#102838f0 0%,#102838dc 28%,#10283879 52%,#10283817 83%,#1028380c)}
+.summit-hybrid .cc-proof{border-color:#e5d7c7;background:#fff;box-shadow:0 5px 18px #34291f24}
+.summit-hybrid .summit-team{background:linear-gradient(#f5f2ed36,#f5f2ed4d),url('/spa/images/summit-brick-1400.webp') center 48% / cover no-repeat #eee4db;border:0;padding:clamp(2rem,3.85vw,4rem) 0}
+.summit-hybrid .cc-proof-rail{height:25px;overflow:visible}
+@media(max-width:700px){.summit-hybrid .cc-proof-rail{height:19px}}
+.summit-hybrid .summit-team .ed-frame{max-width:min(1200px,calc(100% - 2rem));padding:clamp(1.7rem,4.9vw,4.85rem);background:#fff;border:1px solid #e7ebed;box-shadow:0 12px 36px #31251e30;gap:clamp(1.8rem,4.2vw,4.5rem)}
+.summit-team .ed-copy h2{font-size:clamp(2.45rem,4.4vw,4.75rem);line-height:1;letter-spacing:-.049em;margin:0 0 .35em}
+.quote-visual{margin:0;position:relative;min-width:0;padding-bottom:.25rem}
+.quote-photo{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;object-position:50% 47%;display:block;border-radius:3px;background:#eceae5}
+.quote-sheet{position:relative;margin:-2.65rem 1.05rem 0 auto;width:88%;background:#fff;padding:clamp(.65rem,1.6vw,1.2rem);border:1px solid #dae3e7;border-top:3px solid #345b69;border-radius:3px;box-shadow:0 8px 24px #17314827;color:#203749}
+.quote-sheet table{border-collapse:collapse;width:100%;font-size:clamp(.87rem,1.04vw,1rem);font-variant-numeric:tabular-nums}
+.quote-sheet caption{font-weight:750;text-align:left;margin:0 0 .55rem}
+.quote-sheet th,.quote-sheet td{padding:.38rem .2rem;border-top:1px solid #e3e9ec;text-align:right}
+.quote-sheet tr>:first-child{text-align:left}
+.quote-sheet th[scope=row]{font-weight:560}
+.quote-sheet thead{color:#345b69}
+@media(max-width:700px){.quote-sheet{margin:-.6rem auto 0;width:calc(100% - .75rem)}.summit-hybrid .summit-team{padding-top:3.15rem}}
+@media(max-width:700px){
+ .summit-hybrid .cc-hero{min-height:0}
+ .summit-hybrid .cc-photo{object-position:64% 18%;height:62%}
+ .summit-hybrid .cc-shade{background:linear-gradient(180deg,#10293908 0%,#10293927 14%,#102939e8 37%,#102939 58%)}
+ .summit-hybrid .cc-stage{padding-block:clamp(7.8rem,37vw,13rem) 3rem}
+ .summit-hybrid .cc-stage h1{font-size:clamp(2.4rem,9vw,4.25rem)}
+ .summit-hybrid .cc-stage>p{max-width:32ch}
+ .summit-hybrid .summit-team .ed-frame{max-width:calc(100% - 1.35rem);padding:1.35rem;gap:1.2rem}
+ .summit-team .ed-copy h2{font-size:clamp(2.1rem,8vw,3.25rem)}
+}
+
+.summit-hybrid .summit-reviews{background:#fff;color:#203749;padding-block:clamp(2.7rem,6vw,5.3rem);scroll-margin-top:5rem}
+.summit-reviews-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(1.4rem,5vw,5rem)}
+.summit-reviews-copy h2{font-size:clamp(2.15rem,4.6vw,4.25rem);line-height:1.02;letter-spacing:-.048em;margin:0 0 1rem;max-width:13ch}
+.summit-review-slot{display:grid;grid-template-columns:2.5rem minmax(0,1fr);align-items:start;gap:clamp(.65rem,2vw,1.2rem);background:#f7fafb;border:1px solid #dce6eb;border-top:3px solid #345b69;padding:clamp(1.2rem,3.8vw,2.65rem);min-height:10.5rem}
+.summit-review-mark{color:#416a79;font:400 5.4rem/.85 var(--display)}
+.summit-review-slot p{margin:0 0 .35rem}
+.summit-review-slot p:nth-of-type(2){color:#49606c}
+.summit-review-position{display:flex;gap:.4rem;margin:1rem 0 0}
+.summit-review-position i{width:.38rem;height:.38rem;border-radius:50%;background:#b3c5cc}
+.summit-review-position i:first-child{width:1.2rem;border-radius:1rem;background:#507787}
+@media(max-width:740px){
+ .summit-reviews-layout{grid-template-columns:1fr}
+ .summit-reviews-copy h2{max-width:18ch}
+}
+
+
+/* Summit's office materials frame the content; the two photographs carry the story. */
+.atlas.summit-hybrid .summit-team{scroll-margin-top:5.5rem}
+.summit-hybrid .summit-reviews{
+ background:var(--home-carbon);color:#fcfaf6;
+}
+.summit-hybrid .summit-reviews-copy h2{color:inherit}
+.summit-hybrid .summit-reviews .whole-text-link{color:#f1d4af}
+.summit-hybrid .summit-reviews .whole-text-link:focus-visible{outline-color:#f1d4af}
+.summit-hybrid .summit-review-slot{background:var(--home-stone);color:var(--home-ink);border:1px solid #e7ded2;border-top:3px solid #ae8864;box-shadow:0 14px 30px #0004}
+.summit-hybrid .summit-review-mark{color:#84603f}
+.summit-hybrid .summit-review-slot p:nth-of-type(2){color:#554a41}
+.summit-hybrid .summit-review-position i{background:#cbb8a2}
+.summit-hybrid .summit-review-position i:first-child{background:#84603f}
+.summit-hybrid .fg-work,.atlas.summit-hybrid .whole-close{background:var(--home-paper);border-color:var(--home-rule)}
+.summit-hybrid .fg-sheet{border-top-color:#826147}
+.summit-hybrid .fg-scenarios{background:var(--home-stone)}
+.summit-hybrid .fg-path-line{background:var(--home-paper);border-color:var(--home-rule)}
+.summit-hybrid .estimate-band{background:var(--home-paper);border-block-color:var(--home-rule);scroll-margin-top:6rem}
+.summit-hybrid .estimate-band .estimate-fields{background:var(--home-stone)}
+.atlas.summit-hybrid .whole-action{
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;
+ max-width:100%;padding:.7rem 1.15rem;border:1px solid var(--home-button);border-radius:7px;
+ background:var(--home-button);color:var(--home-ink);font:750 1rem/1.25 system-ui,sans-serif;text-decoration:none
+}
+.atlas.summit-hybrid .whole-action:hover{background:var(--home-button-hover);border-color:var(--home-button-hover)}
+.atlas.summit-hybrid .whole-action:focus-visible{outline:2px solid #195480;outline-offset:3px}
+.atlas.summit-hybrid .cc-stage .whole-action:focus-visible,.atlas.summit-hybrid .summit-plan-feature .whole-action:focus-visible,.atlas.summit-hybrid .estimate-result .whole-action:focus-visible{outline-color:#fff}
+.atlas.summit-hybrid .copy-result[hidden]{display:none}
+.summit-hybrid .cc-choices,.summit-hybrid .ed-actions,.summit-hybrid .summit-plan-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.72rem}
+.summit-plan-feature{
+ position:relative;isolation:isolate;overflow:hidden;background:#192c3b;color:white;
+ padding:clamp(3.7rem,8vw,7rem) 0;
+}
+.summit-plan-photo,.summit-plan-feature::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 61%}
+.summit-plan-photo{z-index:-2}
+.summit-plan-feature::before{content:"";z-index:-1;background:linear-gradient(90deg,#152634fa 0%,#152634f2 23%,#152634bb 47%,#15263416 78%)}
+.summit-plan-feature h2{color:#fff;margin:0;max-width:17ch;font:500 clamp(2.25rem,4.65vw,4.5rem)/1.02 var(--display);letter-spacing:-.042em;text-wrap:balance}
+.summit-plan-feature p{margin:1rem 0 1.3rem;max-width:36ch;color:#f5f4ef;font-size:clamp(1rem,1.45vw,1.18rem)}
+.summit-hybrid .atlas-footer small a{display:inline}
+@media(max-width:760px){
+ .summit-plan-feature{padding:0 0 2.2rem}
+ .summit-plan-feature::before{display:none}
+ .summit-plan-photo{position:relative;display:block;height:clamp(11rem,48vw,16rem);object-position:52% 61%}
+ .summit-plan-feature>.layout{padding-top:1.65rem}
+}

@@ -1,0 +1,24 @@
+.variant--advisor .v5-desk{background:#e8eef0;border-bottom:1px solid #cbd9de}
+.variant--advisor .v5-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.7rem,6.8vw,6.5rem);align-items:center;padding:clamp(2.8rem,6.6vw,5.4rem) 0}
+.variant--advisor .v5-message h1{font:770 clamp(3rem,5.45vw,5.4rem)/.99 system-ui,sans-serif;letter-spacing:-.092em;max-width:13.2ch;margin:0 0 1rem}
+.variant--advisor .v5-message em{font-weight:470;font-family:var(--display);color:#1d5678;letter-spacing:-.047em}
+.variant--advisor .v5-message p{font-size:clamp(1rem,1.7vw,1.26rem);color:#314854;max-width:39ch;margin:0 0 1.45rem}
+.variant--advisor .v5-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.1rem}
+.variant--advisor .v5-actions>a:not(.whole-action),.variant--advisor .v5-proof,.variant--advisor .v5-staff>a{font-weight:740;text-underline-offset:.24em}
+.variant--advisor .v5-proof{display:inline-flex;margin-top:1.15rem;min-height:38px;align-items:center}
+.variant--advisor .v5-contact{background:#fff;border-top:5px solid #203e53;box-shadow:0 11px 28px #0e304715;align-self:center}
+.variant--advisor .v5-staff{display:flex;gap:.68rem;align-items:center;padding:1.15rem 1.35rem;background:#f4f3ed;border-bottom:1px solid #d6dfdf}
+.variant--advisor .v5-staff img{width:46px;height:46px;object-fit:cover;object-position:center 32%;border-radius:50%;flex:none}
+.variant--advisor .v5-contact-body{padding:1.3rem 1.45rem .9rem}
+.variant--advisor .v5-contact-body h2{font:760 clamp(1.38rem,2.4vw,2rem)/1.11 system-ui,sans-serif;letter-spacing:-.055em;margin-bottom:.6rem;max-width:20ch}
+.variant--advisor .v5-contact-body p{color:#3f535f;margin-bottom:.6rem;font-size:1rem}
+.variant--advisor .v5-phone{font-weight:790;font-size:clamp(1.14rem,2.25vw,1.62rem);display:inline-flex;margin-bottom:.4rem;color:#1d5678;letter-spacing:-.025em}
+.variant--advisor .v5-help{display:block;padding:.85rem 1.45rem;border-top:1px solid #ccdade;background:#f1f6f6;text-underline-offset:.23em}
+.variant--advisor main{display:flex;flex-direction:column}
+.variant--advisor .v5-desk{order:0}
+.variant--advisor .fg-scenarios{order:1}
+.variant--advisor .fg-work{order:2}
+.variant--advisor .estimate-band{order:3}
+.variant--advisor .whole-close{order:4}
+@media(max-width:768px){.variant--advisor .v5-layout{grid-template-columns:1fr;gap:1.4rem;padding:2.25rem 0}.variant--advisor .v5-message h1{font-size:clamp(2.55rem,10.6vw,4.2rem);max-width:none}.variant--advisor .v5-staff{padding:.8rem 1rem}.variant--advisor .v5-contact-body{padding:1.05rem 1.1rem .6rem}.variant--advisor .v5-help{padding:.75rem 1.1rem}}
+@media(min-width:1050px){.variant--advisor .v5-message h1{max-width:none;font-size:clamp(3.2rem,4.95vw,5.35rem)}}

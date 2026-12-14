@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Summit Home Loans//Realtor events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-buy-before-you-sell-2027-01@summithomeloans.com
+DTSTAMP:20261208T000000Z
+DTSTART:20270114T160000Z
+DTEND:20270114T173000Z
+SUMMARY:SAMPLE: Buy before you sell: options for move-up buyers
+DESCRIPTION:How bridge loans\, contingent offers and selling first compare 
+ for a move-up buyer\, with real timelines.\nPresenter: A Summit advisor\nN
+ o CE credit for this session.\nDetails: https://summithomeloans.com/realto
+ rs/events/sample-buy-before-you-sell-2027-01/\nQuestions: 801-855-8535
+LOCATION:Summit Home Loans office\, 375 N Main St\, Suite 201\, Kaysville\,
+  UT 84037
+URL:https://summithomeloans.com/realtors/events/sample-buy-before-you-sell-
+ 2027-01/
+END:VEVENT
+END:VCALENDAR

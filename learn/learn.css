@@ -1,0 +1,28 @@
+/* Learn articles: long-form reading on the shared Summit rails. */
+.learn-page .learn-article,.learn-page .learn-index{padding-block:clamp(2rem,5vw,4.5rem);background:#fff;color:#183146}
+.learn-body>*{max-width:46rem}
+.learn-page .learn-article h2,.learn-page .learn-index h2,.learn-sources h2,.learn-next h2{font:500 clamp(1.6rem,3.2vw,2.4rem)/1.08 var(--display,Georgia,serif);letter-spacing:-.02em;margin:2.2rem 0 .6rem;color:#183146}
+.learn-page .learn-article h2:first-child{margin-top:0}
+.learn-body p,.learn-body li,.learn-index p{line-height:1.65;max-width:68ch}
+.learn-body a,.learn-index a,.learn-sources a,.learn-link{color:#174a80;text-decoration:underline;text-underline-offset:.2em}
+.learn-options{margin:1rem 0 0}
+.learn-options>div{border-top:1px solid #dad4ca;padding:.8rem 0}
+.learn-options>div:last-child{border-bottom:1px solid #dad4ca}
+.learn-options dt{font-weight:750;margin-bottom:.2rem}
+.learn-options dd{margin:0;line-height:1.6}
+.learn-callout{margin-top:2rem;padding:.9rem 1rem;background:#f4f2ee;border-left:3px solid #866649}
+.learn-list{list-style:none;padding:0;margin:0;max-width:50rem}
+.learn-list li{border-top:1px solid #dad4ca;padding:1.2rem 0}
+.learn-list li:last-child{border-bottom:1px solid #dad4ca}
+.learn-page .learn-list h2{margin:0 0 .4rem;font-size:clamp(1.45rem,2.8vw,2rem)}
+.learn-list h2 a{color:#183146}
+.learn-sources{padding-block:clamp(1.8rem,4vw,3rem);background:#fff;color:#183146}
+.learn-sources ul{padding-left:1.2rem}
+.learn-sources li{font-size:.94rem;margin-bottom:.5rem}
+.learn-reviewed{font-size:.92rem;color:#48535C;margin-top:1.2rem}
+.learn-next{padding-block:clamp(2rem,4.5vw,4rem);background:#dce8f3;color:#183146}
+.learn-next h2{margin-top:0}
+.learn-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
+.learn-link{display:inline-flex;align-items:center;min-height:44px;font-weight:680}
+.learn-page :focus-visible{outline:3px solid #286cb5;outline-offset:3px}
+@media(max-width:420px){.learn-actions .atlas-button{white-space:normal}}

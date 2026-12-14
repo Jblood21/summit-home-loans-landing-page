@@ -1,0 +1,81 @@
+.quote-wizard [hidden]{display:none!important}
+.qw-local-status{margin:0 0 .95rem;padding:.65rem .82rem;background:#edf4f8;border-left:3px solid #286287;color:#183146;border-radius:0 .28rem .28rem 0;font-size:.94rem;line-height:1.4}
+.qw-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:.38rem;margin:.85rem 0 1.15rem}
+.qw-progress li{color:#485b68;border-top:3px solid #c9d9e4;padding:.38rem .1rem 0;font-size:clamp(.77rem,1.45vw,.93rem);line-height:1.24}
+.qw-progress li[aria-current]{border-color:#195480;color:#17364d;font-weight:720}
+.qw-progress li.qw-complete{border-color:#64869c}
+.qw-step :is(h2,h3){margin:0 0 .75rem;color:#183146;font-size:clamp(1.28rem,2.45vw,1.85rem);line-height:1.15}
+.qw-fields{margin-top:0}
+.qw-fields input,.qw-fields select{min-width:0}
+.qw-wide{grid-column:1/-1}
+.qw-actions{display:flex;flex-wrap:wrap;gap:.66rem;align-items:center;margin-top:1.18rem}
+.qw-actions button{min-height:44px}
+.qw-field-note{font-size:.93rem}
+.qw-loan-amount{padding:.62rem .8rem;background:#f0f4f6;border-radius:.35rem;font-weight:650;color:#253f51}
+.qw-ownership{margin-top:.88rem;border:1px solid #ccd9e4;padding:.68rem .78rem;border-radius:.45rem}
+.qw-ownership summary{color:#184e72;cursor:pointer;font-weight:650;min-height:2.75rem;padding-top:.54rem}
+.qw-ownership p{font-size:.94rem}
+.qw-ownership .qw-fields{margin-top:.65rem}
+.qw-fields label{overflow-wrap:anywhere}
+@media(max-width:520px){.qw-fields{grid-template-columns:1fr}.qw-progress li{overflow-wrap:anywhere}}
+.qw-loan-picker{margin:.95rem 0 0;padding:0;border:0;min-width:0}
+.qw-loan-picker legend{font-weight:700;color:#183146}
+.qw-loan-picker p{margin:.3rem 0 .55rem}
+#qw-loans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.55rem}
+.qw-choice{display:flex;align-items:center;gap:.55rem;min-height:47px;padding:.55rem .64rem;border:1px solid #bdcdd8;border-radius:.42rem;color:#183146;font-size:.95rem;line-height:1.3}
+.qw-choice:has(input:checked){border-color:#195480;background:#e7f0f6}
+.qw-choice:has(input:disabled){opacity:.68}
+.qw-choice input{width:1rem;height:1rem;flex:none;accent-color:#195480}
+.qw-loan-editor{margin:.72rem 0 0;padding:.72rem .82rem;border:1px solid #ccd9e4;border-radius:.45rem;min-width:0}
+.qw-loan-editor legend{padding:0 .25rem;color:#183146;font-weight:720}
+.qw-loan-editor .qw-loan-amount{margin:.58rem 0 0;font-size:.93rem}
+.qw-result{margin-top:1.1rem;padding:clamp(.85rem,3vw,1.55rem);border:1px solid #c5d7e1;border-radius:.65rem;background:white;color:#183146}
+.qw-result[hidden]{display:none!important}
+/* On /mortgage-rates/ the result sits straight in the full-width band, so it takes the page container's width itself. */
+.rates-work>.qw-result{box-sizing:border-box;width:min(1230px,calc(100% - 96px));margin-inline:auto}
+@media(max-width:1000px){.rates-work>.qw-result{width:calc(100% - 56px)}}
+@media(max-width:760px){.rates-work>.qw-result{width:calc(100% - 36px)}}
+.qw-result h2{margin:0 0 .35rem}
+.qw-result p{margin:.45rem 0}
+.qw-sample-tag{border-left:3px solid #a77948;background:#f8f1e7;padding:.65rem .8rem}
+.qw-table-wrap{overflow-x:auto;margin:.8rem 0;max-width:100%;border-radius:.45rem;border:1px solid #ccd9e4}
+.qw-table-wrap table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.qw-table-wrap th,.qw-table-wrap td{min-width:8rem;padding:.54rem .7rem;border-bottom:1px solid #dfe7ed;text-align:left;line-height:1.3}
+.qw-table-wrap th:first-child{position:sticky;left:0;background:#fffdfb;min-width:9rem;box-shadow:1px 0 0 #dfe7ed}
+.qw-table-wrap thead th,.qw-table-wrap thead th:first-child{background:#e7eff5}
+.qw-table-wrap thead span{display:block;font-size:.9rem;font-weight:500}
+.qw-highlight td,.qw-highlight th{font-weight:760}
+.qw-result .qw-field-note{max-width:78ch}
+.qw-result a:focus-visible,.qw-table-wrap:focus-visible{outline:2px solid #195480;outline-offset:2px}
+#qw-error{color:#8c271d;font-weight:650}
+body.atlas:not(#_) .rates-fields>#qw-error:not([hidden]){grid-column:1/-1;margin:0}
+body.atlas:not(#_) .qw-loan-picker>#qw-error:not([hidden]){margin:.55rem 0}
+#qw-picked:empty,#qw-result-note:empty{display:none}
+.qw-report-brand{display:flex;align-items:center;gap:1.35rem;padding:.2rem 0 .9rem;border-bottom:2px solid #172e4d}
+.qw-report-brand img{display:block;width:clamp(6.5rem,15vw,9.625rem);height:auto;flex:none}
+.qw-report-brand h2{color:#142c4c;font-size:clamp(1.65rem,3.4vw,2.7rem);line-height:1.08}
+.qw-result h3{color:#142c4c;font-size:1.3rem;margin:1.35rem 0 .5rem}
+.qw-assumptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.1rem;margin:.35rem 0;padding:.55rem;background:#eff3f6;border-radius:.5rem}
+.qw-assumptions div{padding:.5rem .65rem}
+.qw-assumptions dt{font-size:.85rem;color:#465b6a}
+.qw-assumptions dd{margin:0;font-weight:700;color:#142c4c}
+.qw-table-wrap thead th,.qw-table-wrap thead th:first-child{background:#142c4c;color:white}
+.qw-table-wrap tbody tr:nth-child(odd)>*{background:#f5f7f9}
+.qw-table-wrap tbody tr.qw-total>*,.qw-table-wrap tbody tr.qw-rate>*{background:#e4edf5;color:#142c4c;font-weight:760}
+.qw-table-wrap td{white-space:nowrap}
+.qw-rate-notes{list-style:none;margin:.2rem 0 0;padding:0;color:#28465f;font-size:.95rem;line-height:1.4}
+.qw-rate-notes li{margin:.15rem 0}
+body.atlas:not(#_) .qw-rate-notes .qw-payment-note{margin:0 0 .5rem;color:#142c4c;font-size:1.0625rem;font-weight:600;line-height:1.4}
+.qw-result .qw-rate-link{margin:.35rem 0 0}
+.qw-takeaway{padding:.85rem 1rem;margin-top:1.2rem;border-left:3px solid #235c8f;background:#eff3f6}
+@media(max-width:480px){.qw-report-brand{gap:.8rem}.qw-report-brand h2{font-size:1.55rem}.qw-table-wrap th:first-child{min-width:7.75rem}.qw-table-wrap th,.qw-table-wrap td{padding:.52rem .55rem}}
+.qw-progress-group[hidden]{display:none!important}
+.qw-progress-group{margin:1.05rem 0 1.2rem}
+.qw-progress-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.88rem;font-weight:700;color:#28465f}
+#qw-progress-meter{display:block;width:100%;height:.51rem;margin:.42rem 0 .48rem;border:0;appearance:none;background:#dbe6ee;border-radius:1rem;overflow:hidden;color:#286cb5}
+#qw-progress-meter::-webkit-progress-bar{background:#dbe6ee}
+#qw-progress-meter::-webkit-progress-value{background:#286cb5;border-radius:1rem}
+#qw-progress-meter::-moz-progress-bar{background:#286cb5;border-radius:1rem}
+.qw-progress-group .qw-progress{margin:0}
+.qw-progress-group .qw-progress li{padding-top:.14rem;border-top:0}
+.qw-progress-group .qw-progress li.qw-complete{color:#285b87}

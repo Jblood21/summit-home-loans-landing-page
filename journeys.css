@@ -1,0 +1,50 @@
+.j-page .j-hero{background:linear-gradient(115deg,#10283e 15%,#183d5b 72%,#205477);color:#fff}
+.j-hero-grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);align-items:center;gap:clamp(1.6rem,5vw,5.8rem);padding-block:clamp(2.4rem,6.7vw,6.2rem)}
+.j-page .j-hero h1{font-size:clamp(3rem,6.4vw,5.6rem);line-height:.95;margin:0 0 1rem;max-width:13ch;text-wrap:balance}
+.j-page .j-lead{font-size:clamp(1.04rem,1.65vw,1.23rem);line-height:1.62;max-width:63ch;color:var(--letter)}
+.j-page .j-hero .j-lead{color:#e1eef8}
+.j-buttons{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+.j-feature-card{background:var(--ivory);border:1px solid #c4d5df;border-top:4px solid var(--lime);box-shadow:0 8px 24px rgba(24,49,70,.14);border-radius:4px;padding:clamp(1.12rem,2.2vw,1.85rem);color:var(--night)}
+.j-page .j-feature h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 .8rem;line-height:1.05}
+.j-rows{margin:0 0 1rem}
+.j-rows>div{display:grid;grid-template-columns:1fr 2.2fr;gap:.85rem;padding:.87rem .25rem;border-bottom:1px solid var(--rule)}
+.j-rows>div:first-child{border-top:1px solid var(--rule)}
+.j-rows dt{font-weight:760}
+.j-rows dd{margin:0}
+.j-feature .j-rows>div{grid-template-columns:1.15fr 1fr;align-items:start;padding:.64rem 0;font-size:.91rem;line-height:1.38}
+.j-feature .j-rows dd{text-align:right;font-weight:570}
+.j-feature .j-feature-note{font-size:.87rem;line-height:1.4;color:var(--letter);margin-bottom:0}
+.j-section{padding-block:clamp(2.4rem,5.3vw,5rem)}
+.j-tint{background:#e8f0f6;border-block:1px solid #d3dfeb}
+.j-page .j-section h2,.j-page .j-end h2{font-size:clamp(2.25rem,4.2vw,3.7rem);line-height:1.02;margin-bottom:.7rem;max-width:27ch;text-wrap:balance}
+.j-section .j-rows:not(.j-comparison .j-rows){max-width:70rem;margin-top:1.4rem}
+.j-facts{list-style:none;padding:0;max-width:64rem;margin:1.5rem 0;counter-reset:j-step}
+.j-facts li{border-top:1px solid var(--rule);counter-increment:j-step;padding:1rem .4rem 1rem 3.5rem;position:relative}
+.j-facts li:last-child{border-bottom:1px solid var(--rule)}
+.j-facts li::before{content:counter(j-step, decimal-leading-zero);position:absolute;top:1rem;left:.4rem;font:500 1.35rem/1.1 var(--display);color:#235584}
+.j-facts li strong{font-size:clamp(1.1rem,2vw,1.38rem);line-height:1.25;display:block;margin-bottom:.36rem}
+.j-facts li p,.j-end p,.j-aside p{margin-bottom:0;line-height:1.6;max-width:68ch}
+.j-link,.j-number{text-underline-offset:.21em;font-weight:750}
+.j-tool-grid{display:grid;grid-template-columns:minmax(0,.71fr) minmax(0,1.29fr);gap:clamp(1.3rem,4.5vw,4.2rem);align-items:start;margin-top:1.5rem}
+.j-page .j-tool-grid .formbox{background:#fff;color:var(--night);border-radius:5px}
+.j-tool-grid .inputs label{line-height:1.35;align-content:end}
+.j-tool-grid .inputs input{width:100%;min-width:0}
+.j-aside h3{font-size:1.28rem;margin-bottom:.52rem}
+.j-aside p+p,.j-aside a{margin-top:.7rem}
+.j-aside a{display:inline-block}
+.j-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,2vw,1.66rem);margin-top:1.45rem}
+.j-comparison article{padding:1rem clamp(.85rem,1.65vw,1.4rem) .25rem;background:#fff;border:1px solid var(--rule);border-top:3px solid var(--azure);border-radius:4px}
+.j-comparison h3{min-height:2.6em;margin-bottom:.45rem;font-size:1.26rem}
+.j-comparison .j-rows>div{display:block;font-size:.95rem;line-height:1.44}
+.j-comparison .j-rows>div:last-child{border-bottom:0}
+.j-comparison dt{margin-bottom:.16rem}
+.j-end{background:#dce8f3;padding-block:clamp(2rem,4.2vw,4.2rem)}
+.j-end-grid{display:grid;grid-template-columns:1fr auto;gap:1.35rem;align-items:center}
+.j-number{display:block;width:fit-content;margin:.65rem auto 0}
+@media(max-width:760px){.j-hero-grid,.j-tool-grid,.j-end-grid,.j-comparison{grid-template-columns:1fr}.j-page .j-hero h1{max-width:17ch;font-size:clamp(2.7rem,10.5vw,4rem);text-wrap:initial}.j-feature{max-width:32rem}.j-comparison h3{min-height:0}.j-number{margin-inline:0}.j-facts li{padding-left:2.7rem}}
+@media(max-width:600px){.j-hero .j-buttons{flex-direction:column;align-items:stretch}}
+@media(max-width:400px){.j-rows>div{grid-template-columns:1fr;gap:.2rem}}
+.rental-tool{margin:1.5rem 0 2.25rem;max-width:64rem}
+.rental-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.rental-tool .fine{margin-top:.65rem}
+@media(max-width:680px){.rental-inputs{grid-template-columns:1fr;gap:.75rem}}

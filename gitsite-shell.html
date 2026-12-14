@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Summit Home Loans</title>
+<style>html{background:#f6f2ea}</style>
+</head>
+<body>
+<noscript>This site needs JavaScript turned on.</noscript>
+<script>
+(function () {
+  var path = location.pathname;
+  if (path.charAt(path.length - 1) !== '/') path += '/';
+  function get(url) {
+    return fetch(url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (r) {
+      return r.ok ? r.text() : null;
+    });
+  }
+  function draw(html) {
+    document.open();
+    document.write(html);
+    document.close();
+    if (location.hash) {
+      setTimeout(function () {
+        var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (el) el.scrollIntoView();
+      }, 0);
+    }
+  }
+  get('/spa' + path + 'index.html')
+    .then(function (html) { return html || get('/spa/404.html'); })
+    .then(function (html) { draw(html || '<p>Page not found.</p>'); })
+    .catch(function () { draw('<p>The page could not load. Check your connection and try again.</p>'); });
+})();
+</script>
+</body>
+</html>
